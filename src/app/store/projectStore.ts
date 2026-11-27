@@ -70,7 +70,11 @@ export const useProject = create<ProjectState>()(
             };
           }),
         deleteCase: (id) =>
-          touch((p) => ({ ...p, cases: p.cases.filter((c) => c.id !== id), book: { ...p.book, caseOrder: p.book.caseOrder.filter((x) => x !== id) } })),
+          touch((p) => ({
+            ...p,
+            cases: p.cases.filter((c) => c.id !== id),
+            book: { ...p.book, caseOrder: p.book.caseOrder.filter((x) => x !== id) },
+          })),
         moveCase: (id, to) =>
           touch((p) => {
             const order = fullCaseOrder(p);

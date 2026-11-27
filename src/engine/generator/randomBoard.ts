@@ -72,12 +72,17 @@ export function randomBoard(o: RandomBoardOptions): BoardSpec {
   const floors = o.floors ?? DEFAULT_FLOORS;
   const rooms: RoomSpec[] = rects.map((_, i) => {
     const nm = names[i % names.length];
-    return { id: `room${i + 1}`, name: i < names.length ? nm.name : `${nm.name} ${Math.floor(i / names.length) + 1}`, article: nm.article };
+    return {
+      id: `room${i + 1}`,
+      name: i < names.length ? nm.name : `${nm.name} ${Math.floor(i / names.length) + 1}`,
+      article: nm.article,
+    };
   });
   const cells: (CellSpec | null)[] = new Array(n * n).fill(null);
   rects.forEach((rect, i) => {
     const floor = rng.pick(floors);
-    for (let r = rect.r; r < rect.r + rect.h; r++) for (let c = rect.c; c < rect.c + rect.w; c++) cells[r * n + c] = { room: rooms[i].id, floor };
+    for (let r = rect.r; r < rect.r + rect.h; r++)
+      for (let c = rect.c; c < rect.c + rect.w; c++) cells[r * n + c] = { room: rooms[i].id, floor };
   });
 
   // Objetos
@@ -110,7 +115,16 @@ export function randomBoard(o: RandomBoardOptions): BoardSpec {
   for (let i = 0; i < goal * 3 && filled < goal; i++) {
     const seat = rng.next() < 0.45;
     const type = seat ? rng.pick(seats) : rng.pick(blockers);
-    const [w, h] = type === 'bed' ? (rng.next() < 0.5 ? [1, 2] : [2, 1]) : type === 'sofa' ? [2, 1] : type === 'carpet' && rng.next() < 0.4 ? [2, 2] : [1, 1];
+    const [w, h] =
+      type === 'bed'
+        ? rng.next() < 0.5
+          ? [1, 2]
+          : [2, 1]
+        : type === 'sofa'
+          ? [2, 1]
+          : type === 'carpet' && rng.next() < 0.4
+            ? [2, 2]
+            : [1, 1];
     if (tryPlace(type, w, h)) filled += w * h;
   }
   // Ventanas en paredes exteriores
@@ -121,7 +135,8 @@ export function randomBoard(o: RandomBoardOptions): BoardSpec {
     const k = rng.int(n);
     const r = side === 'top' ? 0 : side === 'bottom' ? n - 1 : k;
     const c = side === 'left' ? 0 : side === 'right' ? n - 1 : k;
-    if (!edges.some((e) => e.r === r && e.c === c && e.side === side)) edges.push({ id: `w${i}`, type: 'window', r, c, side });
+    if (!edges.some((e) => e.r === r && e.c === c && e.side === side))
+      edges.push({ id: `w${i}`, type: 'window', r, c, side });
   }
   return { rows: n, cols: n, cells, rooms, objects, edges };
 }

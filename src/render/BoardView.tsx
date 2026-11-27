@@ -101,14 +101,30 @@ export function EdgeGlyph({ e }: { e: EdgeFeature }) {
     return (
       <g>
         <rect x={cx - w / 2} y={cy - h / 2} width={w} height={h} rx={6} fill="#b07a45" stroke={OUT} strokeWidth={3} />
-        <rect x={cx - w / 2 + (horizontal ? 8 : 6)} y={cy - h / 2 + (horizontal ? 6 : 8)} width={w - (horizontal ? 16 : 12)} height={h - (horizontal ? 12 : 16)} rx={4} fill="#8a5a2e" />
+        <rect
+          x={cx - w / 2 + (horizontal ? 8 : 6)}
+          y={cy - h / 2 + (horizontal ? 6 : 8)}
+          width={w - (horizontal ? 16 : 12)}
+          height={h - (horizontal ? 12 : 16)}
+          rx={4}
+          fill="#8a5a2e"
+        />
       </g>
     );
   }
   return (
     <g>
       <rect x={cx - w / 2} y={cy - h / 2} width={w} height={h} rx={8} fill="#dfe7ec" stroke={OUT} strokeWidth={3} />
-      <rect x={cx - w / 2 + (horizontal ? 9 : 6)} y={cy - h / 2 + (horizontal ? 6 : 9)} width={w - (horizontal ? 18 : 12)} height={h - (horizontal ? 12 : 18)} rx={5} fill="#ffffff" stroke={OUT} strokeWidth={1.8} />
+      <rect
+        x={cx - w / 2 + (horizontal ? 9 : 6)}
+        y={cy - h / 2 + (horizontal ? 6 : 9)}
+        width={w - (horizontal ? 18 : 12)}
+        height={h - (horizontal ? 12 : 18)}
+        rx={5}
+        fill="#ffffff"
+        stroke={OUT}
+        strokeWidth={1.8}
+      />
     </g>
   );
 }
@@ -128,10 +144,21 @@ export function ObjectGlyph({ o, uid }: { o: ObjectInstance; uid: string }) {
   const y = o.r * CELL;
   const bw = o.w * CELL;
   const bh = o.h * CELL;
-  const transform = rot ? `translate(${x + bw / 2} ${y + bh / 2}) rotate(${rot}) translate(${-W / 2} ${-H / 2})` : `translate(${x} ${y})`;
+  const transform = rot
+    ? `translate(${x + bw / 2} ${y + bh / 2}) rotate(${rot}) translate(${-W / 2} ${-H / 2})`
+    : `translate(${x} ${y})`;
   return (
     <g transform={transform}>
-      {render({ w: cw, h: ch, W, H, color: o.color ?? def?.color ?? '#cccccc', variant: o.variant ?? def?.variants?.[0], label: o.label, uid: `${uid}-${o.id}` })}
+      {render({
+        w: cw,
+        h: ch,
+        W,
+        H,
+        color: o.color ?? def?.color ?? '#cccccc',
+        variant: o.variant ?? def?.variants?.[0],
+        label: o.label,
+        uid: `${uid}-${o.id}`,
+      })}
     </g>
   );
 }
@@ -145,7 +172,16 @@ export function RoomPill({ x, y, text, scale = 1 }: { x: number; y: number; text
   const h = lines.length * fs * 1.02 + 12 * scale;
   return (
     <g>
-      <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={h / 2 > 24 ? 22 : h / 2} fill="#ffffff" stroke="#16141a" strokeWidth={3.2 * scale} />
+      <rect
+        x={x - w / 2}
+        y={y - h / 2}
+        width={w}
+        height={h}
+        rx={h / 2 > 24 ? 22 : h / 2}
+        fill="#ffffff"
+        stroke="#16141a"
+        strokeWidth={3.2 * scale}
+      />
       {lines.map((l, i) => (
         <text
           key={i}
@@ -229,13 +265,18 @@ export function BoardView({
       {[...floorsUsed].map((key) => {
         let d = '';
         cells.forEach((cell, i) => {
-          if (cell?.floor === key) d += `M${(i % cols) * CELL},${Math.floor(i / cols) * CELL}h${CELL}v${CELL}h${-CELL}Z`;
+          if (cell?.floor === key)
+            d += `M${(i % cols) * CELL},${Math.floor(i / cols) * CELL}h${CELL}v${CELL}h${-CELL}Z`;
         });
         return <path key={key} d={d} fill={`url(#${uid}-fl-${key})`} />;
       })}
       {/* rejilla fina */}
       <path
-        d={cells.map((cell, i) => (cell ? `M${(i % cols) * CELL},${Math.floor(i / cols) * CELL}h${CELL}v${CELL}h${-CELL}Z` : '')).join('')}
+        d={cells
+          .map((cell, i) =>
+            cell ? `M${(i % cols) * CELL},${Math.floor(i / cols) * CELL}h${CELL}v${CELL}h${-CELL}Z` : '',
+          )
+          .join('')}
         fill="none"
         stroke="#1b1a20"
         strokeWidth={1.6}
@@ -257,11 +298,23 @@ export function BoardView({
           const lab = scenario.labels?.[room.id];
           if (lab?.hidden) return null;
           const pos = lab
-            ? { x: (lab.c + 0.5) * CELL, y: lab.r * CELL + (lab.anchor === 'top' ? 24 : lab.anchor === 'center' ? CELL / 2 : CELL - 26) }
+            ? {
+                x: (lab.c + 0.5) * CELL,
+                y: lab.r * CELL + (lab.anchor === 'top' ? 24 : lab.anchor === 'center' ? CELL / 2 : CELL - 26),
+              }
             : defaultLabelPos(scenario, room.id);
           // Que la píldora no se salga del tablero.
           const fs = 26 * labelScale;
-          const pw = Math.max(...room.name.toUpperCase().split('\n').map((l) => l.length)) * fs * 0.47 + 26 * labelScale;
+          const pw =
+            Math.max(
+              ...room.name
+                .toUpperCase()
+                .split('\n')
+                .map((l) => l.length),
+            ) *
+              fs *
+              0.47 +
+            26 * labelScale;
           const maxX = scenario.board.cols * CELL - pw / 2 - 4;
           const x = Math.min(Math.max(pos.x, pw / 2 + 4), maxX);
           return <RoomPill key={room.id} x={x} y={pos.y} text={room.name} scale={labelScale} />;
@@ -292,9 +345,25 @@ export function ScratchGrid({ scenario, width = '100%' }: { scenario: Scenario; 
   const H = rows * CELL;
   const segs = mergeSegments(wallSegments(scenario));
   return (
-    <svg width={width} viewBox={`-12 -12 ${W + 24} ${H + 24}`} xmlns="http://www.w3.org/2000/svg" style={{ display: 'block' }}>
+    <svg
+      width={width}
+      viewBox={`-12 -12 ${W + 24} ${H + 24}`}
+      xmlns="http://www.w3.org/2000/svg"
+      style={{ display: 'block' }}
+    >
       {cells.map((cell, i) =>
-        cell ? <rect key={i} x={(i % cols) * CELL} y={Math.floor(i / cols) * CELL} width={CELL} height={CELL} fill="#ffffff" stroke="#b9b6bf" strokeWidth={3} /> : null,
+        cell ? (
+          <rect
+            key={i}
+            x={(i % cols) * CELL}
+            y={Math.floor(i / cols) * CELL}
+            width={CELL}
+            height={CELL}
+            fill="#ffffff"
+            stroke="#b9b6bf"
+            strokeWidth={3}
+          />
+        ) : null,
       )}
       <g stroke="#55525c" strokeLinecap="square">
         {segs.map((s, i) => (

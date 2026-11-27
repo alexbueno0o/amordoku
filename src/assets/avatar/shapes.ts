@@ -12,7 +12,10 @@ const f = (n: number) => n.toFixed(2);
  * @param sideY hasta dónde baja por los lados
  * @param dip   curvatura de la línea del pelo (positivo = flequillo que baja en el centro)
  */
-export function capPath(g: HeadGeom, o: { lift: number; hairY?: number; sideY?: number; dip?: number; widen?: number }): string {
+export function capPath(
+  g: HeadGeom,
+  o: { lift: number; hairY?: number; sideY?: number; dip?: number; widen?: number },
+): string {
   const { cx, top, H, W, F } = g;
   const lift = o.lift;
   const widen = o.widen ?? 0;
@@ -54,7 +57,17 @@ export function scallop(points: Pt[], bulge = 0.62, closed = true): string {
 }
 
 /** Puntos sobre una elipse entre dos ángulos (radianes, sentido horario en pantalla). */
-export function ellipsePts(cx: number, cy: number, rx: number, ry: number, a0: number, a1: number, n: number, jitter = 0, seed = 1): Pt[] {
+export function ellipsePts(
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  a0: number,
+  a1: number,
+  n: number,
+  jitter = 0,
+  seed = 1,
+): Pt[] {
   const out: Pt[] = [];
   let s = seed;
   const rnd = () => {

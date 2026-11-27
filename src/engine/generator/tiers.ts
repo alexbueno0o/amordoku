@@ -22,7 +22,17 @@ export interface Tier {
 const BASIC: ClueKind[] = ['inRoom', 'onObject', 'besideObject', 'besideEdge'];
 const PLUS: ClueKind[] = [...BASIC, 'notInRoom', 'lineWithObject', 'notOnObject', 'onFloor', 'row', 'col'];
 const REL: ClueKind[] = [...PLUS, 'alone', 'sameRoom', 'differentRoom', 'direction', 'notBesideObject', 'gridCorner'];
-const ADV: ClueKind[] = [...REL, 'aloneWith', 'withCount', 'offset', 'roomCorner', 'notAlone', 'notBesideEdge', 'inRoomOneOf', 'roomEdgeLine'];
+const ADV: ClueKind[] = [
+  ...REL,
+  'aloneWith',
+  'withCount',
+  'offset',
+  'roomCorner',
+  'notAlone',
+  'notBesideEdge',
+  'inRoomOneOf',
+  'roomEdgeLine',
+];
 const GLOBAL: ClueKind[] = ['countOnObject', 'countInRoom', 'noEmptyRoom', 'countBesideEdge'];
 
 export const TIERS: Tier[] = [

@@ -7,7 +7,10 @@
 import type { Project } from '../../domain/types';
 import example from '../../../examples/example.project.json';
 
-const privateProjects = import.meta.glob('../../../private/*.project.json', { eager: true, import: 'default' }) as Record<string, Project>;
+const privateProjects = import.meta.glob('../../../private/*.project.json', {
+  eager: true,
+  import: 'default',
+}) as Record<string, Project>;
 
 export const HAS_PRIVATE_PROJECT = Object.keys(privateProjects).length > 0;
 

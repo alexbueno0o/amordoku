@@ -87,7 +87,9 @@ describe('textos en español', () => {
     expect(autoClueText({ kind: 'alone', p: 'V' }, ctx)).toBe('Estaba sola.');
     expect(autoClueText({ kind: 'inRoom', p: 'A', room: 'salon' }, ctx)).toBe('Estaba en el salón principal.');
     expect(autoClueText({ kind: 'direction', p: 'A', q: 'V', dir: 'N' }, ctx)).toBe('Estaba al norte de **Ana**.');
-    expect(autoClueText({ kind: 'notBesideObject', p: 'A', type: 'table' }, ctx)).toBe('No estaba al lado de ninguna mesa.');
+    expect(autoClueText({ kind: 'notBesideObject', p: 'A', type: 'table' }, ctx)).toBe(
+      'No estaba al lado de ninguna mesa.',
+    );
   });
 });
 
@@ -114,7 +116,14 @@ describe('solucionadores', () => {
     expect(h.solved).toBe(true);
     expect(h.placement).toEqual(exact.solutions[0]);
     const genders = Object.fromEntries(PEOPLE.map((p) => [p.id, p.gender]));
-    const v = validatePlacement(b, PEOPLE.map((p) => p.id), genders, 'T', res.clues, h.placement!);
+    const v = validatePlacement(
+      b,
+      PEOPLE.map((p) => p.id),
+      genders,
+      'T',
+      res.clues,
+      h.placement!,
+    );
     expect(v.ok).toBe(true);
     expect(v.culprit).toBe(res.culprit);
   });
@@ -170,7 +179,11 @@ describe('solucionadores', () => {
     const m = compileModel({ board: b, persons: PEOPLE, targetId: 'T', clues: res.clues });
     const h = solveHuman(m);
     const lines = explainSolution(m, h, {
-      text: { board: b, name: (id) => PEOPLE.find((p) => p.id === id)!.name, gender: (id) => PEOPLE.find((p) => p.id === id)!.gender },
+      text: {
+        board: b,
+        name: (id) => PEOPLE.find((p) => p.id === id)!.name,
+        gender: (id) => PEOPLE.find((p) => p.id === id)!.gender,
+      },
       culpritId: res.culprit,
       culpritRef: 'quien se comió la croqueta',
     });

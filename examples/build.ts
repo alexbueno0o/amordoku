@@ -23,7 +23,9 @@ const project: Project = {
 EXAMPLE_CASES.forEach((def, i) => {
   const { file, report } = buildCase(project, def, i + 1);
   project.cases.push(file);
-  console.log(`${report.ok ? 'OK ' : '!! '} ${def.id}  ${report.size}×${report.size}  dificultad=${report.score}  culpable=${report.culprit} ${report.problems.join(' | ')}`);
+  console.log(
+    `${report.ok ? 'OK ' : '!! '} ${def.id}  ${report.size}×${report.size}  dificultad=${report.score}  culpable=${report.culprit} ${report.problems.join(' | ')}`,
+  );
 });
 
 writeFileSync(OUT, JSON.stringify(project, null, 1));

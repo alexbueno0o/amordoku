@@ -40,8 +40,12 @@ export function caseReadiness(project: Project, c: CaseFile): string[] {
   const n = c.people.length;
   const { rows, cols } = scen.board;
   if (rows !== cols) problems.push(`El plano es de ${rows}×${cols}: tiene que ser cuadrado.`);
-  if (n !== rows) problems.push(`El plano es de ${rows}×${cols}: necesitas ${rows} personajes contando el objetivo (ahora hay ${n}).`);
-  if (!c.targetId || !c.people.some((p) => p.characterId === c.targetId)) problems.push('Marca quién es el objetivo (víctima, croqueta...).');
+  if (n !== rows)
+    problems.push(
+      `El plano es de ${rows}×${cols}: necesitas ${rows} personajes contando el objetivo (ahora hay ${n}).`,
+    );
+  if (!c.targetId || !c.people.some((p) => p.characterId === c.targetId))
+    problems.push('Marca quién es el objetivo (víctima, croqueta...).');
   return problems;
 }
 
@@ -53,7 +57,11 @@ export function regenerateCase(project: Project, c: CaseFile, opts: RegenerateOp
   const board = buildBoard(scen.board, typeLookup());
   const persons = c.people.map((cp) => {
     const ch = findCharacter(project, cp.characterId);
-    return { id: cp.characterId, name: cp.nameOverride || ch?.name || cp.characterId, gender: ch?.gender ?? ('m' as const) };
+    return {
+      id: cp.characterId,
+      name: cp.nameOverride || ch?.name || cp.characterId,
+      gender: ch?.gender ?? ('m' as const),
+    };
   });
   const tier = tierById(opts.tier);
   const targetMode = tier.targetMode;
@@ -101,7 +109,13 @@ export function regenerateCase(project: Project, c: CaseFile, opts: RegenerateOp
     targetMode,
     clues: [...res.clues, ...flavor],
     boldKeywords: opts.tier <= 1 ? true : c.boldKeywords,
-    generator: { tier: opts.tier, seed: opts.seed, pins: opts.pins, culpritId: opts.culpritId, fixedClues: opts.fixedClues },
+    generator: {
+      tier: opts.tier,
+      seed: opts.seed,
+      pins: opts.pins,
+      culpritId: opts.culpritId,
+      fixedClues: opts.fixedClues,
+    },
   };
   const analyzed = refreshAnalysis(project, next);
   return { ok: res.ok, message: res.message, caseFile: analyzed };

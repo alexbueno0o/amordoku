@@ -100,7 +100,10 @@ export const FLOORS: FloorDef[] = [
       <g>
         <rect width={100} height={100} fill={a} />
         <circle cx={50} cy={50} r={18} fill="none" stroke={b} strokeWidth={5} />
-        <path d="M50,0 Q60,25 50,32 Q40,25 50,0 M50,100 Q60,75 50,68 Q40,75 50,100 M0,50 Q25,60 32,50 Q25,40 0,50 M100,50 Q75,60 68,50 Q75,40 100,50" fill={b} />
+        <path
+          d="M50,0 Q60,25 50,32 Q40,25 50,0 M50,100 Q60,75 50,68 Q40,75 50,100 M0,50 Q25,60 32,50 Q25,40 0,50 M100,50 Q75,60 68,50 Q75,40 100,50"
+          fill={b}
+        />
         <circle cx={0} cy={0} r={10} fill={mix(b, '#2f5d8a', 0.6)} />
         <circle cx={100} cy={0} r={10} fill={mix(b, '#2f5d8a', 0.6)} />
         <circle cx={0} cy={100} r={10} fill={mix(b, '#2f5d8a', 0.6)} />
@@ -139,7 +142,9 @@ export const FLOORS: FloorDef[] = [
     render: (a, b) => (
       <g>
         <rect width={100} height={100} fill={a} />
-        {[15, 45, 75].map((x) => [15, 45, 75].map((y) => <circle key={`${x}-${y}`} cx={x + (y % 2) * 15} cy={y} r={1.6} fill={b} />))}
+        {[15, 45, 75].map((x) =>
+          [15, 45, 75].map((y) => <circle key={`${x}-${y}`} cx={x + (y % 2) * 15} cy={y} r={1.6} fill={b} />),
+        )}
       </g>
     ),
   },
@@ -151,7 +156,16 @@ export const FLOORS: FloorDef[] = [
       <g>
         <rect width={100} height={100} fill={a} />
         {[...Array(25)].map((_, i) => (
-          <rect key={i} x={(i % 5) * 20 + 1.5} y={Math.floor(i / 5) * 20 + 1.5} width={17} height={17} fill={i % 3 ? a : b} stroke={shade(a, 0.08)} strokeWidth={1} />
+          <rect
+            key={i}
+            x={(i % 5) * 20 + 1.5}
+            y={Math.floor(i / 5) * 20 + 1.5}
+            width={17}
+            height={17}
+            fill={i % 3 ? a : b}
+            stroke={shade(a, 0.08)}
+            strokeWidth={1}
+          />
         ))}
       </g>
     ),
@@ -172,7 +186,14 @@ export const FLOORS: FloorDef[] = [
           [22, 80],
           [68, 82],
         ].map(([x, y], i) => (
-          <path key={i} d={`M${x},${y} l3,-8 l3,8 m-3,0 l6,-6`} stroke={b} strokeWidth={2.2} fill="none" strokeLinecap="round" />
+          <path
+            key={i}
+            d={`M${x},${y} l3,-8 l3,8 m-3,0 l6,-6`}
+            stroke={b}
+            strokeWidth={2.2}
+            fill="none"
+            strokeLinecap="round"
+          />
         ))}
       </g>
     ),
@@ -200,7 +221,13 @@ export const FLOORS: FloorDef[] = [
     render: (a, b) => (
       <g>
         <rect width={100} height={100} fill={a} />
-        <path d="M8,25 q10,-7 20,0 t20,0 M52,62 q10,-7 20,0 t20,0 M10,85 q8,-5 16,0" stroke={b} strokeWidth={3} fill="none" strokeLinecap="round" />
+        <path
+          d="M8,25 q10,-7 20,0 t20,0 M52,62 q10,-7 20,0 t20,0 M10,85 q8,-5 16,0"
+          stroke={b}
+          strokeWidth={3}
+          fill="none"
+          strokeLinecap="round"
+        />
       </g>
     ),
   },
@@ -212,7 +239,13 @@ export const FLOORS: FloorDef[] = [
     render: (a, b) => (
       <g>
         <rect width={100} height={100} fill={a} />
-        <path d="M8,30 q10,-7 20,0 t20,0 M50,70 q10,-7 20,0 t20,0" stroke={b} strokeWidth={3} fill="none" strokeLinecap="round" />
+        <path
+          d="M8,30 q10,-7 20,0 t20,0 M50,70 q10,-7 20,0 t20,0"
+          stroke={b}
+          strokeWidth={3}
+          fill="none"
+          strokeLinecap="round"
+        />
       </g>
     ),
   },
@@ -225,7 +258,13 @@ export const FLOORS: FloorDef[] = [
       <g>
         <rect width={100} height={100} fill={a} />
         <path d="M0,0 L100,0 M0,50 L100,50 M0,0 L0,100 M50,0 L50,100" stroke={shade(a, 0.08)} strokeWidth={1} />
-        <path d="M10,30 q12,-10 24,0 t24,0 M40,78 q12,-10 24,0" stroke={b} strokeWidth={2.6} fill="none" strokeLinecap="round" />
+        <path
+          d="M10,30 q12,-10 24,0 t24,0 M40,78 q12,-10 24,0"
+          stroke={b}
+          strokeWidth={2.6}
+          fill="none"
+          strokeLinecap="round"
+        />
       </g>
     ),
   },
@@ -237,7 +276,17 @@ export const FLOORS: FloorDef[] = [
       <g>
         <rect width={100} height={100} fill={b} />
         {[0, 1, 2, 3].map((r) =>
-          [0, 1, 2, 3].map((c) => <rect key={`${r}-${c}`} x={c * 25 + (r % 2) * 12 - 6} y={r * 25 + 2} width={22} height={21} rx={5} fill={a} />),
+          [0, 1, 2, 3].map((c) => (
+            <rect
+              key={`${r}-${c}`}
+              x={c * 25 + (r % 2) * 12 - 6}
+              y={r * 25 + 2}
+              width={22}
+              height={21}
+              rx={5}
+              fill={a}
+            />
+          )),
         )}
       </g>
     ),
@@ -300,7 +349,12 @@ export const FLOORS: FloorDef[] = [
     render: (a, b) => (
       <g>
         <rect width={100} height={100} fill={a} />
-        <path d="M0,40 L30,30 L45,55 L80,42 L100,50 M20,100 L35,70 L60,78 L72,100" stroke={b} strokeWidth={2} fill="none" />
+        <path
+          d="M0,40 L30,30 L45,55 L80,42 L100,50 M20,100 L35,70 L60,78 L72,100"
+          stroke={b}
+          strokeWidth={2}
+          fill="none"
+        />
       </g>
     ),
   },
@@ -318,7 +372,9 @@ export const FLOORS: FloorDef[] = [
       <g>
         <rect width={100} height={100} fill={b} />
         {[0, 1, 2, 3, 4].map((r) =>
-          [0, 1, 2].map((c) => <rect key={`${r}-${c}`} x={c * 40 + (r % 2) * 20 - 20} y={r * 20 + 1} width={38} height={18} fill={a} />),
+          [0, 1, 2].map((c) => (
+            <rect key={`${r}-${c}`} x={c * 40 + (r % 2) * 20 - 20} y={r * 20 + 1} width={38} height={18} fill={a} />
+          )),
         )}
       </g>
     ),
@@ -331,7 +387,16 @@ export const FLOORS: FloorDef[] = [
       <g>
         <rect width={100} height={100} fill={a} />
         {[...Array(16)].map((_, i) => (
-          <rect key={i} x={(i % 4) * 25 + 6} y={Math.floor(i / 4) * 25 + 10} width={12} height={4} rx={2} fill={b} transform={`rotate(${i % 2 ? 45 : -45} ${(i % 4) * 25 + 12} ${Math.floor(i / 4) * 25 + 12})`} />
+          <rect
+            key={i}
+            x={(i % 4) * 25 + 6}
+            y={Math.floor(i / 4) * 25 + 10}
+            width={12}
+            height={4}
+            rx={2}
+            fill={b}
+            transform={`rotate(${i % 2 ? 45 : -45} ${(i % 4) * 25 + 12} ${Math.floor(i / 4) * 25 + 12})`}
+          />
         ))}
       </g>
     ),

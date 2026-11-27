@@ -24,13 +24,29 @@ export function Button({
   type?: 'button' | 'submit';
 }) {
   return (
-    <button type={type} className={`btn btn-${kind}${small ? ' btn-small' : ''}`} onClick={onClick} disabled={disabled} title={title}>
+    <button
+      type={type}
+      className={`btn btn-${kind}${small ? ' btn-small' : ''}`}
+      onClick={onClick}
+      disabled={disabled}
+      title={title}
+    >
       {children}
     </button>
   );
 }
 
-export function Field({ label, hint, children, wide }: { label: string; hint?: string; children: ReactNode; wide?: boolean }) {
+export function Field({
+  label,
+  hint,
+  children,
+  wide,
+}: {
+  label: string;
+  hint?: string;
+  children: ReactNode;
+  wide?: boolean;
+}) {
   return (
     <label className={`field${wide ? ' field-wide' : ''}`}>
       <span className="field-label">{label}</span>
@@ -40,11 +56,41 @@ export function Field({ label, hint, children, wide }: { label: string; hint?: s
   );
 }
 
-export function TextInput({ value, onChange, placeholder, list }: { value: string; onChange: (v: string) => void; placeholder?: string; list?: string }) {
-  return <input className="input" value={value} placeholder={placeholder} list={list} onChange={(e) => onChange(e.target.value)} />;
+export function TextInput({
+  value,
+  onChange,
+  placeholder,
+  list,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+  list?: string;
+}) {
+  return (
+    <input
+      className="input"
+      value={value}
+      placeholder={placeholder}
+      list={list}
+      onChange={(e) => onChange(e.target.value)}
+    />
+  );
 }
 
-export function NumberInput({ value, onChange, min, max, step = 1 }: { value: number; onChange: (v: number) => void; min?: number; max?: number; step?: number }) {
+export function NumberInput({
+  value,
+  onChange,
+  min,
+  max,
+  step = 1,
+}: {
+  value: number;
+  onChange: (v: number) => void;
+  min?: number;
+  max?: number;
+  step?: number;
+}) {
   return (
     <input
       className="input input-num"
@@ -58,11 +104,37 @@ export function NumberInput({ value, onChange, min, max, step = 1 }: { value: nu
   );
 }
 
-export function TextArea({ value, onChange, rows = 3, placeholder }: { value: string; onChange: (v: string) => void; rows?: number; placeholder?: string }) {
-  return <textarea className="input textarea" rows={rows} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />;
+export function TextArea({
+  value,
+  onChange,
+  rows = 3,
+  placeholder,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  rows?: number;
+  placeholder?: string;
+}) {
+  return (
+    <textarea
+      className="input textarea"
+      rows={rows}
+      value={value}
+      placeholder={placeholder}
+      onChange={(e) => onChange(e.target.value)}
+    />
+  );
 }
 
-export function Select<T extends string>({ value, onChange, options }: { value: T; onChange: (v: T) => void; options: { id: T; label: string }[] }) {
+export function Select<T extends string>({
+  value,
+  onChange,
+  options,
+}: {
+  value: T;
+  onChange: (v: T) => void;
+  options: { id: T; label: string }[];
+}) {
   return (
     <select className="input select" value={value} onChange={(e) => onChange(e.target.value as T)}>
       {options.map((o) => (
@@ -74,7 +146,15 @@ export function Select<T extends string>({ value, onChange, options }: { value: 
   );
 }
 
-export function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
+export function Toggle({
+  checked,
+  onChange,
+  label,
+}: {
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  label: string;
+}) {
   return (
     <label className="toggle">
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
@@ -86,18 +166,49 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
   );
 }
 
-export function Slider({ value, onChange, min = 0, max = 1, step = 0.01, left, right }: { value: number; onChange: (v: number) => void; min?: number; max?: number; step?: number; left?: string; right?: string }) {
+export function Slider({
+  value,
+  onChange,
+  min = 0,
+  max = 1,
+  step = 0.01,
+  left,
+  right,
+}: {
+  value: number;
+  onChange: (v: number) => void;
+  min?: number;
+  max?: number;
+  step?: number;
+  left?: string;
+  right?: string;
+}) {
   return (
     <div className="slider">
       {left && <span className="slider-end">{left}</span>}
-      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} />
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+      />
       {right && <span className="slider-end">{right}</span>}
     </div>
   );
 }
 
 /** Muestras de color + selector libre. */
-export function ColorField({ value, onChange, swatches }: { value: string; onChange: (v: string) => void; swatches?: { id: string; label?: string }[] }) {
+export function ColorField({
+  value,
+  onChange,
+  swatches,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  swatches?: { id: string; label?: string }[];
+}) {
   return (
     <div className="color-field">
       {swatches?.map((s) => (
@@ -110,12 +221,28 @@ export function ColorField({ value, onChange, swatches }: { value: string; onCha
           onClick={() => onChange(s.id)}
         />
       ))}
-      <input className="swatch-input" type="color" value={/^#[0-9a-f]{6}$/i.test(value) ? value : '#cccccc'} onChange={(e) => onChange(e.target.value)} title="Otro color" />
+      <input
+        className="swatch-input"
+        type="color"
+        value={/^#[0-9a-f]{6}$/i.test(value) ? value : '#cccccc'}
+        onChange={(e) => onChange(e.target.value)}
+        title="Otro color"
+      />
     </div>
   );
 }
 
-export function Section({ title, children, defaultOpen = true, right }: { title: string; children: ReactNode; defaultOpen?: boolean; right?: ReactNode }) {
+export function Section({
+  title,
+  children,
+  defaultOpen = true,
+  right,
+}: {
+  title: string;
+  children: ReactNode;
+  defaultOpen?: boolean;
+  right?: ReactNode;
+}) {
   const [open, setOpen] = useState(defaultOpen);
   return (
     <section className={`section${open ? ' open' : ''}`}>
@@ -139,7 +266,17 @@ export function Badge({ children, color }: { children: ReactNode; color?: string
   );
 }
 
-export function Modal({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
+export function Modal({
+  title,
+  onClose,
+  children,
+  wide,
+}: {
+  title: string;
+  onClose: () => void;
+  children: ReactNode;
+  wide?: boolean;
+}) {
   useEffect(() => {
     const on = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', on);
@@ -193,7 +330,13 @@ export function OptionGrid<T extends string>({
   return (
     <div className="option-grid" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${size}px, 1fr))` }}>
       {options.map((o) => (
-        <button key={o.id} type="button" className={`option${o.id === value ? ' on' : ''}`} onClick={() => onChange(o.id)} title={o.label}>
+        <button
+          key={o.id}
+          type="button"
+          className={`option${o.id === value ? ' on' : ''}`}
+          onClick={() => onChange(o.id)}
+          title={o.label}
+        >
           <span className="option-thumb">{render(o.id)}</span>
           <span className="option-label">{o.label}</span>
         </button>

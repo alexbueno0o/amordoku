@@ -8,20 +8,34 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 const PAGE_W_PX = 480; // 127 mm a 96 ppp
 const PAGE_H_PX = 720; // 190,5 mm a 96 ppp
 
-export function PagePreview({ width, children, lazy, shadow = true }: { width: number; children: ReactNode; lazy?: boolean; shadow?: boolean }) {
+export function PagePreview({
+  width,
+  children,
+  lazy,
+  shadow = true,
+}: {
+  width: number;
+  children: ReactNode;
+  lazy?: boolean;
+  shadow?: boolean;
+}) {
   const k = width / PAGE_W_PX;
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(!lazy);
   useEffect(() => {
     if (!lazy || visible || !ref.current) return;
-    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && setVisible(true), { rootMargin: '400px' });
+    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && setVisible(true), {
+      rootMargin: '400px',
+    });
     io.observe(ref.current);
     return () => io.disconnect();
   }, [lazy, visible]);
   return (
     <div ref={ref} className={`page-preview${shadow ? ' shadow' : ''}`} style={{ width, height: PAGE_H_PX * k }}>
       {visible ? (
-        <div style={{ transform: `scale(${k})`, transformOrigin: 'top left', width: PAGE_W_PX, height: PAGE_H_PX }}>{children}</div>
+        <div style={{ transform: `scale(${k})`, transformOrigin: 'top left', width: PAGE_W_PX, height: PAGE_H_PX }}>
+          {children}
+        </div>
       ) : (
         <div className="page-placeholder" />
       )}
@@ -30,7 +44,17 @@ export function PagePreview({ width, children, lazy, shadow = true }: { width: n
 }
 
 /** Doble página (izquierda + derecha). */
-export function SpreadPreview({ width, left, right, lazy }: { width: number; left?: ReactNode; right?: ReactNode; lazy?: boolean }) {
+export function SpreadPreview({
+  width,
+  left,
+  right,
+  lazy,
+}: {
+  width: number;
+  left?: ReactNode;
+  right?: ReactNode;
+  lazy?: boolean;
+}) {
   const pw = width / 2;
   return (
     <div className="spread-preview" style={{ width }}>

@@ -15,11 +15,16 @@ import { MiniGrid } from './MiniGrid';
 import { ClueCard, Polaroid, Rich, RichLines } from './parts';
 
 /* ---------------------------------------------------- escenario de ejemplo */
-const cellsEx = Array.from({ length: 16 }, (_, i) => (i < 8 ? { room: 'cocina', floor: 'k' } : { room: 'terraza', floor: 't' }));
+const cellsEx = Array.from({ length: 16 }, (_, i) =>
+  i < 8 ? { room: 'cocina', floor: 'k' } : { room: 'terraza', floor: 't' },
+);
 export const EXAMPLE_SCENARIO: Scenario = {
   id: '__example',
   name: 'Ejemplo',
-  floors: { k: { pattern: 'hydraulic', colors: ['#f4ead8', '#d98b62'] }, t: { pattern: 'deck', colors: ['#d8b48c', '#c49d74'] } },
+  floors: {
+    k: { pattern: 'hydraulic', colors: ['#f4ead8', '#d98b62'] },
+    t: { pattern: 'deck', colors: ['#d8b48c', '#c49d74'] },
+  },
   board: {
     rows: 4,
     cols: 4,
@@ -38,7 +43,13 @@ export const EXAMPLE_SCENARIO: Scenario = {
   },
 };
 
-const pigeon = (bg: string, color: string): AvatarSpec => ({ ...DEFAULT_AVATAR, kind: 'animal', animal: 'pigeon', animalColor: color, bg });
+const pigeon = (bg: string, color: string): AvatarSpec => ({
+  ...DEFAULT_AVATAR,
+  kind: 'animal',
+  animal: 'pigeon',
+  animalColor: color,
+  bg,
+});
 export const EXAMPLE_PEOPLE = [
   { id: 'P', name: 'Paca', avatar: pigeon('#e8a33c', '#a7b0bb'), clue: 'Estaba al lado de la **mesa**.' },
   { id: 'T', name: 'Toni', avatar: pigeon('#5aa7b5', '#8d96a3'), clue: 'Estaba en la **tumbona**.' },
@@ -50,19 +61,39 @@ const CROQUETA: AvatarSpec = { ...DEFAULT_AVATAR, kind: 'object', object: 'croqu
 const cx = (cell: number) => (cell % 4) * CELL;
 const cy = (cell: number) => Math.floor(cell / 4) * CELL;
 const Letter = ({ cell, l }: { cell: number; l: string }) => (
-  <text x={cx(cell) + 16} y={cy(cell) + 34} fontFamily="Roboto Slab" fontWeight={700} fontSize={30} fill="#16141a" stroke="#ffffff" strokeWidth={6} paintOrder="stroke">
+  <text
+    x={cx(cell) + 16}
+    y={cy(cell) + 34}
+    fontFamily="Roboto Slab"
+    fontWeight={700}
+    fontSize={30}
+    fill="#16141a"
+    stroke="#ffffff"
+    strokeWidth={6}
+    paintOrder="stroke"
+  >
     {l}
   </text>
 );
 const Cross = ({ cell, color = '#16141a' }: { cell: number; color?: string }) => (
   <g stroke={color} strokeWidth={13} strokeLinecap="round">
-    <path d={`M${cx(cell) + 28},${cy(cell) + 28} L${cx(cell) + 72},${cy(cell) + 72} M${cx(cell) + 72},${cy(cell) + 28} L${cx(cell) + 28},${cy(cell) + 72}`} />
+    <path
+      d={`M${cx(cell) + 28},${cy(cell) + 28} L${cx(cell) + 72},${cy(cell) + 72} M${cx(cell) + 72},${cy(cell) + 28} L${cx(cell) + 28},${cy(cell) + 72}`}
+    />
   </g>
 );
 const Circle = ({ cell, l, color = '#2e8b3e' }: { cell: number; l: string; color?: string }) => (
   <g>
     <circle cx={cx(cell) + 50} cy={cy(cell) + 50} r={32} fill="#ffffff" stroke={color} strokeWidth={8} />
-    <text x={cx(cell) + 50} y={cy(cell) + 63} textAnchor="middle" fontFamily="Roboto Slab" fontWeight={700} fontSize={38} fill="#16141a">
+    <text
+      x={cx(cell) + 50}
+      y={cy(cell) + 63}
+      textAnchor="middle"
+      fontFamily="Roboto Slab"
+      fontWeight={700}
+      fontSize={38}
+      fill="#16141a"
+    >
       {l}
     </text>
   </g>
@@ -80,11 +111,43 @@ function ExampleBoard({ overlay, width, labels = true }: { overlay?: ReactNode; 
 function narratorAvatar(project: Project): AvatarSpec {
   const ch = project.book.narratorCharacterId ? findCharacter(project, project.book.narratorCharacterId) : undefined;
   const base = ch?.avatar ?? { ...DEFAULT_AVATAR, facialHair: 'chevron', hair: 'short' };
-  return withOverrides(base, { hat: 'police', hatColor: '#26324a', outfit: 'shirt', outfitColor: '#3b5a8c', bg: '#00000000' });
+  return withOverrides(base, {
+    hat: 'police',
+    hatColor: '#26324a',
+    outfit: 'shirt',
+    outfitColor: '#3b5a8c',
+    bg: '#00000000',
+  });
 }
 
-const Panel = ({ x, y, w, h, color = '#d5e4f5', shadow = '#b3c6df', children }: { x: number; y: number; w: number; h: number; color?: string; shadow?: string; children: ReactNode }) => (
-  <div className="panel" style={{ left: `${x}mm`, top: `${y}mm`, width: `${w}mm`, height: `${h}mm`, background: color, boxShadow: `0 0.9mm 0 ${shadow}` }}>
+const Panel = ({
+  x,
+  y,
+  w,
+  h,
+  color = '#d5e4f5',
+  shadow = '#b3c6df',
+  children,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  color?: string;
+  shadow?: string;
+  children: ReactNode;
+}) => (
+  <div
+    className="panel"
+    style={{
+      left: `${x}mm`,
+      top: `${y}mm`,
+      width: `${w}mm`,
+      height: `${h}mm`,
+      background: color,
+      boxShadow: `0 0.9mm 0 ${shadow}`,
+    }}
+  >
     {children}
   </div>
 );
@@ -99,7 +162,19 @@ export function InstructionsPage1({ project, bleed }: { project: Project; bleed?
         <div style={{ position: 'absolute', left: '-2mm', top: '1mm', width: '24mm', height: '24mm' }}>
           <Avatar spec={nav} size="100%" noBackground />
         </div>
-        <div style={{ position: 'absolute', left: '22mm', top: '2mm', right: '3mm', background: '#ffffff', borderRadius: '6mm', padding: '2mm 4mm', boxShadow: '0 0.7mm 0 #b3c6df', textAlign: 'center' }}>
+        <div
+          style={{
+            position: 'absolute',
+            left: '22mm',
+            top: '2mm',
+            right: '3mm',
+            background: '#ffffff',
+            borderRadius: '6mm',
+            padding: '2mm 4mm',
+            boxShadow: '0 0.7mm 0 #b3c6df',
+            textAlign: 'center',
+          }}
+        >
           <div style={{ fontWeight: 700, fontSize: '12.5pt' }}>{t('welcomeTitle')}</div>
           <div style={{ fontFamily: 'var(--font-serif)', fontSize: '8.6pt', lineHeight: 1.15 }}>
             <Rich text={t('welcomeText')} />
@@ -114,14 +189,34 @@ export function InstructionsPage1({ project, bleed }: { project: Project; bleed?
           <p style={{ fontFamily: 'var(--font-serif)', fontSize: '8.4pt', textAlign: 'left' }}>
             <Rich text={t('overviewIntro')} />
           </p>
-          <ul style={{ margin: '0.6mm 0 0', paddingLeft: '5mm', textAlign: 'left', fontFamily: 'var(--font-serif)', fontSize: '8.4pt', lineHeight: 1.16 }}>
+          <ul
+            style={{
+              margin: '0.6mm 0 0',
+              paddingLeft: '5mm',
+              textAlign: 'left',
+              fontFamily: 'var(--font-serif)',
+              fontSize: '8.4pt',
+              lineHeight: 1.16,
+            }}
+          >
             {(['rule1', 'rule2', 'rule3', 'rule4'] as TextKey[]).map((k) => (
               <li key={k}>
                 <Rich text={t(k)} />
               </li>
             ))}
           </ul>
-          <div style={{ marginTop: '1.4mm', background: '#fbe3a3', borderRadius: '3mm', padding: '1.2mm 2.5mm', fontFamily: 'var(--font-serif)', fontSize: '8pt', lineHeight: 1.15, textAlign: 'left' }}>
+          <div
+            style={{
+              marginTop: '1.4mm',
+              background: '#fbe3a3',
+              borderRadius: '3mm',
+              padding: '1.2mm 2.5mm',
+              fontFamily: 'var(--font-serif)',
+              fontSize: '8pt',
+              lineHeight: 1.15,
+              textAlign: 'left',
+            }}
+          >
             <b style={{ fontFamily: 'var(--font-slab)' }}>{t('twistTitle')} </b>
             <Rich text={t('twistText')} />
           </div>
@@ -158,7 +253,20 @@ export function InstructionsPage1({ project, bleed }: { project: Project; bleed?
         <div style={{ position: 'absolute', left: '52mm', top: '15mm' }}>
           <ExampleBoard width="60mm" />
         </div>
-        <div style={{ position: 'absolute', left: '50mm', right: '3mm', top: '73mm', background: '#fbe3a3', borderRadius: '3mm', padding: '1.2mm 2mm', fontFamily: 'var(--font-serif)', fontSize: '7.4pt', lineHeight: 1.12 }}>
+        <div
+          style={{
+            position: 'absolute',
+            left: '50mm',
+            right: '3mm',
+            top: '73mm',
+            background: '#fbe3a3',
+            borderRadius: '3mm',
+            padding: '1.2mm 2mm',
+            fontFamily: 'var(--font-serif)',
+            fontSize: '7.4pt',
+            lineHeight: 1.12,
+          }}
+        >
           <Rich text={t('noteBeside')} />
         </div>
       </Panel>
@@ -193,7 +301,18 @@ export function InstructionsPage2({ project, bleed }: { project: Project; bleed?
             }
           />
         </div>
-        <div style={{ position: 'absolute', left: '88mm', top: '24mm', width: '25mm', fontFamily: 'var(--font-hand)', fontSize: '10pt', color: '#2f5f9e', lineHeight: 1.05 }}>
+        <div
+          style={{
+            position: 'absolute',
+            left: '88mm',
+            top: '24mm',
+            width: '25mm',
+            fontFamily: 'var(--font-hand)',
+            fontSize: '10pt',
+            color: '#2f5f9e',
+            lineHeight: 1.05,
+          }}
+        >
           P = Paca
           <br />T = Toni
           <br />L = Lola
@@ -207,11 +326,23 @@ export function InstructionsPage2({ project, bleed }: { project: Project; bleed?
           </div>
         </div>
         <div style={{ position: 'absolute', left: '52mm', top: '3mm', width: '26mm' }}>
-          <MiniGrid rows={4} cols={4} width="24mm" marks={{ 3: { letter: 'L', circle: 'plain' } }} shaded={[0, 1, 2, 7, 11, 15]} />
+          <MiniGrid
+            rows={4}
+            cols={4}
+            width="24mm"
+            marks={{ 3: { letter: 'L', circle: 'plain' } }}
+            shaded={[0, 1, 2, 7, 11, 15]}
+          />
           <div style={{ fontFamily: 'var(--font-serif)', fontSize: '7pt', textAlign: 'center' }}>{t('importantA')}</div>
         </div>
         <div style={{ position: 'absolute', left: '84mm', top: '3mm', width: '28mm' }}>
-          <MiniGrid rows={4} cols={4} width="24mm" marks={{ 3: { letter: 'L', circle: 'plain' }, 0: 'x', 1: 'x', 2: 'x', 7: 'x', 11: 'x', 15: 'x' }} shaded={[0, 1, 2, 7, 11, 15]} />
+          <MiniGrid
+            rows={4}
+            cols={4}
+            width="24mm"
+            marks={{ 3: { letter: 'L', circle: 'plain' }, 0: 'x', 1: 'x', 2: 'x', 7: 'x', 11: 'x', 15: 'x' }}
+            shaded={[0, 1, 2, 7, 11, 15]}
+          />
           <div style={{ fontFamily: 'var(--font-serif)', fontSize: '7pt', textAlign: 'center' }}>{t('importantB')}</div>
         </div>
       </Panel>
@@ -343,12 +474,36 @@ export function InstructionsPage3({ project, bleed }: { project: Project; bleed?
             }
           />
         </div>
-        <div style={{ position: 'absolute', left: '62mm', top: '18mm', width: '48mm', textAlign: 'center', fontFamily: 'var(--font-serif)', fontSize: '8.4pt', lineHeight: 1.15 }}>
+        <div
+          style={{
+            position: 'absolute',
+            left: '62mm',
+            top: '18mm',
+            width: '48mm',
+            textAlign: 'center',
+            fontFamily: 'var(--font-serif)',
+            fontSize: '8.4pt',
+            lineHeight: 1.15,
+          }}
+        >
           <Rich text={t('culpritCaption')} />
         </div>
-        <div style={{ position: 'absolute', left: '72mm', top: '36mm', width: '30mm', height: '34mm', borderRadius: '50%', border: '0.8mm solid #6b3a3a' }} />
+        <div
+          style={{
+            position: 'absolute',
+            left: '72mm',
+            top: '36mm',
+            width: '30mm',
+            height: '34mm',
+            borderRadius: '50%',
+            border: '0.8mm solid #6b3a3a',
+          }}
+        />
         <Polaroid avatar={jail} name="Paca" x={78} y={41} width={18} />
-        <svg viewBox="0 0 100 100" style={{ position: 'absolute', left: '79.6mm', top: '42.6mm', width: '14.8mm', height: '14.8mm' }}>
+        <svg
+          viewBox="0 0 100 100"
+          style={{ position: 'absolute', left: '79.6mm', top: '42.6mm', width: '14.8mm', height: '14.8mm' }}
+        >
           {[12, 30, 48, 66, 84].map((x) => (
             <rect key={x} x={x - 4} y={0} width={8} height={100} fill="#6d4c41" />
           ))}
@@ -358,10 +513,32 @@ export function InstructionsPage3({ project, bleed }: { project: Project; bleed?
       <div style={{ position: 'absolute', left: '4mm', top: '147mm', width: '26mm', height: '30mm' }}>
         <Avatar spec={nav} size="100%" noBackground />
       </div>
-      <div className="panel" style={{ left: '28mm', top: '147mm', width: '38mm', background: '#d5e4f5', padding: '2mm', fontFamily: 'var(--font-serif)', fontSize: '8.4pt', textAlign: 'center' }}>
+      <div
+        className="panel"
+        style={{
+          left: '28mm',
+          top: '147mm',
+          width: '38mm',
+          background: '#d5e4f5',
+          padding: '2mm',
+          fontFamily: 'var(--font-serif)',
+          fontSize: '8.4pt',
+          textAlign: 'center',
+        }}
+      >
         <Rich text={t('narratorBubble2')} />
       </div>
-      <div className="panel" style={{ left: '70mm', top: '153mm', width: '51mm', background: '#c9d9f0', padding: '2mm 3mm', textAlign: 'center' }}>
+      <div
+        className="panel"
+        style={{
+          left: '70mm',
+          top: '153mm',
+          width: '51mm',
+          background: '#c9d9f0',
+          padding: '2mm 3mm',
+          textAlign: 'center',
+        }}
+      >
         <div style={{ fontWeight: 700, fontSize: '10pt' }}>{t('doubtsTitle')}</div>
         <div style={{ fontFamily: 'var(--font-serif)', fontSize: '7.8pt', lineHeight: 1.12 }}>
           <Rich text={t('doubtsText')} />
@@ -379,8 +556,19 @@ function ObjIcon({ type, variant, label }: { type: string; variant?: string; lab
   const [w, h] = def.size;
   return (
     <div style={{ textAlign: 'center', width: '19mm' }}>
-      <svg viewBox={`-6 -6 ${w * 100 + 12} ${h * 100 + 12}`} style={{ height: '11mm', maxWidth: '18mm', display: 'block', margin: '0 auto' }}>
-        {r({ w, h, W: w * 100, H: h * 100, color: def.color, variant: variant ?? def.variants?.[0], uid: `ic-${type}` })}
+      <svg
+        viewBox={`-6 -6 ${w * 100 + 12} ${h * 100 + 12}`}
+        style={{ height: '11mm', maxWidth: '18mm', display: 'block', margin: '0 auto' }}
+      >
+        {r({
+          w,
+          h,
+          W: w * 100,
+          H: h * 100,
+          color: def.color,
+          variant: variant ?? def.variants?.[0],
+          uid: `ic-${type}`,
+        })}
       </svg>
       <div style={{ fontFamily: 'var(--font-slab)', fontSize: '7.4pt' }}>{label}</div>
     </div>
@@ -391,7 +579,20 @@ export function InstructionsPage4({ project, bleed }: { project: Project; bleed?
   const t = (k: TextKey) => bookText(project.book.texts, k);
   return (
     <div className={`book-page right${bleed ? ' bleed' : ''}`}>
-      <div style={{ position: 'absolute', top: '6mm', left: 0, right: 0, textAlign: 'center', fontFamily: 'var(--font-title)', fontWeight: 800, fontSize: '15pt' }}>{t('objectsTitle')}</div>
+      <div
+        style={{
+          position: 'absolute',
+          top: '6mm',
+          left: 0,
+          right: 0,
+          textAlign: 'center',
+          fontFamily: 'var(--font-title)',
+          fontWeight: 800,
+          fontSize: '15pt',
+        }}
+      >
+        {t('objectsTitle')}
+      </div>
       <Panel x={6} y={16} w={85} h={26} color="#c9ecb6" shadow="#9fcb8a">
         <div style={{ textAlign: 'center', fontWeight: 700, fontSize: '10pt', marginTop: '1mm' }}>{t('canTitle')}</div>
         <div style={{ display: 'flex', justifyContent: 'space-around', marginTop: '0.5mm' }}>
@@ -411,7 +612,9 @@ export function InstructionsPage4({ project, bleed }: { project: Project; bleed?
         </div>
       </Panel>
       <Panel x={6} y={45} w={115} h={26} color="#f6c3c3" shadow="#d89a9a">
-        <div style={{ textAlign: 'center', fontWeight: 700, fontSize: '10pt', marginTop: '1mm' }}>{t('cannotTitle')}</div>
+        <div style={{ textAlign: 'center', fontWeight: 700, fontSize: '10pt', marginTop: '1mm' }}>
+          {t('cannotTitle')}
+        </div>
         <div style={{ display: 'flex', justifyContent: 'space-around', marginTop: '0.5mm' }}>
           <ObjIcon type="table" label="Mesa" />
           <ObjIcon type="tv" label="Televisor" />
@@ -421,11 +624,32 @@ export function InstructionsPage4({ project, bleed }: { project: Project; bleed?
         </div>
       </Panel>
       <Panel x={6} y={74} w={115} h={13} color="#cfe3f5" shadow="#a9c3dc">
-        <div style={{ padding: '1.4mm 3mm', fontFamily: 'var(--font-serif)', fontSize: '7.8pt', lineHeight: 1.12, textAlign: 'center' }}>
+        <div
+          style={{
+            padding: '1.4mm 3mm',
+            fontFamily: 'var(--font-serif)',
+            fontSize: '7.8pt',
+            lineHeight: 1.12,
+            textAlign: 'center',
+          }}
+        >
           <Rich text={t('windowNote')} />
         </div>
       </Panel>
-      <div style={{ position: 'absolute', top: '91mm', left: 0, right: 0, textAlign: 'center', fontFamily: 'var(--font-title)', fontWeight: 800, fontSize: '15pt' }}>{t('tipsTitle')}</div>
+      <div
+        style={{
+          position: 'absolute',
+          top: '91mm',
+          left: 0,
+          right: 0,
+          textAlign: 'center',
+          fontFamily: 'var(--font-title)',
+          fontWeight: 800,
+          fontSize: '15pt',
+        }}
+      >
+        {t('tipsTitle')}
+      </div>
       {(
         [
           ['tip1Title', 'tip1', 101, 19],
@@ -449,13 +673,49 @@ export function InstructionsPage4({ project, bleed }: { project: Project; bleed?
           </div>
         </div>
         <div style={{ position: 'absolute', left: '14mm', top: '17mm' }}>
-          <MiniGrid rows={3} cols={3} width="18mm" marks={{ 0: { letter: 'A' }, 4: { letter: 'A' }, 1: 'x', 3: 'x' }} shaded={[1, 3]} />
+          <MiniGrid
+            rows={3}
+            cols={3}
+            width="18mm"
+            marks={{ 0: { letter: 'A' }, 4: { letter: 'A' }, 1: 'x', 3: 'x' }}
+            shaded={[1, 3]}
+          />
         </div>
-        <div style={{ position: 'absolute', left: '34mm', top: '20mm', width: '22mm', fontFamily: 'var(--font-serif)', fontSize: '7pt', lineHeight: 1.1 }}>A está en una de estas dos celdas: nadie puede estar en las marcadas.</div>
+        <div
+          style={{
+            position: 'absolute',
+            left: '34mm',
+            top: '20mm',
+            width: '22mm',
+            fontFamily: 'var(--font-serif)',
+            fontSize: '7pt',
+            lineHeight: 1.1,
+          }}
+        >
+          A está en una de estas dos celdas: nadie puede estar en las marcadas.
+        </div>
         <div style={{ position: 'absolute', left: '62mm', top: '17mm' }}>
-          <MiniGrid rows={3} cols={3} width="18mm" marks={{ 2: { letter: 'B' }, 5: { letter: 'B' }, 8: 'x' }} shaded={[2, 5, 8]} />
+          <MiniGrid
+            rows={3}
+            cols={3}
+            width="18mm"
+            marks={{ 2: { letter: 'B' }, 5: { letter: 'B' }, 8: 'x' }}
+            shaded={[2, 5, 8]}
+          />
         </div>
-        <div style={{ position: 'absolute', left: '82mm', top: '20mm', width: '30mm', fontFamily: 'var(--font-serif)', fontSize: '7pt', lineHeight: 1.1 }}>B solo puede estar en la columna 3: nadie más puede usar esa columna.</div>
+        <div
+          style={{
+            position: 'absolute',
+            left: '82mm',
+            top: '20mm',
+            width: '30mm',
+            fontFamily: 'var(--font-serif)',
+            fontSize: '7pt',
+            lineHeight: 1.1,
+          }}
+        >
+          B solo puede estar en la columna 3: nadie más puede usar esa columna.
+        </div>
       </Panel>
       <div className="page-number right">7</div>
     </div>

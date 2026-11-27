@@ -28,9 +28,20 @@ export const chair: ObjRenderer = ({ W, H, color, variant }) => {
       return (
         <g>
           {softShadow(cx - 28, cy - 28, 56, 58)}
-          <path d={`M${cx - 30},${cy - 18} Q${cx},${cy - 44} ${cx + 30},${cy - 18} L${cx + 26},${cy - 8} Q${cx},${cy - 30} ${cx - 26},${cy - 8} Z`} fill={shade(c, 0.08)} stroke={OUT} strokeWidth={SW} />
+          <path
+            d={`M${cx - 30},${cy - 18} Q${cx},${cy - 44} ${cx + 30},${cy - 18} L${cx + 26},${cy - 8} Q${cx},${cy - 30} ${cx - 26},${cy - 8} Z`}
+            fill={shade(c, 0.08)}
+            stroke={OUT}
+            strokeWidth={SW}
+          />
           <rect x={cx - 26} y={cy - 10} width={52} height={40} rx={10} fill={c} stroke={OUT} strokeWidth={SW} />
-          {variant === 'terraza' && <path d={`M${cx - 18},${cy} L${cx + 18},${cy} M${cx - 18},${cy + 10} L${cx + 18},${cy + 10} M${cx - 18},${cy + 20} L${cx + 18},${cy + 20}`} stroke={dk} strokeWidth={2} />}
+          {variant === 'terraza' && (
+            <path
+              d={`M${cx - 18},${cy} L${cx + 18},${cy} M${cx - 18},${cy + 10} L${cx + 18},${cy + 10} M${cx - 18},${cy + 20} L${cx + 18},${cy + 20}`}
+              stroke={dk}
+              strokeWidth={2}
+            />
+          )}
         </g>
       );
     }
@@ -56,8 +67,21 @@ export const chair: ObjRenderer = ({ W, H, color, variant }) => {
       return (
         <g>
           {softShadow(cx - 32, cy - 32, 64, 66, 14)}
-          <path d={`M${cx - 30},${cy + 30} L${cx - 30},${cy - 18} Q${cx - 30},${cy - 38} ${cx - 12},${cy - 38} L${cx + 12},${cy - 38} Q${cx + 30},${cy - 38} ${cx + 30},${cy - 18} L${cx + 30},${cy + 30} Q${cx},${cy + 36} ${cx - 30},${cy + 30} Z`} fill={color} stroke={OUT} strokeWidth={SW} strokeLinejoin="round" />
-          <path d={`M${cx - 20},${cy - 22} Q${cx},${cy - 30} ${cx + 20},${cy - 22}`} stroke={lt} strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.7} />
+          <path
+            d={`M${cx - 30},${cy + 30} L${cx - 30},${cy - 18} Q${cx - 30},${cy - 38} ${cx - 12},${cy - 38} L${cx + 12},${cy - 38} Q${cx + 30},${cy - 38} ${cx + 30},${cy - 18} L${cx + 30},${cy + 30} Q${cx},${cy + 36} ${cx - 30},${cy + 30} Z`}
+            fill={color}
+            stroke={OUT}
+            strokeWidth={SW}
+            strokeLinejoin="round"
+          />
+          <path
+            d={`M${cx - 20},${cy - 22} Q${cx},${cy - 30} ${cx + 20},${cy - 22}`}
+            stroke={lt}
+            strokeWidth={4}
+            fill="none"
+            strokeLinecap="round"
+            opacity={0.7}
+          />
           <rect x={cx - 34} y={cy - 6} width={14} height={36} rx={7} fill={dk} stroke={OUT} strokeWidth={SW} />
           <rect x={cx + 20} y={cy - 6} width={14} height={36} rx={7} fill={dk} stroke={OUT} strokeWidth={SW} />
           <rect x={cx - 19} y={cy + 2} width={38} height={26} rx={7} fill={lt} stroke={OUT} strokeWidth={2} />
@@ -78,7 +102,11 @@ export const pouf: ObjRenderer = ({ W, H, color }) => (
   <g>
     <circle cx={W / 2 + 3} cy={H / 2 + 5} r={30} fill="#000" opacity={0.12} />
     <circle cx={W / 2} cy={H / 2} r={30} fill={color} stroke={OUT} strokeWidth={SW} />
-    <path d={`M${W / 2 - 20},${H / 2} L${W / 2 + 20},${H / 2} M${W / 2},${H / 2 - 20} L${W / 2},${H / 2 + 20}`} stroke={shade(color, 0.2)} strokeWidth={2} />
+    <path
+      d={`M${W / 2 - 20},${H / 2} L${W / 2 + 20},${H / 2} M${W / 2},${H / 2 - 20} L${W / 2},${H / 2 + 20}`}
+      stroke={shade(color, 0.2)}
+      strokeWidth={2}
+    />
   </g>
 );
 
@@ -93,11 +121,23 @@ export const sofa: ObjRenderer = ({ W, H, color, variant }) => {
       <rect x={m} y={m} width={W - 2 * m} height={H * 0.42} rx={14} fill={dk} stroke={OUT} strokeWidth={SW} />
       <rect x={m} y={H * 0.3} width={W - 2 * m} height={H * 0.62} rx={14} fill={color} stroke={OUT} strokeWidth={SW} />
       {[...Array(n)].map((_, i) => (
-        <rect key={i} x={m + 18 + (i * (W - 2 * m - 36)) / n + 2} y={H * 0.36} width={(W - 2 * m - 36) / n - 4} height={H * 0.46} rx={9} fill={lt} stroke={OUT} strokeWidth={2} />
+        <rect
+          key={i}
+          x={m + 18 + (i * (W - 2 * m - 36)) / n + 2}
+          y={H * 0.36}
+          width={(W - 2 * m - 36) / n - 4}
+          height={H * 0.46}
+          rx={9}
+          fill={lt}
+          stroke={OUT}
+          strokeWidth={2}
+        />
       ))}
       <rect x={m - 2} y={H * 0.26} width={20} height={H * 0.66} rx={9} fill={dk} stroke={OUT} strokeWidth={SW} />
       <rect x={W - m - 18} y={H * 0.26} width={20} height={H * 0.66} rx={9} fill={dk} stroke={OUT} strokeWidth={SW} />
-      {variant === 'chill' && <rect x={W * 0.3} y={H * 0.4} width={16} height={16} rx={4} fill="#f2c94c" stroke={OUT} strokeWidth={2} />}
+      {variant === 'chill' && (
+        <rect x={W * 0.3} y={H * 0.4} width={16} height={16} rx={4} fill="#f2c94c" stroke={OUT} strokeWidth={2} />
+      )}
     </g>
   );
 };
@@ -133,8 +173,20 @@ export const bench: ObjRenderer = ({ W, H, color, variant }) => {
   return (
     <g>
       {softShadow(6, H * 0.25, W - 12, H * 0.5)}
-      <rect x={6} y={H * 0.25} width={W - 12} height={H * 0.5} rx={stone ? 10 : 4} fill={stone ? '#cfc8bb' : color} stroke={OUT} strokeWidth={SW} />
-      {!stone && [0.38, 0.5, 0.62].map((k) => <line key={k} x1={10} y1={H * k} x2={W - 10} y2={H * k} stroke={dk} strokeWidth={1.6} />)}
+      <rect
+        x={6}
+        y={H * 0.25}
+        width={W - 12}
+        height={H * 0.5}
+        rx={stone ? 10 : 4}
+        fill={stone ? '#cfc8bb' : color}
+        stroke={OUT}
+        strokeWidth={SW}
+      />
+      {!stone &&
+        [0.38, 0.5, 0.62].map((k) => (
+          <line key={k} x1={10} y1={H * k} x2={W - 10} y2={H * k} stroke={dk} strokeWidth={1.6} />
+        ))}
     </g>
   );
 };
@@ -153,9 +205,26 @@ export const lounger: ObjRenderer = ({ W, H, color }) => (
   <g>
     {softShadow(18, 10, W - 36, H - 20)}
     <rect x={18} y={10} width={W - 36} height={H - 20} rx={10} fill={color} stroke={OUT} strokeWidth={SW} />
-    <rect x={18} y={10} width={W - 36} height={H * 0.3} rx={10} fill={shade(color, 0.1)} stroke={OUT} strokeWidth={SW} />
+    <rect
+      x={18}
+      y={10}
+      width={W - 36}
+      height={H * 0.3}
+      rx={10}
+      fill={shade(color, 0.1)}
+      stroke={OUT}
+      strokeWidth={SW}
+    />
     {[...Array(Math.round(H / 25))].map((_, i) => (
-      <line key={i} x1={24} y1={H * 0.3 + 10 + i * 22} x2={W - 24} y2={H * 0.3 + 10 + i * 22} stroke={shade(color, 0.2)} strokeWidth={2} />
+      <line
+        key={i}
+        x1={24}
+        y1={H * 0.3 + 10 + i * 22}
+        x2={W - 24}
+        y2={H * 0.3 + 10 + i * 22}
+        stroke={shade(color, 0.2)}
+        strokeWidth={2}
+      />
     ))}
   </g>
 );
@@ -189,14 +258,59 @@ export const bed: ObjRenderer = ({ W, H, color }) => {
       <rect x={m} y={m} width={W - 2 * m} height={H - 2 * m} rx={10} fill="#eef2f4" stroke={OUT} strokeWidth={SW} />
       {double ? (
         <>
-          <rect x={m + 10} y={m + 8} width={(W - 2 * m) / 2 - 16} height={H * 0.17} rx={9} fill="#f9fbfc" stroke={OUT} strokeWidth={2.4} />
-          <rect x={W / 2 + 6} y={m + 8} width={(W - 2 * m) / 2 - 16} height={H * 0.17} rx={9} fill="#f9fbfc" stroke={OUT} strokeWidth={2.4} />
+          <rect
+            x={m + 10}
+            y={m + 8}
+            width={(W - 2 * m) / 2 - 16}
+            height={H * 0.17}
+            rx={9}
+            fill="#f9fbfc"
+            stroke={OUT}
+            strokeWidth={2.4}
+          />
+          <rect
+            x={W / 2 + 6}
+            y={m + 8}
+            width={(W - 2 * m) / 2 - 16}
+            height={H * 0.17}
+            rx={9}
+            fill="#f9fbfc"
+            stroke={OUT}
+            strokeWidth={2.4}
+          />
         </>
       ) : (
-        <rect x={m + 10} y={m + 8} width={W - 2 * m - 20} height={H * 0.16} rx={9} fill="#f9fbfc" stroke={OUT} strokeWidth={2.4} />
+        <rect
+          x={m + 10}
+          y={m + 8}
+          width={W - 2 * m - 20}
+          height={H * 0.16}
+          rx={9}
+          fill="#f9fbfc"
+          stroke={OUT}
+          strokeWidth={2.4}
+        />
       )}
-      <rect x={m} y={H * 0.36} width={W - 2 * m} height={H - H * 0.36 - m} rx={8} fill={color} stroke={OUT} strokeWidth={SW} />
-      <rect x={m} y={H * 0.36} width={W - 2 * m} height={14} rx={6} fill={shade(color, -0.25)} stroke={OUT} strokeWidth={2} />
+      <rect
+        x={m}
+        y={H * 0.36}
+        width={W - 2 * m}
+        height={H - H * 0.36 - m}
+        rx={8}
+        fill={color}
+        stroke={OUT}
+        strokeWidth={SW}
+      />
+      <rect
+        x={m}
+        y={H * 0.36}
+        width={W - 2 * m}
+        height={14}
+        rx={6}
+        fill={shade(color, -0.25)}
+        stroke={OUT}
+        strokeWidth={2}
+      />
     </g>
   );
 };
@@ -208,17 +322,38 @@ export const carpet: ObjRenderer = ({ W, H, color, variant }) => {
     return (
       <g>
         <ellipse cx={W / 2} cy={H / 2} rx={W / 2 - m} ry={H / 2 - m} fill={color} stroke={dk} strokeWidth={4} />
-        <ellipse cx={W / 2} cy={H / 2} rx={W / 2 - m - 12} ry={H / 2 - m - 12} fill="none" stroke={dk} strokeWidth={2.5} />
+        <ellipse
+          cx={W / 2}
+          cy={H / 2}
+          rx={W / 2 - m - 12}
+          ry={H / 2 - m - 12}
+          fill="none"
+          stroke={dk}
+          strokeWidth={2.5}
+        />
       </g>
     );
   }
   return (
     <g>
       <rect x={m} y={m} width={W - 2 * m} height={H - 2 * m} fill={color} stroke={dk} strokeWidth={4} />
-      <rect x={m + 10} y={m + 10} width={W - 2 * m - 20} height={H - 2 * m - 20} fill="none" stroke={dk} strokeWidth={2.5} />
+      <rect
+        x={m + 10}
+        y={m + 10}
+        width={W - 2 * m - 20}
+        height={H - 2 * m - 20}
+        fill="none"
+        stroke={dk}
+        strokeWidth={2.5}
+      />
       {variant === 'persa' && (
         <g>
-          <path d={`M${W / 2},${m + 22} L${W - m - 22},${H / 2} L${W / 2},${H - m - 22} L${m + 22},${H / 2} Z`} fill={shade(color, 0.12)} stroke={dk} strokeWidth={2} />
+          <path
+            d={`M${W / 2},${m + 22} L${W - m - 22},${H / 2} L${W / 2},${H - m - 22} L${m + 22},${H / 2} Z`}
+            fill={shade(color, 0.12)}
+            stroke={dk}
+            strokeWidth={2}
+          />
           <circle cx={W / 2} cy={H / 2} r={8} fill={dk} />
         </g>
       )}
@@ -228,7 +363,16 @@ export const carpet: ObjRenderer = ({ W, H, color, variant }) => {
 
 export const towel: ObjRenderer = ({ W, H, color }) => (
   <g>
-    <rect x={14} y={8} width={W - 28} height={H - 16} rx={4} fill="#ffffff" stroke={shade(color, 0.2)} strokeWidth={2} />
+    <rect
+      x={14}
+      y={8}
+      width={W - 28}
+      height={H - 16}
+      rx={4}
+      fill="#ffffff"
+      stroke={shade(color, 0.2)}
+      strokeWidth={2}
+    />
     {[...Array(Math.round(H / 24))].map((_, i) => (
       <rect key={i} x={14} y={14 + i * 24} width={W - 28} height={10} fill={color} />
     ))}
@@ -238,9 +382,22 @@ export const towel: ObjRenderer = ({ W, H, color }) => (
 export const hammock: ObjRenderer = ({ W, H, color }) => (
   <g>
     <line x1={W / 2} y1={4} x2={W / 2} y2={H - 4} stroke="#7a5a3a" strokeWidth={3} />
-    <path d={`M${W / 2 - 22},${18} Q${W / 2 - 34},${H / 2} ${W / 2 - 22},${H - 18} L${W / 2 + 22},${H - 18} Q${W / 2 + 34},${H / 2} ${W / 2 + 22},${18} Z`} fill={color} stroke={OUT} strokeWidth={SW} />
+    <path
+      d={`M${W / 2 - 22},${18} Q${W / 2 - 34},${H / 2} ${W / 2 - 22},${H - 18} L${W / 2 + 22},${H - 18} Q${W / 2 + 34},${H / 2} ${W / 2 + 22},${18} Z`}
+      fill={color}
+      stroke={OUT}
+      strokeWidth={SW}
+    />
     {[...Array(4)].map((_, i) => (
-      <line key={i} x1={W / 2 - 22} y1={30 + i * ((H - 60) / 3)} x2={W / 2 + 22} y2={30 + i * ((H - 60) / 3)} stroke={shade(color, 0.25)} strokeWidth={3} />
+      <line
+        key={i}
+        x1={W / 2 - 22}
+        y1={30 + i * ((H - 60) / 3)}
+        x2={W / 2 + 22}
+        y2={30 + i * ((H - 60) / 3)}
+        stroke={shade(color, 0.25)}
+        strokeWidth={3}
+      />
     ))}
   </g>
 );
@@ -263,17 +420,50 @@ export const table: ObjRenderer = ({ W, H, color, variant }) => {
         <g>
           <ellipse cx={W / 2 + 3} cy={H / 2 + 6} rx={W / 2 - m} ry={H / 2 - m} fill="#000" opacity={0.13} />
           <ellipse cx={W / 2} cy={H / 2} rx={W / 2 - m} ry={H / 2 - m} fill={color} stroke={OUT} strokeWidth={SW} />
-          <ellipse cx={W / 2} cy={H / 2} rx={W / 2 - m - 8} ry={H / 2 - m - 8} fill="none" stroke={shade(color, -0.25)} strokeWidth={2} />
+          <ellipse
+            cx={W / 2}
+            cy={H / 2}
+            rx={W / 2 - m - 8}
+            ry={H / 2 - m - 8}
+            fill="none"
+            stroke={shade(color, -0.25)}
+            strokeWidth={2}
+          />
           {(variant === 'bingo' || variant === 'trofeo') && (
             <g>
-              <rect x={W / 2 - 24} y={H / 2 - 16} width={22} height={14} fill="#fff8e1" stroke="#c9a227" strokeWidth={1.4} />
-              <rect x={W / 2 + 2} y={H / 2 + 2} width={22} height={14} fill="#fff8e1" stroke="#c9a227" strokeWidth={1.4} />
+              <rect
+                x={W / 2 - 24}
+                y={H / 2 - 16}
+                width={22}
+                height={14}
+                fill="#fff8e1"
+                stroke="#c9a227"
+                strokeWidth={1.4}
+              />
+              <rect
+                x={W / 2 + 2}
+                y={H / 2 + 2}
+                width={22}
+                height={14}
+                fill="#fff8e1"
+                stroke="#c9a227"
+                strokeWidth={1.4}
+              />
             </g>
           )}
           {variant === 'trofeo' && (
             <g>
               {/* Pivote metálico de «línea» y dos copas */}
-              <rect x={W / 2 + 4} y={H / 2 - 30} width={10} height={26} rx={2} fill="#c9ccd1" stroke={OUT} strokeWidth={1.6} />
+              <rect
+                x={W / 2 + 4}
+                y={H / 2 - 30}
+                width={10}
+                height={26}
+                rx={2}
+                fill="#c9ccd1"
+                stroke={OUT}
+                strokeWidth={1.6}
+              />
               <ellipse cx={W / 2 + 9} cy={H / 2 - 30} rx={9} ry={4} fill="#e6e8eb" stroke={OUT} strokeWidth={1.4} />
               <ellipse cx={W / 2 + 9} cy={H / 2 - 4} rx={11} ry={4} fill="#a9adb3" stroke={OUT} strokeWidth={1.4} />
               <circle cx={W / 2 - 18} cy={H / 2 + 14} r={7} fill="#e8f7e0" stroke={OUT} strokeWidth={1.4} />
@@ -288,14 +478,50 @@ export const table: ObjRenderer = ({ W, H, color, variant }) => {
       return (
         <g>
           {softShadow(m, m, W - 2 * m, H - 2 * m - 10)}
-          <rect x={m} y={m} width={W - 2 * m} height={H - 2 * m - 10} rx={4} fill={cloth ? '#ffffff' : color} stroke={OUT} strokeWidth={SW} />
-          {cloth && <rect x={m + 6} y={m + 6} width={W - 2 * m - 12} height={H - 2 * m - 22} rx={3} fill="none" stroke={color} strokeWidth={3} strokeDasharray="8 5" />}
-          <rect x={m} y={H - m - 12} width={W - 2 * m} height={8} fill={cloth ? '#e8e3da' : dk} stroke={OUT} strokeWidth={2} />
+          <rect
+            x={m}
+            y={m}
+            width={W - 2 * m}
+            height={H - 2 * m - 10}
+            rx={4}
+            fill={cloth ? '#ffffff' : color}
+            stroke={OUT}
+            strokeWidth={SW}
+          />
+          {cloth && (
+            <rect
+              x={m + 6}
+              y={m + 6}
+              width={W - 2 * m - 12}
+              height={H - 2 * m - 22}
+              rx={3}
+              fill="none"
+              stroke={color}
+              strokeWidth={3}
+              strokeDasharray="8 5"
+            />
+          )}
+          <rect
+            x={m}
+            y={H - m - 12}
+            width={W - 2 * m}
+            height={8}
+            fill={cloth ? '#e8e3da' : dk}
+            stroke={OUT}
+            strokeWidth={2}
+          />
           {cloth &&
             [...Array(Math.max(1, Math.round(W / 100)))].map((_, i) =>
               [...Array(Math.max(1, Math.round(H / 100)))].map((__, j) => (
                 <g key={`${i}-${j}`}>
-                  <circle cx={i * 100 + 50} cy={j * 100 + 44} r={11} fill="#f7f7f7" stroke="#cfcfcf" strokeWidth={1.5} />
+                  <circle
+                    cx={i * 100 + 50}
+                    cy={j * 100 + 44}
+                    r={11}
+                    fill="#f7f7f7"
+                    stroke="#cfcfcf"
+                    strokeWidth={1.5}
+                  />
                   <circle cx={i * 100 + 50} cy={j * 100 + 44} r={6} fill="#eae6df" />
                 </g>
               )),
@@ -307,7 +533,16 @@ export const table: ObjRenderer = ({ W, H, color, variant }) => {
       return (
         <g>
           {softShadow(m, m, W - 2 * m, H - 2 * m)}
-          <rect x={m} y={m} width={W - 2 * m} height={H - 2 * m - 8} rx={6} fill="#f6f6f4" stroke={OUT} strokeWidth={SW} />
+          <rect
+            x={m}
+            y={m}
+            width={W - 2 * m}
+            height={H - 2 * m - 8}
+            rx={6}
+            fill="#f6f6f4"
+            stroke={OUT}
+            strokeWidth={SW}
+          />
           <rect x={m} y={H - m - 10} width={W - 2 * m} height={6} fill="#dcdcd8" stroke={OUT} strokeWidth={1.5} />
         </g>
       );
@@ -321,7 +556,16 @@ export const table: ObjRenderer = ({ W, H, color, variant }) => {
           {softShadow(x0, y0, size, size, 3)}
           <rect x={x0} y={y0} width={size} height={size} fill="#f4efe4" stroke={OUT} strokeWidth={SW} />
           {[...Array(16)].map((_, i) =>
-            (Math.floor(i / 4) + (i % 4)) % 2 ? <rect key={i} x={x0 + (i % 4) * cell} y={y0 + Math.floor(i / 4) * cell} width={cell} height={cell} fill="#2b2b2b" /> : null,
+            (Math.floor(i / 4) + (i % 4)) % 2 ? (
+              <rect
+                key={i}
+                x={x0 + (i % 4) * cell}
+                y={y0 + Math.floor(i / 4) * cell}
+                width={cell}
+                height={cell}
+                fill="#2b2b2b"
+              />
+            ) : null,
           )}
           <rect x={x0} y={y0} width={size} height={size} fill="none" stroke={OUT} strokeWidth={SW} />
         </g>
@@ -331,7 +575,16 @@ export const table: ObjRenderer = ({ W, H, color, variant }) => {
       return (
         <g>
           {softShadow(m, m, W - 2 * m, H - 2 * m)}
-          <rect x={m} y={m} width={W - 2 * m} height={H - 2 * m - 10} rx={3} fill="#1e1c22" stroke="#0e0d10" strokeWidth={SW} />
+          <rect
+            x={m}
+            y={m}
+            width={W - 2 * m}
+            height={H - 2 * m - 10}
+            rx={3}
+            fill="#1e1c22"
+            stroke="#0e0d10"
+            strokeWidth={SW}
+          />
           <rect x={m + 4} y={m + 4} width={W - 2 * m - 8} height={4} fill="#3a3640" />
           <rect x={m} y={H - m - 12} width={W - 2 * m} height={8} fill="#111" />
         </g>
@@ -341,7 +594,16 @@ export const table: ObjRenderer = ({ W, H, color, variant }) => {
       return (
         <g>
           {softShadow(m, m, W - 2 * m, H - 2 * m)}
-          <rect x={m} y={m} width={W - 2 * m} height={H - 2 * m - 12} rx={3} fill={color} stroke={OUT} strokeWidth={SW} />
+          <rect
+            x={m}
+            y={m}
+            width={W - 2 * m}
+            height={H - 2 * m - 12}
+            rx={3}
+            fill={color}
+            stroke={OUT}
+            strokeWidth={SW}
+          />
           <rect x={m} y={H - m - 14} width={W - 2 * m} height={8} fill={dk} stroke={OUT} strokeWidth={2} />
           {pl.map((c, i) => (
             <ellipse key={i} cx={W / 2} cy={H / 2 - 4 - i * 4} rx={20} ry={7} fill={c} stroke={OUT} strokeWidth={1.4} />
@@ -360,7 +622,17 @@ export const table: ObjRenderer = ({ W, H, color, variant }) => {
     case 'cristal':
       return (
         <g>
-          <rect x={m} y={m} width={W - 2 * m} height={H - 2 * m} rx={4} fill="#d8eef5" fillOpacity={0.7} stroke={OUT} strokeWidth={SW} />
+          <rect
+            x={m}
+            y={m}
+            width={W - 2 * m}
+            height={H - 2 * m}
+            rx={4}
+            fill="#d8eef5"
+            fillOpacity={0.7}
+            stroke={OUT}
+            strokeWidth={SW}
+          />
           <path d={`M${m + 10},${m + 30} L${m + 30},${m + 10}`} stroke="#ffffff" strokeWidth={4} />
         </g>
       );
@@ -368,7 +640,16 @@ export const table: ObjRenderer = ({ W, H, color, variant }) => {
       return (
         <g>
           {softShadow(m, m, W - 2 * m, H - 2 * m)}
-          <rect x={m} y={m} width={W - 2 * m} height={H - 2 * m - 12} rx={3} fill={color} stroke={OUT} strokeWidth={SW} />
+          <rect
+            x={m}
+            y={m}
+            width={W - 2 * m}
+            height={H - 2 * m - 12}
+            rx={3}
+            fill={color}
+            stroke={OUT}
+            strokeWidth={SW}
+          />
           <rect x={m} y={H - m - 14} width={W - 2 * m} height={8} fill={dk} stroke={OUT} strokeWidth={2} />
           {legs(H - m - 7)}
         </g>
@@ -382,7 +663,16 @@ export const desk: ObjRenderer = ({ W, H, color }) => (
     <rect x={8} y={12} width={W - 16} height={H - 30} rx={3} fill={color} stroke={OUT} strokeWidth={SW} />
     <rect x={8} y={H - 20} width={W - 16} height={8} fill={shade(color, 0.22)} stroke={OUT} strokeWidth={2} />
     <rect x={W / 2 - 20} y={22} width={40} height={24} rx={2} fill="#3b3b44" stroke={OUT} strokeWidth={2} />
-    <rect x={20} y={30} width={22} height={28} fill="#ffffff" stroke="#bbb" strokeWidth={1} transform={`rotate(-8 30 44)`} />
+    <rect
+      x={20}
+      y={30}
+      width={22}
+      height={28}
+      fill="#ffffff"
+      stroke="#bbb"
+      strokeWidth={1}
+      transform={`rotate(-8 30 44)`}
+    />
   </g>
 );
 
@@ -393,7 +683,16 @@ export const counter: ObjRenderer = ({ W, H, color, variant }) => {
     <g>
       {softShadow(4, 8, W - 8, H - 16)}
       <rect x={4} y={8} width={W - 8} height={H - 16} rx={4} fill={color} stroke={OUT} strokeWidth={SW} />
-      <rect x={4} y={8} width={W - 8} height={14} rx={4} fill={neon ? '#ff3b6b' : shade(color, -0.2)} stroke={OUT} strokeWidth={2} />
+      <rect
+        x={4}
+        y={8}
+        width={W - 8}
+        height={14}
+        rx={4}
+        fill={neon ? '#ff3b6b' : shade(color, -0.2)}
+        stroke={OUT}
+        strokeWidth={2}
+      />
       {variant === 'sushi' &&
         [...Array(Math.round(W / 50))].map((_, i) => (
           <g key={i}>
@@ -405,8 +704,28 @@ export const counter: ObjRenderer = ({ W, H, color, variant }) => {
       {variant === 'bar' &&
         [...Array(Math.round(W / 60))].map((_, i) => (
           <g key={i}>
-            <rect x={18 + i * 60} y={H / 2 - 6} width={10} height={18} rx={2} fill="#9ccc65" fillOpacity={0.8} stroke={OUT} strokeWidth={1.4} />
-            <rect x={36 + i * 60} y={H / 2 - 2} width={8} height={14} rx={2} fill="#f6c453" fillOpacity={0.9} stroke={OUT} strokeWidth={1.4} />
+            <rect
+              x={18 + i * 60}
+              y={H / 2 - 6}
+              width={10}
+              height={18}
+              rx={2}
+              fill="#9ccc65"
+              fillOpacity={0.8}
+              stroke={OUT}
+              strokeWidth={1.4}
+            />
+            <rect
+              x={36 + i * 60}
+              y={H / 2 - 2}
+              width={8}
+              height={14}
+              rx={2}
+              fill="#f6c453"
+              fillOpacity={0.9}
+              stroke={OUT}
+              strokeWidth={1.4}
+            />
           </g>
         ))}
       <line x1={8} y1={H - 14} x2={W - 8} y2={H - 14} stroke={dk} strokeWidth={2} />
@@ -417,7 +736,12 @@ export const counter: ObjRenderer = ({ W, H, color, variant }) => {
 export const reception: ObjRenderer = ({ W, H, color }) => (
   <g>
     {softShadow(6, 18, W - 12, H - 34)}
-    <path d={`M6,${H - 16} L6,30 Q${W / 2},10 ${W - 6},30 L${W - 6},${H - 16} Z`} fill={color} stroke={OUT} strokeWidth={SW} />
+    <path
+      d={`M6,${H - 16} L6,30 Q${W / 2},10 ${W - 6},30 L${W - 6},${H - 16} Z`}
+      fill={color}
+      stroke={OUT}
+      strokeWidth={SW}
+    />
     <path d={`M14,36 Q${W / 2},18 ${W - 14},36`} stroke={shade(color, -0.25)} strokeWidth={6} fill="none" />
     <circle cx={W - 30} cy={H / 2 + 6} r={6} fill="#f2c94c" stroke={OUT} strokeWidth={1.5} />
   </g>
@@ -440,8 +764,21 @@ export const stall: ObjRenderer = ({ W, H, color, variant }) => {
       {[...Array(Math.round(W / 26))].map((_, i) => (
         <circle key={i} cx={22 + i * 26} cy={H * 0.62} r={9} fill={g[i % g.length]} stroke={OUT} strokeWidth={1.4} />
       ))}
-      <path d={`M4,${H * 0.36} L${W - 4},${H * 0.36} L${W - 10},8 L10,8 Z`} fill="#ffffff" stroke={OUT} strokeWidth={SW} />
-      {[...Array(stripes)].map((_, i) => (i % 2 ? null : <path key={i} d={`M${10 + (i * (W - 20)) / stripes},8 L${4 + (i * (W - 8)) / stripes},${H * 0.36} L${4 + ((i + 1) * (W - 8)) / stripes},${H * 0.36} L${10 + ((i + 1) * (W - 20)) / stripes},8 Z`} fill={color} />))}
+      <path
+        d={`M4,${H * 0.36} L${W - 4},${H * 0.36} L${W - 10},8 L10,8 Z`}
+        fill="#ffffff"
+        stroke={OUT}
+        strokeWidth={SW}
+      />
+      {[...Array(stripes)].map((_, i) =>
+        i % 2 ? null : (
+          <path
+            key={i}
+            d={`M${10 + (i * (W - 20)) / stripes},8 L${4 + (i * (W - 8)) / stripes},${H * 0.36} L${4 + ((i + 1) * (W - 8)) / stripes},${H * 0.36} L${10 + ((i + 1) * (W - 20)) / stripes},8 Z`}
+            fill={color}
+          />
+        ),
+      )}
       <path d={`M4,${H * 0.36} L${W - 4},${H * 0.36}`} stroke={OUT} strokeWidth={SW} />
     </g>
   );
@@ -454,7 +791,16 @@ export const tv: ObjRenderer = ({ W, H, color }) => {
   return (
     <g>
       {softShadow(cx - 32, cy - 24, 64, 52, 6)}
-      <rect x={cx - 34} y={cy + 12} width={68} height={16} rx={4} fill={shade(color, 0.25)} stroke={OUT} strokeWidth={SW} />
+      <rect
+        x={cx - 34}
+        y={cy + 12}
+        width={68}
+        height={16}
+        rx={4}
+        fill={shade(color, 0.25)}
+        stroke={OUT}
+        strokeWidth={SW}
+      />
       <rect x={cx - 32} y={cy - 28} width={64} height={44} rx={7} fill={color} stroke={OUT} strokeWidth={SW} />
       <rect x={cx - 24} y={cy - 21} width={48} height={30} rx={3} fill="#f7f7fb" stroke={OUT} strokeWidth={2} />
       <path d={`M${cx - 4},${cy - 14} l0,14 m0,-14 l8,-2 l0,4`} stroke={OUT} strokeWidth={2.5} fill="none" />
@@ -472,9 +818,22 @@ export const shelf: ObjRenderer = ({ W, H, color }) => {
       <rect x={m} y={m} width={W - 2 * m} height={H - 2 * m} rx={2} fill={color} stroke={OUT} strokeWidth={SW} />
       {[0, 1, 2].map((row) => (
         <g key={row}>
-          <rect x={m + 5} y={m + 5 + row * ((H - 2 * m - 10) / 3)} width={W - 2 * m - 10} height={(H - 2 * m - 10) / 3 - 4} fill={shade(color, 0.3)} />
+          <rect
+            x={m + 5}
+            y={m + 5 + row * ((H - 2 * m - 10) / 3)}
+            width={W - 2 * m - 10}
+            height={(H - 2 * m - 10) / 3 - 4}
+            fill={shade(color, 0.3)}
+          />
           {[...Array(Math.floor((W - 2 * m - 12) / 9))].map((_, i) => (
-            <rect key={i} x={m + 7 + i * 9} y={m + 9 + row * ((H - 2 * m - 10) / 3) + (i % 3)} width={6} height={(H - 2 * m - 10) / 3 - 10 - (i % 3)} fill={books[(i + row) % books.length]} />
+            <rect
+              key={i}
+              x={m + 7 + i * 9}
+              y={m + 9 + row * ((H - 2 * m - 10) / 3) + (i % 3)}
+              width={6}
+              height={(H - 2 * m - 10) / 3 - 10 - (i % 3)}
+              fill={books[(i + row) % books.length]}
+            />
           ))}
         </g>
       ))}
@@ -522,7 +881,9 @@ export const piano: ObjRenderer = ({ W, H }) => (
     {softShadow(8, 10, W - 16, H - 20)}
     <rect x={8} y={10} width={W - 16} height={H - 20} rx={6} fill="#1f1f22" stroke={OUT} strokeWidth={SW} />
     <rect x={14} y={H - 34} width={W - 28} height={18} fill="#ffffff" stroke={OUT} strokeWidth={1.5} />
-    {[...Array(Math.floor((W - 28) / 8))].map((_, i) => (i % 7 === 2 || i % 7 === 6 ? null : <rect key={i} x={18 + i * 8} y={H - 34} width={4} height={10} fill="#111" />))}
+    {[...Array(Math.floor((W - 28) / 8))].map((_, i) =>
+      i % 7 === 2 || i % 7 === 6 ? null : <rect key={i} x={18 + i * 8} y={H - 34} width={4} height={10} fill="#111" />,
+    )}
   </g>
 );
 
@@ -574,7 +935,19 @@ export const kitchen: ObjRenderer = ({ W, H, color, variant }) => {
               <rect x={x + 24} y={40} width={52} height={30} rx={3} fill="#5d4037" opacity={0.8} />
             </g>
           );
-        return <rect key={i} x={x + 18} y={34} width={64} height={40} rx={3} fill={shade(color, 0.04)} stroke={shade(color, 0.15)} strokeWidth={1.5} />;
+        return (
+          <rect
+            key={i}
+            x={x + 18}
+            y={34}
+            width={64}
+            height={40}
+            rx={3}
+            fill={shade(color, 0.04)}
+            stroke={shade(color, 0.15)}
+            strokeWidth={1.5}
+          />
+        );
       })}
     </g>
   );
@@ -614,7 +987,17 @@ export const sink: ObjRenderer = ({ W, H }) => (
 export const shower: ObjRenderer = ({ W, H, color }) => (
   <g>
     <rect x={8} y={8} width={W - 16} height={H - 16} rx={4} fill={color} stroke={OUT} strokeWidth={SW} />
-    {[...Array(4)].map((_, i) => [...Array(4)].map((__, j) => <circle key={`${i}${j}`} cx={22 + i * ((W - 44) / 3)} cy={22 + j * ((H - 44) / 3)} r={2} fill={shade(color, 0.3)} />))}
+    {[...Array(4)].map((_, i) =>
+      [...Array(4)].map((__, j) => (
+        <circle
+          key={`${i}${j}`}
+          cx={22 + i * ((W - 44) / 3)}
+          cy={22 + j * ((H - 44) / 3)}
+          r={2}
+          fill={shade(color, 0.3)}
+        />
+      )),
+    )}
     <circle cx={W / 2} cy={H / 2} r={8} fill="#b0bec5" stroke={OUT} strokeWidth={2} />
   </g>
 );

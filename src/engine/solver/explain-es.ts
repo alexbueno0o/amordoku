@@ -56,10 +56,15 @@ function reason(step: Step, m: Model, o: ExplainOptions): string | null {
         : `${P(0)} tiene que estar en la columna ${step.info.col! + 1}: nadie más puede usarla.`;
     case 'relation': {
       if (!clue || !('q' in clue)) return null;
-      return contract(`Como ${nm(o, m, m.index.get(clue.p)!)} ${clueTxt.replace(/^estaba/, 'estaba')}, se descartan varias celdas.`);
+      return contract(
+        `Como ${nm(o, m, m.index.get(clue.p)!)} ${clueTxt.replace(/^estaba/, 'estaba')}, se descartan varias celdas.`,
+      );
     }
     case 'room': {
-      const room = step.info.room !== undefined ? roomRef({ ...o.text, bold: false }, m.board.rooms[step.info.room].id) : 'esa división';
+      const room =
+        step.info.room !== undefined
+          ? roomRef({ ...o.text, bold: false }, m.board.rooms[step.info.room].id)
+          : 'esa división';
       switch (step.info.because) {
         case 'aloneOthers':
           return `${P(0)} estaba en ${room} sin compañía: nadie más puede entrar ahí.`;
@@ -83,15 +88,21 @@ function reason(step: Step, m: Model, o: ExplainOptions): string | null {
       }
     }
     case 'count':
-      return clue ? `Por la pista «${autoClueText(clue, { ...o.text, bold: false }).replace(/\.$/, '')}», se descartan varias celdas.` : null;
+      return clue
+        ? `Por la pista «${autoClueText(clue, { ...o.text, bold: false }).replace(/\.$/, '')}», se descartan varias celdas.`
+        : null;
     case 'intersection': {
       const cells = step.info.cells ?? [];
       return `${P(0)} solo puede estar en ${cells.map((c) => cellTag(m, c)).join(' o ')}; cualquiera de ellas bloquea las celdas que se cruzan.`;
     }
     case 'subset': {
       const names = step.persons.map((p) => nm(o, m, p));
-      const who = names.length === 2 ? `${names[0]} y ${names[1]}` : `${names.slice(0, -1).join(', ')} y ${names[names.length - 1]}`;
-      if (step.info.rows) return `${who} se reparten las filas ${step.info.rows.map((r) => r + 1).join(' y ')}: nadie más puede usarlas.`;
+      const who =
+        names.length === 2
+          ? `${names[0]} y ${names[1]}`
+          : `${names.slice(0, -1).join(', ')} y ${names[names.length - 1]}`;
+      if (step.info.rows)
+        return `${who} se reparten las filas ${step.info.rows.map((r) => r + 1).join(' y ')}: nadie más puede usarlas.`;
       return `${who} se reparten las columnas ${step.info.cols!.map((c) => c + 1).join(' y ')}: nadie más puede usarlas.`;
     }
     case 'trial': {
@@ -148,7 +159,11 @@ export function explainSolution(m: Model, h: HumanResult, o: ExplainOptions): st
   const target = m.target;
   const lines = items.map((it, idx) => {
     const placedTxt = it.placed
-      .map((pl) => (pl.p === target ? `${nm(o, m, pl.p)} en la última celda libre (${cellTag(m, pl.cell)})` : `${nm(o, m, pl.p)} en ${cellTag(m, pl.cell)}`))
+      .map((pl) =>
+        pl.p === target
+          ? `${nm(o, m, pl.p)} en la última celda libre (${cellTag(m, pl.cell)})`
+          : `${nm(o, m, pl.p)} en ${cellTag(m, pl.cell)}`,
+      )
       .join(', ');
     const reasons = it.reasons.slice(0, 2).join(' ');
     if (!reasons) {
@@ -166,7 +181,9 @@ export function explainSolution(m: Model, h: HumanResult, o: ExplainOptions): st
     const tCell = h.placement[m.ids[target]];
     const room = roomOfCell(o, m, tCell);
     const cName = personPhrase(o.text.name(o.culpritId), o.text.article?.(o.culpritId));
-    lines.push(`Solo ${cName} estaba a solas con ${nm(o, m, target)}, en ${room}. ¡${capitalize(cName)} es ${o.culpritRef ?? 'el asesino'}!`);
+    lines.push(
+      `Solo ${cName} estaba a solas con ${nm(o, m, target)}, en ${room}. ¡${capitalize(cName)} es ${o.culpritRef ?? 'el asesino'}!`,
+    );
   }
   return lines.map(contract).map(capitalizeLine);
 }

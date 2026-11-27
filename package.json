@@ -1,29 +1,37 @@
 {
   "name": "amordoku",
-  "version": "1.0.0",
-  "description": "Crea un libro de acertijos lógicos tipo Murdoku personalizado con tus recuerdos: personajes, escenarios, generador de casos y exportación a PDF.",
+  "version": "1.1.0",
+  "description": "Build a personalised book of Murdoku-style logic puzzles: characters, floor plans, a clue generator with uniqueness guarantees and print-ready PDF export.",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run",
     "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check \"src/**/*.{ts,tsx,css}\" \"tests/**/*.ts\" \"scripts/**/*.{ts,tsx}\"",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"tests/**/*.ts\" \"scripts/**/*.{ts,tsx}\"",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build",
+    "bench": "tsx scripts/bench.ts",
     "pdf": "tsx scripts/pdf.tsx",
     "example": "tsx examples/build.ts",
-    "libro": "tsx private/build.ts"
+    "book:private": "tsx private/build.ts"
   },
   "keywords": [
     "murdoku",
-    "puzzle",
-    "logic",
+    "logic-puzzle",
+    "constraint-satisfaction",
+    "puzzle-generator",
+    "solver",
     "react",
     "typescript",
     "vite",
-    "gift"
+    "web-worker",
+    "pdf"
   ],
   "author": "Alejandro Bueno (https://github.com/alexbueno0o)",
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE",
   "dependencies": {
     "@fontsource/anton": "^5.3.0",
     "@fontsource/caveat": "^5.3.0",
@@ -37,13 +45,20 @@
     "zustand": "^4.5.5"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.63.0",
     "@types/node": "^22.10.1",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^15.15.0",
     "playwright": "^1.63.0",
+    "prettier": "^3.10.1",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3",
+    "typescript-eslint": "^8.74.0",
     "vite": "^5.4.11",
     "vitest": "^2.1.8"
   },

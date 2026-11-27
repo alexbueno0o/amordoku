@@ -19,7 +19,8 @@ export const DEFAULT_TEXTS = {
     'En este libro no todo son asesinatos: a veces buscarás a quien se comió la última croqueta, a quien consoló a alguien o a quien robó un beso. El papelito de cada caso te dice qué buscas.',
   stepTitle: 'Paso a paso',
   stepIntro: 'Un ejemplo: 3 sospechosos y 1 víctima en una escena de 4 × 4 con dos divisiones.',
-  noteBeside: '**NOTA:** «al lado de» significa justo encima, debajo, a la izquierda o a la derecha de algo, y en la misma división.',
+  noteBeside:
+    '**NOTA:** «al lado de» significa justo encima, debajo, a la izquierda o a la derecha de algo, y en la misma división.',
   cluesTitle: 'Ahora, examinemos las pistas.',
   cluesStep1: '1. Según sus pistas, Paca, Toni y Lola pueden estar en estas celdas:',
   importantTitle: '¡IMPORTANTE!',
@@ -35,7 +36,8 @@ export const DEFAULT_TEXTS = {
   culpritCaption: '¡Paca estaba a solas con la croqueta en la cocina! Paca es la culpable.',
   narratorBubble2: '¿Paca, eh? Ya me olía yo algo. ¡Que la detengan!',
   doubtsTitle: '¿Alguna duda?',
-  doubtsText: 'Al final tienes un glosario y las soluciones explicadas paso a paso. ¡A investigar! Estos casos no se resuelven solos.',
+  doubtsText:
+    'Al final tienes un glosario y las soluciones explicadas paso a paso. ¡A investigar! Estos casos no se resuelven solos.',
   objectsTitle: 'Lista de objetos',
   canTitle: 'Se pueden ocupar',
   cannotTitle: 'No se pueden ocupar',

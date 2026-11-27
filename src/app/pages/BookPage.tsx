@@ -9,16 +9,82 @@ import { DEFAULT_TEXTS, type TextKey } from '../../domain/bookTexts';
 import { displayName } from '../../domain/caseModel';
 import { CharacterPicker } from '../components/CharacterPicker';
 import { SpreadPreview } from '../components/PagePreview';
-import { Badge, Button, ColorField, Field, NumberInput, Section, Select, TextArea, TextInput, Toggle } from '../components/ui';
+import {
+  Badge,
+  Button,
+  ColorField,
+  Field,
+  NumberInput,
+  Section,
+  Select,
+  TextArea,
+  TextInput,
+  Toggle,
+} from '../components/ui';
 import { go } from '../lib/router';
 import { fullCaseOrder, useProject } from '../store/projectStore';
 
 type Tab = 'orden' | 'portada' | 'textos' | 'vista';
 
 const TEXT_GROUPS: { title: string; keys: TextKey[] }[] = [
-  { title: 'Bienvenida y reglas', keys: ['welcomeTitle', 'welcomeText', 'goalTitle', 'goalText', 'overviewTitle', 'overviewIntro', 'rule1', 'rule2', 'rule3', 'rule4', 'twistTitle', 'twistText'] },
-  { title: 'Ejemplo paso a paso', keys: ['stepTitle', 'stepIntro', 'noteBeside', 'cluesTitle', 'cluesStep1', 'importantTitle', 'importantText', 'importantA', 'importantB', 'cluesStep2', 'cluesStep3', 'step4', 'step5', 'culpritTitle', 'culpritText', 'culpritCaption', 'narratorBubble2', 'doubtsTitle', 'doubtsText'] },
-  { title: 'Objetos y consejos', keys: ['objectsTitle', 'canTitle', 'cannotTitle', 'windowTitle', 'windowNote', 'tipsTitle', 'tip1Title', 'tip1', 'tip2Title', 'tip2', 'tip3Title', 'tip3'] },
+  {
+    title: 'Bienvenida y reglas',
+    keys: [
+      'welcomeTitle',
+      'welcomeText',
+      'goalTitle',
+      'goalText',
+      'overviewTitle',
+      'overviewIntro',
+      'rule1',
+      'rule2',
+      'rule3',
+      'rule4',
+      'twistTitle',
+      'twistText',
+    ],
+  },
+  {
+    title: 'Ejemplo paso a paso',
+    keys: [
+      'stepTitle',
+      'stepIntro',
+      'noteBeside',
+      'cluesTitle',
+      'cluesStep1',
+      'importantTitle',
+      'importantText',
+      'importantA',
+      'importantB',
+      'cluesStep2',
+      'cluesStep3',
+      'step4',
+      'step5',
+      'culpritTitle',
+      'culpritText',
+      'culpritCaption',
+      'narratorBubble2',
+      'doubtsTitle',
+      'doubtsText',
+    ],
+  },
+  {
+    title: 'Objetos y consejos',
+    keys: [
+      'objectsTitle',
+      'canTitle',
+      'cannotTitle',
+      'windowTitle',
+      'windowNote',
+      'tipsTitle',
+      'tip1Title',
+      'tip1',
+      'tip2Title',
+      'tip2',
+      'tip3Title',
+      'tip3',
+    ],
+  },
   { title: 'Glosario y agradecimientos', keys: ['glossaryTitle', 'ackTitle', 'acknowledgements'] },
 ];
 
@@ -54,7 +120,10 @@ function OrderTab() {
   const [drag, setDrag] = useState<string | null>(null);
   return (
     <div className="card">
-      <p className="muted">Arrastra los casos (o usa las flechas) para cambiar el orden. Lo ideal es ir de menos a más difícil y dejar el más especial para el final.</p>
+      <p className="muted">
+        Arrastra los casos (o usa las flechas) para cambiar el orden. Lo ideal es ir de menos a más difícil y dejar el
+        más especial para el final.
+      </p>
       <ol className="order-list">
         {order.map((id, i) => {
           const c = project.cases.find((x) => x.id === id)!;
@@ -78,10 +147,17 @@ function OrderTab() {
               <span className="order-title">
                 <b>{c.title}</b>
                 <small>
-                  {scen?.name ?? 'sin escenario'} · {scen ? `${scen.board.rows}×${scen.board.cols}` : ''} · culpable: {c.culpritId ? displayName(project, c, c.culpritId) : '¿?'}
+                  {scen?.name ?? 'sin escenario'} · {scen ? `${scen.board.rows}×${scen.board.cols}` : ''} · culpable:{' '}
+                  {c.culpritId ? displayName(project, c, c.culpritId) : '¿?'}
                 </small>
               </span>
-              {c.difficulty ? <Badge>{c.difficulty.label} · {c.difficulty.score}</Badge> : <Badge color="#f6d6d6">sin pistas</Badge>}
+              {c.difficulty ? (
+                <Badge>
+                  {c.difficulty.label} · {c.difficulty.score}
+                </Badge>
+              ) : (
+                <Badge color="#f6d6d6">sin pistas</Badge>
+              )}
               <Button small kind="ghost" onClick={() => moveCase(id, i - 1)} disabled={i === 0}>
                 ▲
               </Button>
@@ -124,10 +200,23 @@ function CoverTab() {
               <TextInput value={b.publisher} onChange={(publisher) => updateBook({ publisher })} />
             </Field>
             <Field label="Color de portada">
-              <ColorField value={b.coverColor} onChange={(coverColor) => updateBook({ coverColor })} swatches={['#7b2a5a', '#1d3557', '#2a9d8f', '#c0392b', '#e76f51', '#3f6f5a', '#5b3a6b', '#1f1f1f'].map((id) => ({ id }))} />
+              <ColorField
+                value={b.coverColor}
+                onChange={(coverColor) => updateBook({ coverColor })}
+                swatches={['#7b2a5a', '#1d3557', '#2a9d8f', '#c0392b', '#e76f51', '#3f6f5a', '#5b3a6b', '#1f1f1f'].map(
+                  (id) => ({ id }),
+                )}
+              />
             </Field>
             <Field label="Escenario de la portada">
-              <Select value={b.coverScenarioId ?? ''} onChange={(v) => updateBook({ coverScenarioId: v || undefined })} options={[{ id: '', label: '— Ninguno —' }, ...project.scenarios.map((s) => ({ id: s.id, label: s.name }))]} />
+              <Select
+                value={b.coverScenarioId ?? ''}
+                onChange={(v) => updateBook({ coverScenarioId: v || undefined })}
+                options={[
+                  { id: '', label: '— Ninguno —' },
+                  ...project.scenarios.map((s) => ({ id: s.id, label: s.name })),
+                ]}
+              />
             </Field>
           </div>
           <Field label="Retratos sobre el plano de la portada (fila y columna empiezan en 0)">
@@ -137,10 +226,27 @@ function CoverTab() {
                   {avatar(cp.characterId) && <Avatar spec={avatar(cp.characterId)!} size={36} />}
                   <b>{name(cp.characterId)}</b>
                   <span className="muted">fila</span>
-                  <NumberInput value={cp.r} min={0} max={(cover?.board.rows ?? 12) - 1} onChange={(r) => updateBook({ coverPortraits: b.coverPortraits.map((x, k) => (k === i ? { ...x, r } : x)) })} />
+                  <NumberInput
+                    value={cp.r}
+                    min={0}
+                    max={(cover?.board.rows ?? 12) - 1}
+                    onChange={(r) =>
+                      updateBook({ coverPortraits: b.coverPortraits.map((x, k) => (k === i ? { ...x, r } : x)) })
+                    }
+                  />
                   <span className="muted">col.</span>
-                  <NumberInput value={cp.c} min={0} max={(cover?.board.cols ?? 12) - 1} onChange={(c) => updateBook({ coverPortraits: b.coverPortraits.map((x, k) => (k === i ? { ...x, c } : x)) })} />
-                  <button className="icon-btn" onClick={() => updateBook({ coverPortraits: b.coverPortraits.filter((_, k) => k !== i) })}>
+                  <NumberInput
+                    value={cp.c}
+                    min={0}
+                    max={(cover?.board.cols ?? 12) - 1}
+                    onChange={(c) =>
+                      updateBook({ coverPortraits: b.coverPortraits.map((x, k) => (k === i ? { ...x, c } : x)) })
+                    }
+                  />
+                  <button
+                    className="icon-btn"
+                    onClick={() => updateBook({ coverPortraits: b.coverPortraits.filter((_, k) => k !== i) })}
+                  >
                     ×
                   </button>
                 </div>
@@ -166,7 +272,12 @@ function CoverTab() {
               <Select
                 value={b.narratorCharacterId ?? ''}
                 onChange={(v) => updateBook({ narratorCharacterId: v || undefined })}
-                options={[{ id: '', label: '— Ninguno —' }, ...project.characters.filter((c) => c.avatar.kind === 'person').map((c) => ({ id: c.id, label: c.name }))]}
+                options={[
+                  { id: '', label: '— Ninguno —' },
+                  ...project.characters
+                    .filter((c) => c.avatar.kind === 'person')
+                    .map((c) => ({ id: c.id, label: c.name })),
+                ]}
               />
             </Field>
           </div>
@@ -174,22 +285,44 @@ function CoverTab() {
         <Section title="Contraportada">
           <div className="grid2">
             <Field label="Pregunta grande">
-              <TextInput value={b.backCover.question} onChange={(question) => updateBook({ backCover: { ...b.backCover, question } })} />
+              <TextInput
+                value={b.backCover.question}
+                onChange={(question) => updateBook({ backCover: { ...b.backCover, question } })}
+              />
             </Field>
             <Field label="Texto del código de barras">
-              <TextInput value={b.backCover.answer} onChange={(answer) => updateBook({ backCover: { ...b.backCover, answer } })} />
+              <TextInput
+                value={b.backCover.answer}
+                onChange={(answer) => updateBook({ backCover: { ...b.backCover, answer } })}
+              />
             </Field>
             <Field label="Resumen" wide>
-              <TextArea value={b.backCover.blurb} onChange={(blurb) => updateBook({ backCover: { ...b.backCover, blurb } })} />
+              <TextArea
+                value={b.backCover.blurb}
+                onChange={(blurb) => updateBook({ backCover: { ...b.backCover, blurb } })}
+              />
             </Field>
             <Field label="Pósit del corcho" wide>
-              <TextArea value={b.backCover.note ?? ''} onChange={(note) => updateBook({ backCover: { ...b.backCover, note: note || undefined } })} rows={2} />
+              <TextArea
+                value={b.backCover.note ?? ''}
+                onChange={(note) => updateBook({ backCover: { ...b.backCover, note: note || undefined } })}
+                rows={2}
+              />
             </Field>
           </div>
           <Field label="Fotos clavadas en el corcho">
             <div className="row">
               {b.backCover.characterIds.map((id) => (
-                <span key={id} className="chip on" onClick={() => updateBook({ backCover: { ...b.backCover, characterIds: b.backCover.characterIds.filter((x) => x !== id) } })} title="Quitar">
+                <span
+                  key={id}
+                  className="chip on"
+                  onClick={() =>
+                    updateBook({
+                      backCover: { ...b.backCover, characterIds: b.backCover.characterIds.filter((x) => x !== id) },
+                    })
+                  }
+                  title="Quitar"
+                >
                   {name(id)} ×
                 </span>
               ))}
@@ -200,12 +333,28 @@ function CoverTab() {
           </Field>
         </Section>
         <Section title="Impresión">
-          <Toggle checked={b.pageNumbers} onChange={(pageNumbers) => updateBook({ pageNumbers })} label="Números de página" />
-          <Toggle checked={b.bleed} onChange={(bleed) => updateBook({ bleed })} label="Añadir 3 mm de sangrado (solo si la imprenta lo pide)" />
+          <Toggle
+            checked={b.pageNumbers}
+            onChange={(pageNumbers) => updateBook({ pageNumbers })}
+            label="Números de página"
+          />
+          <Toggle
+            checked={b.bleed}
+            onChange={(bleed) => updateBook({ bleed })}
+            label="Añadir 3 mm de sangrado (solo si la imprenta lo pide)"
+          />
         </Section>
       </div>
       <div className="sticky-preview">
-        <SpreadPreview width={560} left={allPages(project).find((p) => p.id === 'back')?.render()} right={allPages(project).find((p) => p.id === 'cover')?.render()} />
+        <SpreadPreview
+          width={560}
+          left={allPages(project)
+            .find((p) => p.id === 'back')
+            ?.render()}
+          right={allPages(project)
+            .find((p) => p.id === 'cover')
+            ?.render()}
+        />
         <p className="muted small">Así quedan la contraportada (izquierda) y la portada (derecha).</p>
       </div>
       {picker && (
@@ -213,8 +362,20 @@ function CoverTab() {
           characters={project.characters}
           onClose={() => setPicker(null)}
           onPick={(ids) => {
-            if (picker === 'cover') updateBook({ coverPortraits: [...b.coverPortraits, ...ids.map((id, k) => ({ characterId: id, r: k, c: k }))] });
-            else updateBook({ backCover: { ...b.backCover, characterIds: [...b.backCover.characterIds, ...ids.filter((id) => !b.backCover.characterIds.includes(id))] } });
+            if (picker === 'cover')
+              updateBook({
+                coverPortraits: [...b.coverPortraits, ...ids.map((id, k) => ({ characterId: id, r: k, c: k }))],
+              });
+            else
+              updateBook({
+                backCover: {
+                  ...b.backCover,
+                  characterIds: [
+                    ...b.backCover.characterIds,
+                    ...ids.filter((id) => !b.backCover.characterIds.includes(id)),
+                  ],
+                },
+              });
             setPicker(null);
           }}
         />
@@ -230,12 +391,20 @@ function TextsTab() {
   return (
     <div className="two-cols">
       <div>
-        <p className="muted">Cambia cualquier texto de las instrucciones, glosario y agradecimientos. Si dejas un campo vacío, vuelve el texto original.</p>
+        <p className="muted">
+          Cambia cualquier texto de las instrucciones, glosario y agradecimientos. Si dejas un campo vacío, vuelve el
+          texto original.
+        </p>
         {TEXT_GROUPS.map((g) => (
           <Section key={g.title} title={g.title} defaultOpen={false}>
             {g.keys.map((k) => (
               <Field key={k} label={k} wide>
-                <TextArea value={project.book.texts[k] ?? ''} placeholder={DEFAULT_TEXTS[k]} onChange={(v) => setBookText(k, v)} rows={DEFAULT_TEXTS[k].length > 90 ? 3 : 1} />
+                <TextArea
+                  value={project.book.texts[k] ?? ''}
+                  placeholder={DEFAULT_TEXTS[k]}
+                  onChange={(v) => setBookText(k, v)}
+                  rows={DEFAULT_TEXTS[k].length > 90 ? 3 : 1}
+                />
               </Field>
             ))}
           </Section>
@@ -260,12 +429,14 @@ function PreviewTab() {
         <div>
           <h2>Descargar el libro</h2>
           <p>
-            El libro tiene <b>{pages.length}</b> páginas (contando portada y contraportada) en formato <b>12,7 × 19,05 cm</b>, como el original. Las soluciones van al final.
+            El libro tiene <b>{pages.length}</b> páginas (contando portada y contraportada) en formato{' '}
+            <b>12,7 × 19,05 cm</b>, como el original. Las soluciones van al final.
           </p>
           <ol className="small">
             <li>Pulsa «Abrir para imprimir».</li>
             <li>
-              En la ventana de impresión elige <b>Guardar como PDF</b>, márgenes <b>Ninguno</b>, escala <b>100 %</b> y activa <b>Gráficos de fondo</b>.
+              En la ventana de impresión elige <b>Guardar como PDF</b>, márgenes <b>Ninguno</b>, escala <b>100 %</b> y
+              activa <b>Gráficos de fondo</b>.
             </li>
             <li>Lleva el PDF a la copistería (en el README tienes consejos de papel y encuadernación).</li>
           </ol>
@@ -283,7 +454,20 @@ function PreviewTab() {
         {sp.map((pair, i) => (
           <div key={i} className="spread-cell">
             <SpreadPreview width={520} left={pair[0]?.render()} right={pair[1]?.render()} lazy />
-            <span className="muted small">{pair.map((p) => (p?.number ? `p. ${p.number}` : p?.kind === 'cover' ? 'portada' : p?.kind === 'back' ? 'contraportada' : '')).filter(Boolean).join(' · ')}</span>
+            <span className="muted small">
+              {pair
+                .map((p) =>
+                  p?.number
+                    ? `p. ${p.number}`
+                    : p?.kind === 'cover'
+                      ? 'portada'
+                      : p?.kind === 'back'
+                        ? 'contraportada'
+                        : '',
+                )
+                .filter(Boolean)
+                .join(' · ')}
+            </span>
           </div>
         ))}
       </div>

@@ -20,7 +20,8 @@ export function defaultBook(): BookSettings {
       question: '¿Quién le robó el corazón a quién?',
       answer: 'TQM',
       characterIds: [],
-      blurb: 'Casos inspirados en nuestras historias: viajes, cenas, fiestas y algún que otro beso sospechoso. ¿Serás capaz de resolverlos todos?',
+      blurb:
+        'Casos inspirados en nuestras historias: viajes, cenas, fiestas y algún que otro beso sospechoso. ¿Serás capaz de resolverlos todos?',
       note: 'Caso abierto.\nSospechosos: tú y yo.',
     },
     caseOrder: [],
@@ -39,7 +40,14 @@ export function newScenario(id: string, size = 6): Scenario {
     id,
     name: 'Nuevo escenario',
     floors: { f1: { pattern: 'wood', colors: ['#f2d9b8', '#e7c79f'] } },
-    board: { rows: size, cols: size, cells, rooms: [{ id: 'r1', name: 'Salón', article: 'el' }], objects: [], edges: [] },
+    board: {
+      rows: size,
+      cols: size,
+      cells,
+      rooms: [{ id: 'r1', name: 'Salón', article: 'el' }],
+      objects: [],
+      edges: [],
+    },
   };
 }
 
@@ -62,4 +70,17 @@ export function newCase(id: string, scenarioId: string): CaseFile {
 }
 
 /** Colores de página parecidos a los del libro (pasteles). */
-export const PAGE_COLORS = ['#e7d3e4', '#d9eaf6', '#f6e5d3', '#e6dcf1', '#f9eccd', '#dcefe2', '#f6dcdc', '#e3e8f3', '#efe9df', '#e9f2d7', '#f4e1ec', '#d8ecec'];
+export const PAGE_COLORS = [
+  '#e7d3e4',
+  '#d9eaf6',
+  '#f6e5d3',
+  '#e6dcf1',
+  '#f9eccd',
+  '#dcefe2',
+  '#f6dcdc',
+  '#e3e8f3',
+  '#efe9df',
+  '#e9f2d7',
+  '#f4e1ec',
+  '#d8ecec',
+];

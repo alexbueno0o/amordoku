@@ -8,7 +8,19 @@ import { caseAvatar, caseClueText, caseContext, displayName } from '../domain/ca
 import type { CaseFile, Project } from '../domain/types';
 import type { Clue } from '../engine/types';
 import { BoardView, CELL, ScratchGrid } from '../render/BoardView';
-import { AnswerSlip, ClueCard, GlobalClue, LegendBox, Polaroid, polaroidHeight, PostIt, postItHeight, Rich, TipBox, TornCard } from './parts';
+import {
+  AnswerSlip,
+  ClueCard,
+  GlobalClue,
+  LegendBox,
+  Polaroid,
+  polaroidHeight,
+  PostIt,
+  postItHeight,
+  Rich,
+  TipBox,
+  TornCard,
+} from './parts';
 
 export const PAGE_W = 127;
 export const PAGE_H = 190.5;
@@ -40,7 +52,11 @@ export interface CaseLayout {
 }
 
 /** Calcula posiciones de fotos y tarjetas (mm). */
-export function layoutCase(entries: { id: string; texts: string[]; victim: boolean }[], top: number, maxBottom: number): CaseLayout {
+export function layoutCase(
+  entries: { id: string; texts: string[]; victim: boolean }[],
+  top: number,
+  maxBottom: number,
+): CaseLayout {
   const n = entries.length;
   const cols = n <= 9 ? 3 : 4;
   const rows = Math.ceil(n / cols);
@@ -103,19 +119,27 @@ export interface CaseSpreadProps {
 
 function targetText(c: CaseFile): string {
   if (c.targetText) return c.targetText;
-  return c.targetMode === 'aloneWithCulprit' ? `Estaba a solas con ${c.culpritRef}.` : 'Estaba en la última casilla libre.';
+  return c.targetMode === 'aloneWithCulprit'
+    ? `Estaba a solas con ${c.culpritRef}.`
+    : 'Estaba en la última casilla libre.';
 }
 
 /** Datos de maquetación de la página izquierda (compartidos con la derecha). */
 export function leftPageLayout(project: Project, c: CaseFile) {
   const ctx = caseContext(project, c);
   if (!ctx) return null;
-  const subjectClues = (id: string) => c.clues.filter((cl) => 'p' in cl && cl.p === id && cl.kind !== 'targetAloneWithCulprit');
+  const subjectClues = (id: string) =>
+    c.clues.filter((cl) => 'p' in cl && cl.p === id && cl.kind !== 'targetAloneWithCulprit');
   const globals = c.clues.filter((cl) => !('p' in cl) || (cl.kind === 'flavor' && !cl.p));
-  const order = [...c.people.filter((p) => p.characterId !== c.targetId), ...c.people.filter((p) => p.characterId === c.targetId)];
+  const order = [
+    ...c.people.filter((p) => p.characterId !== c.targetId),
+    ...c.people.filter((p) => p.characterId === c.targetId),
+  ];
   const entries = order.map((p) => {
     const victim = p.characterId === c.targetId;
-    const texts = victim ? [`**${c.targetLabel}**`, targetText(c)] : subjectClues(p.characterId).map((cl) => caseClueText(ctx, cl as Clue));
+    const texts = victim
+      ? [`**${c.targetLabel}**`, targetText(c)]
+      : subjectClues(p.characterId).map((cl) => caseClueText(ctx, cl as Clue));
     return { id: p.characterId, texts, victim };
   });
   const hasBottom = globals.length > 0 || !!c.tip;
@@ -141,7 +165,7 @@ export function CaseLeftPage({ project, caseFile: c, number, leftPageNumber, ble
       {lay.items.map((it) => {
         const person = c.people.find((p) => p.characterId === it.id)!;
         const av = caseAvatar(project, c, it.id) ?? DEFAULT_AVATAR;
-        const color = it.victim ? '#f2cdd0' : person.cardColor ?? mix(av.bg, '#ffffff', 0.8);
+        const color = it.victim ? '#f2cdd0' : (person.cardColor ?? mix(av.bg, '#ffffff', 0.8));
         return (
           <div key={it.id}>
             <ClueCard
@@ -160,11 +184,26 @@ export function CaseLeftPage({ project, caseFile: c, number, leftPageNumber, ble
                 </span>
               ))}
             </ClueCard>
-            <Polaroid avatar={av} name={displayName(project, c, it.id)} x={it.x} y={it.y} width={lay.polW} victim={it.victim} />
+            <Polaroid
+              avatar={av}
+              name={displayName(project, c, it.id)}
+              x={it.x}
+              y={it.y}
+              width={lay.polW}
+              victim={it.victim}
+            />
           </div>
         );
       })}
-      {postItLeft && c.postIt && <PostIt x={36} y={Math.max(lay.bottom + 7, 118)} width={46} text={c.postIt.text} signature={c.postIt.signature} />}
+      {postItLeft && c.postIt && (
+        <PostIt
+          x={36}
+          y={Math.max(lay.bottom + 7, 118)}
+          width={46}
+          text={c.postIt.text}
+          signature={c.postIt.signature}
+        />
+      )}
       {c.tip && <TipBox x={10} y={PAGE_H - 52} width={52} title={c.tip.title} text={c.tip.text} />}
       {globals.length > 0 && (
         <GlobalClue
@@ -220,12 +259,34 @@ export function CaseRightPage({ project, caseFile: c, leftPageNumber, showAnswer
         </div>
       </TornCard>
       {legend.map((t, i) => (
-        <LegendBox key={t} x={compactLegend ? 80 : 82} y={colTop + i * legendStep()} width={compactLegend ? 38 : 35} typeId={t} compact={compactLegend} />
+        <LegendBox
+          key={t}
+          x={compactLegend ? 80 : 82}
+          y={colTop + i * legendStep()}
+          width={compactLegend ? 38 : 35}
+          typeId={t}
+          compact={compactLegend}
+        />
       ))}
       {showPostIt && (
-        <PostIt x={80} y={colTop + legend.length * legendStep()} width={postW} text={c.postIt!.text} signature={c.postIt!.signature} rotate={2} fontSize={postFont} />
+        <PostIt
+          x={80}
+          y={colTop + legend.length * legendStep()}
+          width={postW}
+          text={c.postIt!.text}
+          signature={c.postIt!.signature}
+          rotate={2}
+          fontSize={postFont}
+        />
       )}
-      <AnswerSlip x={PAGE_W - 9 - 38} y={PAGE_H - 30} width={38} height={18} question={c.question} answer={culpritName} />
+      <AnswerSlip
+        x={PAGE_W - 9 - 38}
+        y={PAGE_H - 30}
+        width={38}
+        height={18}
+        question={c.question}
+        answer={culpritName}
+      />
       {leftPageNumber !== undefined && <div className="page-number right">{leftPageNumber + 1}</div>}
     </div>
   );

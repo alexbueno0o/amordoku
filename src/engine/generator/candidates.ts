@@ -72,7 +72,8 @@ export function candidateClues(o: CandidateOptions): { perPerson: Map<string, Cl
     const cell = pos[p];
     const room = b.rooms[b.roomOf[cell]];
     add(list, { kind: 'inRoom', p, room: room.id });
-    for (const r of b.rooms) if (r.id !== room.id && r.cells.some((c) => b.occupiable[c])) add(list, { kind: 'notInRoom', p, room: r.id });
+    for (const r of b.rooms)
+      if (r.id !== room.id && r.cells.some((c) => b.occupiable[c])) add(list, { kind: 'notInRoom', p, room: r.id });
     const others = b.rooms.filter((r) => r.id !== room.id && r.cells.some((c) => b.occupiable[c]));
     if (others.length) {
       const alt = o.rng.pick(others);
@@ -103,7 +104,8 @@ export function candidateClues(o: CandidateOptions): { perPerson: Map<string, Cl
     add(list, { kind: 'col', p, index: colOf(b, cell) });
     add(list, { kind: 'gridCorner', p });
     add(list, { kind: 'roomCorner', p });
-    for (const which of ['firstRow', 'lastRow', 'firstCol', 'lastCol'] as const) add(list, { kind: 'roomEdgeLine', p, which });
+    for (const which of ['firstRow', 'lastRow', 'firstCol', 'lastCol'] as const)
+      add(list, { kind: 'roomEdgeLine', p, which });
     add(list, { kind: 'alone', p });
     add(list, { kind: 'notAlone', p });
     const mates = ids.filter((q) => q !== p && b.roomOf[pos[q]] === b.roomOf[cell]);

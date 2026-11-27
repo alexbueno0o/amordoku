@@ -24,7 +24,10 @@ export function App() {
   const [section, id] = route;
   const { project, resetProject } = useProject();
   const bundled = bundledBuiltAt();
-  const newer = bundled !== undefined && bundled !== project.builtAt && (project.builtAt === undefined || bundled > project.builtAt);
+  const newer =
+    bundled !== undefined &&
+    bundled !== project.builtAt &&
+    (project.builtAt === undefined || bundled > project.builtAt);
   if (section === 'imprimir') return <PrintView what={id === 'caso' ? 'case' : 'book'} caseId={route[2]} />;
   return (
     <div className="app">
@@ -47,7 +50,12 @@ export function App() {
           Hay una versión más nueva del proyecto generada con los scripts.{' '}
           <button
             onClick={() => {
-              if (confirm('Se cargará la versión nueva y se perderán los cambios hechos en la app desde entonces. ¿Seguir?')) resetProject();
+              if (
+                confirm(
+                  'Se cargará la versión nueva y se perderán los cambios hechos en la app desde entonces. ¿Seguir?',
+                )
+              )
+                resetProject();
             }}
           >
             Cargarla

@@ -17,7 +17,20 @@ import { TIERS, type Clue, type Pin } from '../../engine';
 import { BoardView } from '../../render/BoardView';
 import { CharacterPicker } from '../components/CharacterPicker';
 import { PagePreview } from '../components/PagePreview';
-import { Badge, Button, ColorField, Empty, Field, NumberInput, Section, Select, TextArea, TextInput, Toggle, useToast } from '../components/ui';
+import {
+  Badge,
+  Button,
+  ColorField,
+  Empty,
+  Field,
+  NumberInput,
+  Section,
+  Select,
+  TextArea,
+  TextInput,
+  Toggle,
+  useToast,
+} from '../components/ui';
 import { analyzeInWorker, generateInWorker } from '../lib/generator';
 import { go } from '../lib/router';
 import { makeId } from '../lib/util';
@@ -32,13 +45,19 @@ export function CasesPage({ selectedId }: { selectedId?: string }) {
   const selected = project.cases.find((c) => c.id === selectedId);
 
   const create = () => {
-    const id = makeId('caso', project.cases.map((c) => c.id));
+    const id = makeId(
+      'caso',
+      project.cases.map((c) => c.id),
+    );
     const scen = project.scenarios[0];
     upsertCase({ ...newCase(id, scen?.id ?? ''), pageColor: PAGE_COLORS[project.cases.length % PAGE_COLORS.length] });
     go('casos', id);
   };
   const duplicate = (c: CaseFile) => {
-    const id = makeId(c.id + '-copia', project.cases.map((x) => x.id));
+    const id = makeId(
+      c.id + '-copia',
+      project.cases.map((x) => x.id),
+    );
     upsertCase({ ...structuredClone(c), id, title: c.title + ' (copia)' });
     go('casos', id);
   };
@@ -61,7 +80,11 @@ export function CasesPage({ selectedId }: { selectedId?: string }) {
           {cases.map((c, i) => {
             const scen = project.scenarios.find((s) => s.id === c.scenarioId);
             return (
-              <button key={c.id} className={`list-item${c.id === selectedId ? ' on' : ''}`} onClick={() => go('casos', c.id)}>
+              <button
+                key={c.id}
+                className={`list-item${c.id === selectedId ? ' on' : ''}`}
+                onClick={() => go('casos', c.id)}
+              >
                 <span className="case-num" style={{ background: c.pageColor }}>
                   {i + 1}
                 </span>
@@ -79,11 +102,20 @@ export function CasesPage({ selectedId }: { selectedId?: string }) {
       </aside>
       <section className="workspace">
         {selected ? (
-          <CaseEditor key={selected.id} caseFile={selected} number={fullCaseOrder(project).indexOf(selected.id) + 1} onDuplicate={() => duplicate(selected)} onDelete={() => remove(selected)} />
+          <CaseEditor
+            key={selected.id}
+            caseFile={selected}
+            number={fullCaseOrder(project).indexOf(selected.id) + 1}
+            onDuplicate={() => duplicate(selected)}
+            onDelete={() => remove(selected)}
+          />
         ) : (
           <Empty>
             <h2>Elige un murdoku o crea uno nuevo</h2>
-            <p>Cada murdoku es una doble página: a la izquierda los sospechosos y sus pistas; a la derecha el plano, la plantilla para tachar y el papelito con la pregunta.</p>
+            <p>
+              Cada murdoku es una doble página: a la izquierda los sospechosos y sus pistas; a la derecha el plano, la
+              plantilla para tachar y el papelito con la pregunta.
+            </p>
           </Empty>
         )}
       </section>
@@ -92,7 +124,17 @@ export function CasesPage({ selectedId }: { selectedId?: string }) {
   );
 }
 
-function CaseEditor({ caseFile: c, number, onDuplicate, onDelete }: { caseFile: CaseFile; number: number; onDuplicate: () => void; onDelete: () => void }) {
+function CaseEditor({
+  caseFile: c,
+  number,
+  onDuplicate,
+  onDelete,
+}: {
+  caseFile: CaseFile;
+  number: number;
+  onDuplicate: () => void;
+  onDelete: () => void;
+}) {
   const { project, upsertCase } = useProject();
   const [picker, setPicker] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -116,9 +158,14 @@ function CaseEditor({ caseFile: c, number, onDuplicate, onDelete }: { caseFile: 
       people: c.people.filter((p) => p.characterId !== id),
       targetId: c.targetId === id ? '' : c.targetId,
       clues: c.clues.filter((cl) => !('p' in cl) || cl.p !== id),
-      generator: { ...gen, pins: pins.filter((p) => p.p !== id), culpritId: gen.culpritId === id ? undefined : gen.culpritId },
+      generator: {
+        ...gen,
+        pins: pins.filter((p) => p.p !== id),
+        culpritId: gen.culpritId === id ? undefined : gen.culpritId,
+      },
     });
-  const updatePerson = (id: string, patch: Partial<CasePerson>) => set({ people: c.people.map((p) => (p.characterId === id ? { ...p, ...patch } : p)) });
+  const updatePerson = (id: string, patch: Partial<CasePerson>) =>
+    set({ people: c.people.map((p) => (p.characterId === id ? { ...p, ...patch } : p)) });
 
   const pinRooms = (id: string) => pins.find((p) => p.p === id)?.rooms ?? [];
   const togglePinRoom = (id: string, roomId: string) => {
@@ -131,7 +178,13 @@ function CaseEditor({ caseFile: c, number, onDuplicate, onDelete }: { caseFile: 
   const generate = async () => {
     setBusy(true);
     setStatus({ ok: true, text: 'Pensando pistas… (puede tardar unos segundos en planos grandes)' });
-    const res = await generateInWorker(project, c, { tier: gen.tier, seed: gen.seed, culpritId: gen.culpritId, pins, fixedClues: gen.fixedClues });
+    const res = await generateInWorker(project, c, {
+      tier: gen.tier,
+      seed: gen.seed,
+      culpritId: gen.culpritId,
+      pins,
+      fixedClues: gen.fixedClues,
+    });
     setBusy(false);
     if (!res.ok) return setStatus({ ok: false, text: res.error });
     upsertCase(res.caseFile);
@@ -146,12 +199,17 @@ function CaseEditor({ caseFile: c, number, onDuplicate, onDelete }: { caseFile: 
     if (res.ok) {
       upsertCase(res.caseFile);
       const a = res.caseFile;
-      setStatus(a.solution && a.culpritId ? { ok: true, text: `Solución única · ${a.difficulty?.label} (${a.difficulty?.score} puntos).` } : { ok: false, text: 'Con estas pistas el caso no tiene solución única.' });
+      setStatus(
+        a.solution && a.culpritId
+          ? { ok: true, text: `Solución única · ${a.difficulty?.label} (${a.difficulty?.score} puntos).` }
+          : { ok: false, text: 'Con estas pistas el caso no tiene solución única.' },
+      );
     }
   };
 
   const removeClue = (i: number) => recheck({ ...c, clues: c.clues.filter((_, k) => k !== i) });
-  const addFlavor = (p: string, text: string) => text.trim() && set({ clues: [...c.clues, { kind: 'flavor', p, text: text.trim() } as Clue] });
+  const addFlavor = (p: string, text: string) =>
+    text.trim() && set({ clues: [...c.clues, { kind: 'flavor', p, text: text.trim() } as Clue] });
 
   const roomsOf = scen?.board.rooms ?? [];
   const legendOptions = useMemo(() => [...new Set((scen?.board.objects ?? []).map((o) => o.type))], [scen]);
@@ -180,7 +238,11 @@ function CaseEditor({ caseFile: c, number, onDuplicate, onDelete }: { caseFile: 
             <TextArea value={c.subtitle} onChange={(subtitle) => set({ subtitle })} rows={2} />
           </Field>
           <Field label="Color de la página">
-            <ColorField value={c.pageColor} onChange={(pageColor) => set({ pageColor })} swatches={PAGE_COLORS.map((id) => ({ id }))} />
+            <ColorField
+              value={c.pageColor}
+              onChange={(pageColor) => set({ pageColor })}
+              swatches={PAGE_COLORS.map((id) => ({ id }))}
+            />
           </Field>
         </Section>
 
@@ -189,7 +251,10 @@ function CaseEditor({ caseFile: c, number, onDuplicate, onDelete }: { caseFile: 
             <Select
               value={c.scenarioId}
               onChange={(scenarioId) => set({ scenarioId, generator: { ...gen, pins: [] } })}
-              options={[{ id: '', label: '— Elige un escenario —' }, ...project.scenarios.map((s) => ({ id: s.id, label: `${s.name} (${s.board.rows}×${s.board.cols})` }))]}
+              options={[
+                { id: '', label: '— Elige un escenario —' },
+                ...project.scenarios.map((s) => ({ id: s.id, label: `${s.name} (${s.board.rows}×${s.board.cols})` })),
+              ]}
             />
             {scen && (
               <Button small kind="ghost" onClick={() => go('escenarios', scen.id)}>
@@ -207,8 +272,17 @@ function CaseEditor({ caseFile: c, number, onDuplicate, onDelete }: { caseFile: 
           )}
         </Section>
 
-        <Section title="3 · Reparto" right={<Button small onClick={() => setPicker(true)}>+ Añadir</Button>}>
-          {c.people.length === 0 && <p className="muted">Añade a los sospechosos y al objetivo (la víctima, la croqueta, el corazón…).</p>}
+        <Section
+          title="3 · Reparto"
+          right={
+            <Button small onClick={() => setPicker(true)}>
+              + Añadir
+            </Button>
+          }
+        >
+          {c.people.length === 0 && (
+            <p className="muted">Añade a los sospechosos y al objetivo (la víctima, la croqueta, el corazón…).</p>
+          )}
           <div className="cast">
             {c.people.map((p) => {
               const av = caseAvatar(project, c, p.characterId);
@@ -216,12 +290,25 @@ function CaseEditor({ caseFile: c, number, onDuplicate, onDelete }: { caseFile: 
               return (
                 <div key={p.characterId} className={`cast-item${isTarget ? ' target' : ''}`}>
                   <div className="cast-photo">{av && <Avatar spec={av} size="100%" crossed={isTarget} />}</div>
-                  <input className="input mini-name" value={p.nameOverride ?? displayName(project, c, p.characterId)} onChange={(e) => updatePerson(p.characterId, { nameOverride: e.target.value || undefined })} title="Nombre en este caso" />
+                  <input
+                    className="input mini-name"
+                    value={p.nameOverride ?? displayName(project, c, p.characterId)}
+                    onChange={(e) => updatePerson(p.characterId, { nameOverride: e.target.value || undefined })}
+                    title="Nombre en este caso"
+                  />
                   <div className="cast-actions">
-                    <button className={`chip${isTarget ? ' on' : ''}`} onClick={() => set({ targetId: p.characterId })} title="Marcar como objetivo">
+                    <button
+                      className={`chip${isTarget ? ' on' : ''}`}
+                      onClick={() => set({ targetId: p.characterId })}
+                      title="Marcar como objetivo"
+                    >
                       🎯 Objetivo
                     </button>
-                    <button className="chip" onClick={() => setLookFor(lookFor === p.characterId ? null : p.characterId)} title="Vestuario solo en este caso">
+                    <button
+                      className="chip"
+                      onClick={() => setLookFor(lookFor === p.characterId ? null : p.characterId)}
+                      title="Vestuario solo en este caso"
+                    >
                       👕
                     </button>
                     <button className="chip" onClick={() => removePerson(p.characterId)} title="Quitar del caso">
@@ -232,7 +319,12 @@ function CaseEditor({ caseFile: c, number, onDuplicate, onDelete }: { caseFile: 
               );
             })}
           </div>
-          {lookFor && <LookEditor person={c.people.find((p) => p.characterId === lookFor)!} onChange={(avatarOverride) => updatePerson(lookFor, { avatarOverride })} />}
+          {lookFor && (
+            <LookEditor
+              person={c.people.find((p) => p.characterId === lookFor)!}
+              onChange={(avatarOverride) => updatePerson(lookFor, { avatarOverride })}
+            />
+          )}
         </Section>
 
         <Section title="4 · Objetivo y pregunta">
@@ -247,22 +339,35 @@ function CaseEditor({ caseFile: c, number, onDuplicate, onDelete }: { caseFile: 
               <TextInput value={c.culpritRef} onChange={(culpritRef) => set({ culpritRef })} />
             </Field>
             <Field label="Remate de la solución" hint="«por exceso de besos»">
-              <TextInput value={c.answerNote ?? ''} onChange={(answerNote) => set({ answerNote: answerNote || undefined })} />
+              <TextInput
+                value={c.answerNote ?? ''}
+                onChange={(answerNote) => set({ answerNote: answerNote || undefined })}
+              />
             </Field>
             <Field label="Texto del objetivo (opcional)" hint="Si lo dejas vacío se escribe solo." wide>
-              <TextInput value={c.targetText ?? ''} onChange={(targetText) => set({ targetText: targetText || undefined })} />
+              <TextInput
+                value={c.targetText ?? ''}
+                onChange={(targetText) => set({ targetText: targetText || undefined })}
+              />
             </Field>
           </div>
         </Section>
 
         <Section title="5 · ¿Dónde estaba cada uno en tu recuerdo?" defaultOpen={false}>
-          <p className="muted small">Opcional. Marca las divisiones en las que puede estar cada persona y el generador lo respetará (por ejemplo: Ana en el jacuzzi). Sin marcas, puede estar en cualquier sitio.</p>
+          <p className="muted small">
+            Opcional. Marca las divisiones en las que puede estar cada persona y el generador lo respetará (por ejemplo:
+            Ana en el jacuzzi). Sin marcas, puede estar en cualquier sitio.
+          </p>
           {c.people.map((p) => (
             <div key={p.characterId} className="pin-row">
               <b>{displayName(project, c, p.characterId)}</b>
               <div className="chips">
                 {roomsOf.map((r) => (
-                  <button key={r.id} className={`chip${pinRooms(p.characterId).includes(r.id) ? ' on' : ''}`} onClick={() => togglePinRoom(p.characterId, r.id)}>
+                  <button
+                    key={r.id}
+                    className={`chip${pinRooms(p.characterId).includes(r.id) ? ' on' : ''}`}
+                    onClick={() => togglePinRoom(p.characterId, r.id)}
+                  >
                     {r.name}
                   </button>
                 ))}
@@ -274,13 +379,22 @@ function CaseEditor({ caseFile: c, number, onDuplicate, onDelete }: { caseFile: 
         <Section title="6 · Generar pistas">
           <div className="grid2">
             <Field label="Dificultad">
-              <Select value={String(gen.tier)} onChange={(v) => setGen({ tier: Number(v) })} options={TIERS.map((t) => ({ id: String(t.id), label: `${t.id}. ${t.name} — ${t.description}` }))} />
+              <Select
+                value={String(gen.tier)}
+                onChange={(v) => setGen({ tier: Number(v) })}
+                options={TIERS.map((t) => ({ id: String(t.id), label: `${t.id}. ${t.name} — ${t.description}` }))}
+              />
             </Field>
             <Field label="Culpable">
               <Select
                 value={gen.culpritId ?? ''}
                 onChange={(v) => setGen({ culpritId: v || undefined })}
-                options={[{ id: '', label: 'Que lo decida el generador' }, ...c.people.filter((p) => p.characterId !== c.targetId).map((p) => ({ id: p.characterId, label: displayName(project, c, p.characterId) }))]}
+                options={[
+                  { id: '', label: 'Que lo decida el generador' },
+                  ...c.people
+                    .filter((p) => p.characterId !== c.targetId)
+                    .map((p) => ({ id: p.characterId, label: displayName(project, c, p.characterId) })),
+                ]}
               />
             </Field>
             <Field label="Semilla" hint="Cambia el número para obtener otro reparto de pistas.">
@@ -292,7 +406,13 @@ function CaseEditor({ caseFile: c, number, onDuplicate, onDelete }: { caseFile: 
               </div>
             </Field>
           </div>
-          {readiness.length > 0 && <div className="lint bad">{readiness.map((r) => <div key={r}>⚠️ {r}</div>)}</div>}
+          {readiness.length > 0 && (
+            <div className="lint bad">
+              {readiness.map((r) => (
+                <div key={r}>⚠️ {r}</div>
+              ))}
+            </div>
+          )}
           <div className="row">
             <Button kind="primary" onClick={generate} disabled={busy || readiness.length > 0}>
               {busy ? 'Generando…' : c.clues.length ? '✨ Generar otras pistas' : '✨ Generar pistas'}
@@ -302,7 +422,11 @@ function CaseEditor({ caseFile: c, number, onDuplicate, onDelete }: { caseFile: 
                 {c.difficulty.label} · {c.difficulty.score} pts
               </Badge>
             )}
-            {culprit && <span className="muted">Respuesta: <b>{culprit}</b></span>}
+            {culprit && (
+              <span className="muted">
+                Respuesta: <b>{culprit}</b>
+              </span>
+            )}
           </div>
           {status && <div className={`status${status.ok ? ' ok' : ' bad'}`}>{status.text}</div>}
         </Section>
@@ -314,7 +438,13 @@ function CaseEditor({ caseFile: c, number, onDuplicate, onDelete }: { caseFile: 
               return (
                 <div key={i} className="clue-row">
                   <span className="clue-who">{who}</span>
-                  <span className="clue-text">{cl.kind === 'flavor' ? <i>{(cl as { text: string }).text}</i> : caseClueText(ctx, cl).replace(/\*\*/g, '')}</span>
+                  <span className="clue-text">
+                    {cl.kind === 'flavor' ? (
+                      <i>{(cl as { text: string }).text}</i>
+                    ) : (
+                      caseClueText(ctx, cl).replace(/\*\*/g, '')
+                    )}
+                  </span>
                   {cl.kind !== 'targetAloneWithCulprit' && (
                     <button className="icon-btn" title="Quitar pista y comprobar" onClick={() => removeClue(i)}>
                       ×
@@ -323,12 +453,21 @@ function CaseEditor({ caseFile: c, number, onDuplicate, onDelete }: { caseFile: 
                 </div>
               );
             })}
-          <FlavorAdder people={c.people.filter((p) => p.characterId !== c.targetId).map((p) => ({ id: p.characterId, name: displayName(project, c, p.characterId) }))} onAdd={addFlavor} />
+          <FlavorAdder
+            people={c.people
+              .filter((p) => p.characterId !== c.targetId)
+              .map((p) => ({ id: p.characterId, name: displayName(project, c, p.characterId) }))}
+            onAdd={addFlavor}
+          />
           <div className="row">
             <Button small onClick={() => recheck(c)} disabled={busy || !c.clues.length}>
               🔎 Comprobar solución
             </Button>
-            <Toggle checked={c.boldKeywords} onChange={(boldKeywords) => set({ boldKeywords })} label="Palabras clave en negrita (casos fáciles)" />
+            <Toggle
+              checked={c.boldKeywords}
+              onChange={(boldKeywords) => set({ boldKeywords })}
+              label="Palabras clave en negrita (casos fáciles)"
+            />
           </div>
         </Section>
 
@@ -336,21 +475,39 @@ function CaseEditor({ caseFile: c, number, onDuplicate, onDelete }: { caseFile: 
           <Field label="Pósit (nota del comisario)" wide>
             <TextArea
               value={c.postIt?.text ?? ''}
-              onChange={(text) => set({ postIt: text ? { text, signature: c.postIt?.signature ?? project.book.narratorName } : undefined })}
+              onChange={(text) =>
+                set({
+                  postIt: text ? { text, signature: c.postIt?.signature ?? project.book.narratorName } : undefined,
+                })
+              }
               placeholder="Dicen que nunca olvidas tu primer caso…"
             />
           </Field>
           {c.postIt && (
             <Field label="Firma del pósit">
-              <TextInput value={c.postIt.signature} onChange={(signature) => set({ postIt: { ...c.postIt!, signature } })} />
+              <TextInput
+                value={c.postIt.signature}
+                onChange={(signature) => set({ postIt: { ...c.postIt!, signature } })}
+              />
             </Field>
           )}
           <div className="grid2">
             <Field label="Consejo (título)">
-              <TextInput value={c.tip?.title ?? ''} onChange={(title) => set({ tip: title || c.tip?.text ? { title, text: c.tip?.text ?? '' } : undefined })} placeholder="Consejo:" />
+              <TextInput
+                value={c.tip?.title ?? ''}
+                onChange={(title) =>
+                  set({ tip: title || c.tip?.text ? { title, text: c.tip?.text ?? '' } : undefined })
+                }
+                placeholder="Consejo:"
+              />
             </Field>
             <Field label="Consejo (texto)">
-              <TextInput value={c.tip?.text ?? ''} onChange={(text) => set({ tip: text || c.tip?.title ? { title: c.tip?.title ?? 'Consejo:', text } : undefined })} />
+              <TextInput
+                value={c.tip?.text ?? ''}
+                onChange={(text) =>
+                  set({ tip: text || c.tip?.title ? { title: c.tip?.title ?? 'Consejo:', text } : undefined })
+                }
+              />
             </Field>
           </div>
           <Field label="Recuadros de leyenda (explican objetos especiales)">
@@ -358,7 +515,13 @@ function CaseEditor({ caseFile: c, number, onDuplicate, onDelete }: { caseFile: 
               {legendOptions.map((t) => {
                 const on = (c.legend ?? []).includes(t);
                 return (
-                  <button key={t} className={`chip${on ? ' on' : ''}`} onClick={() => set({ legend: on ? (c.legend ?? []).filter((x) => x !== t) : [...(c.legend ?? []), t] })}>
+                  <button
+                    key={t}
+                    className={`chip${on ? ' on' : ''}`}
+                    onClick={() =>
+                      set({ legend: on ? (c.legend ?? []).filter((x) => x !== t) : [...(c.legend ?? []), t] })
+                    }
+                  >
                     {OBJECT_TYPES.find((o) => o.id === t)?.noun.sing ?? t}
                   </button>
                 );
@@ -392,7 +555,14 @@ function CaseEditor({ caseFile: c, number, onDuplicate, onDelete }: { caseFile: 
           </div>
         )}
       </div>
-      {picker && <CharacterPicker characters={project.characters} exclude={c.people.map((p) => p.characterId)} onPick={addPeople} onClose={() => setPicker(false)} />}
+      {picker && (
+        <CharacterPicker
+          characters={project.characters}
+          exclude={c.people.map((p) => p.characterId)}
+          onPick={addPeople}
+          onClose={() => setPicker(false)}
+        />
+      )}
     </div>
   );
 }
@@ -402,11 +572,19 @@ function suggestedTier(size: number): number {
 }
 
 /** Cambios de aspecto solo para este caso. */
-function LookEditor({ person, onChange }: { person: CasePerson; onChange: (o: Partial<AvatarSpec> | undefined) => void }) {
+function LookEditor({
+  person,
+  onChange,
+}: {
+  person: CasePerson;
+  onChange: (o: Partial<AvatarSpec> | undefined) => void;
+}) {
   const o = person.avatarOverride ?? {};
   const set = (patch: Partial<AvatarSpec>) => {
     const next = { ...o, ...patch };
-    Object.keys(next).forEach((k) => (next as Record<string, unknown>)[k] === undefined && delete (next as Record<string, unknown>)[k]);
+    Object.keys(next).forEach(
+      (k) => (next as Record<string, unknown>)[k] === undefined && delete (next as Record<string, unknown>)[k],
+    );
     onChange(Object.keys(next).length ? next : undefined);
   };
   const none = { id: '', label: '— Como siempre —' };
@@ -415,13 +593,25 @@ function LookEditor({ person, onChange }: { person: CasePerson; onChange: (o: Pa
       <b>Vestuario solo para este caso</b>
       <div className="grid3">
         <Field label="Ropa">
-          <Select value={(o.outfit ?? '') as string} onChange={(v) => set({ outfit: (v || undefined) as AvatarSpec['outfit'] })} options={[none, ...OUTFITS]} />
+          <Select
+            value={(o.outfit ?? '') as string}
+            onChange={(v) => set({ outfit: (v || undefined) as AvatarSpec['outfit'] })}
+            options={[none, ...OUTFITS]}
+          />
         </Field>
         <Field label="Gorro">
-          <Select value={(o.hat ?? '') as string} onChange={(v) => set({ hat: (v || undefined) as AvatarSpec['hat'] })} options={[none, ...HATS]} />
+          <Select
+            value={(o.hat ?? '') as string}
+            onChange={(v) => set({ hat: (v || undefined) as AvatarSpec['hat'] })}
+            options={[none, ...HATS]}
+          />
         </Field>
         <Field label="Gafas">
-          <Select value={(o.glasses ?? '') as string} onChange={(v) => set({ glasses: (v || undefined) as AvatarSpec['glasses'] })} options={[none, ...GLASSES]} />
+          <Select
+            value={(o.glasses ?? '') as string}
+            onChange={(v) => set({ glasses: (v || undefined) as AvatarSpec['glasses'] })}
+            options={[none, ...GLASSES]}
+          />
         </Field>
         <Field label="Color de la ropa">
           <ColorField value={o.outfitColor ?? '#ffffff'} onChange={(outfitColor) => set({ outfitColor })} />
@@ -437,7 +627,13 @@ function LookEditor({ person, onChange }: { person: CasePerson; onChange: (o: Pa
   );
 }
 
-function FlavorAdder({ people, onAdd }: { people: { id: string; name: string }[]; onAdd: (p: string, text: string) => void }) {
+function FlavorAdder({
+  people,
+  onAdd,
+}: {
+  people: { id: string; name: string }[];
+  onAdd: (p: string, text: string) => void;
+}) {
   const [p, setP] = useState(people[0]?.id ?? '');
   const [text, setText] = useState('');
   if (!people.length) return null;
@@ -446,7 +642,12 @@ function FlavorAdder({ people, onAdd }: { people: { id: string; name: string }[]
       <span className="muted small">Frase extra sin efecto en el acertijo (para darle gracia):</span>
       <div className="row">
         <Select value={p} onChange={setP} options={people.map((x) => ({ id: x.id, label: x.name }))} />
-        <input className="input" value={text} placeholder="Juraba que solo había bebido agua." onChange={(e) => setText(e.target.value)} />
+        <input
+          className="input"
+          value={text}
+          placeholder="Juraba que solo había bebido agua."
+          onChange={(e) => setText(e.target.value)}
+        />
         <Button
           small
           onClick={() => {

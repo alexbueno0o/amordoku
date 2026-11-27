@@ -8,7 +8,15 @@
  */
 import { memo, useId, type ReactNode } from 'react';
 import { shade } from '../color';
-import { renderEarrings, renderExtrasBody, renderExtrasFront, renderGlasses, renderHat, renderNecklace, hatBehind } from './accessories';
+import {
+  renderEarrings,
+  renderExtrasBody,
+  renderExtrasFront,
+  renderGlasses,
+  renderHat,
+  renderNecklace,
+  hatBehind,
+} from './accessories';
 import { renderAnimal } from './animals';
 import { renderBrows, renderCheeks, renderFacialHair } from './face';
 import { headGeom } from './geometry';
@@ -61,7 +69,10 @@ function AvatarInner({ spec, size = 200, crossed, noBackground, className, round
           d={`M${g.cx - g.neckW / 2},${g.chin - 24} L${g.cx - g.neckW / 2 - 1},${g.shoulderY + 2} L${g.cx + g.neckW / 2 + 1},${g.shoulderY + 2} L${g.cx + g.neckW / 2},${g.chin - 24} Z`}
           fill={skinShade}
         />
-        <path d={`M${g.cx - g.neckW / 2},${g.chin - 6} Q${g.cx},${g.chin + 12} ${g.cx + g.neckW / 2},${g.chin - 6} L${g.cx + g.neckW / 2},${g.chin - 24} L${g.cx - g.neckW / 2},${g.chin - 24} Z`} fill={neckShade} />
+        <path
+          d={`M${g.cx - g.neckW / 2},${g.chin - 6} Q${g.cx},${g.chin + 12} ${g.cx + g.neckW / 2},${g.chin - 6} L${g.cx + g.neckW / 2},${g.chin - 24} L${g.cx - g.neckW / 2},${g.chin - 24} Z`}
+          fill={neckShade}
+        />
         {renderOutfit(spec, g, uid)}
         {renderNecklace(spec, g)}
         {renderExtrasBody(spec, g)}
@@ -69,8 +80,20 @@ function AvatarInner({ spec, size = 200, crossed, noBackground, className, round
         {/* orejas */}
         <ellipse cx={g.cx - g.W / 2 + 1} cy={g.earY} rx={g.earRx} ry={g.earRy} fill={spec.skin} />
         <ellipse cx={g.cx + g.W / 2 - 1} cy={g.earY} rx={g.earRx} ry={g.earRy} fill={skinShade} />
-        <ellipse cx={g.cx - g.W / 2 - 1} cy={g.earY + 1} rx={g.earRx * 0.45} ry={g.earRy * 0.55} fill={shade(spec.skin, 0.12)} />
-        <ellipse cx={g.cx + g.W / 2 + 1} cy={g.earY + 1} rx={g.earRx * 0.45} ry={g.earRy * 0.55} fill={shade(spec.skin, 0.2)} />
+        <ellipse
+          cx={g.cx - g.W / 2 - 1}
+          cy={g.earY + 1}
+          rx={g.earRx * 0.45}
+          ry={g.earRy * 0.55}
+          fill={shade(spec.skin, 0.12)}
+        />
+        <ellipse
+          cx={g.cx + g.W / 2 + 1}
+          cy={g.earY + 1}
+          rx={g.earRx * 0.45}
+          ry={g.earRy * 0.55}
+          fill={shade(spec.skin, 0.2)}
+        />
         {/* cara partida en dos tonos */}
         <path d={g.facePath} fill={spec.skin} />
         <path d={g.facePath} fill={skinShade} clipPath={`url(#${uid}-right)`} />
@@ -106,7 +129,9 @@ function AvatarInner({ spec, size = 200, crossed, noBackground, className, round
         <clipPath id={`${uid}-underhat`}>
           <rect x={0} y={g.top + g.H * (spec.hat === 'beanie' ? 0.4 : 0.33)} width={200} height={200} />
         </clipPath>
-        <clipPath id={`${uid}-frame`}>{round ? <circle cx={100} cy={100} r={100} /> : <rect width={200} height={200} />}</clipPath>
+        <clipPath id={`${uid}-frame`}>
+          {round ? <circle cx={100} cy={100} r={100} /> : <rect width={200} height={200} />}
+        </clipPath>
         <linearGradient id="ski-lens" x1="0" x2="1">
           <stop offset="0" stopColor="#ff9f43" />
           <stop offset="1" stopColor="#c56cf0" />
@@ -114,7 +139,15 @@ function AvatarInner({ spec, size = 200, crossed, noBackground, className, round
       </defs>
       <g clipPath={`url(#${uid}-frame)`}>
         {!noBackground && <rect width={200} height={200} fill={spec.bg} />}
-        <g transform={spec.kind === 'person' ? `translate(100 206) scale(${TALL_HATS.has(spec.hat) ? 1.04 : 1.16}) translate(-100 -206)` : undefined}>{content}</g>
+        <g
+          transform={
+            spec.kind === 'person'
+              ? `translate(100 206) scale(${TALL_HATS.has(spec.hat) ? 1.04 : 1.16}) translate(-100 -206)`
+              : undefined
+          }
+        >
+          {content}
+        </g>
       </g>
       {crossed && (
         <g stroke="#e0282e" strokeWidth={4} strokeLinecap="round" opacity={0.9}>

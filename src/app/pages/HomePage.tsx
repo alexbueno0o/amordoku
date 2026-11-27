@@ -15,7 +15,10 @@ export function HomePage() {
   const stars = project.characters.slice(0, 2);
 
   const exportJson = () => {
-    downloadText(`${project.name.replace(/\s+/g, '-').toLowerCase() || 'amordoku'}.json`, JSON.stringify(project, null, 1));
+    downloadText(
+      `${project.name.replace(/\s+/g, '-').toLowerCase() || 'amordoku'}.json`,
+      JSON.stringify(project, null, 1),
+    );
     showToast('Proyecto exportado. Guárdalo bien: es tu copia de seguridad.');
   };
   const importJson = async () => {
@@ -38,10 +41,30 @@ export function HomePage() {
   };
 
   const steps = [
-    { n: 1, title: 'Crea a los personajes', text: 'Pelo, barba, pendientes, gafas, ropa… y su nombre. También animales y objetos.', to: 'personajes' },
-    { n: 2, title: 'Dibuja los escenarios', text: 'Pinta las divisiones y los suelos, coloca muebles, ventanas y puertas.', to: 'escenarios' },
-    { n: 3, title: 'Monta cada murdoku', text: 'Elige reparto, objetivo y culpable, cuenta tu recuerdo y genera las pistas.', to: 'casos' },
-    { n: 4, title: 'Imprime el libro', text: 'Ordena los casos, personaliza portada e instrucciones y descárgalo en PDF.', to: 'libro' },
+    {
+      n: 1,
+      title: 'Crea a los personajes',
+      text: 'Pelo, barba, pendientes, gafas, ropa… y su nombre. También animales y objetos.',
+      to: 'personajes',
+    },
+    {
+      n: 2,
+      title: 'Dibuja los escenarios',
+      text: 'Pinta las divisiones y los suelos, coloca muebles, ventanas y puertas.',
+      to: 'escenarios',
+    },
+    {
+      n: 3,
+      title: 'Monta cada murdoku',
+      text: 'Elige reparto, objetivo y culpable, cuenta tu recuerdo y genera las pistas.',
+      to: 'casos',
+    },
+    {
+      n: 4,
+      title: 'Imprime el libro',
+      text: 'Ordena los casos, personaliza portada e instrucciones y descárgalo en PDF.',
+      to: 'libro',
+    },
   ];
 
   return (
@@ -50,7 +73,8 @@ export function HomePage() {
         <div className="hero-text">
           <h1>{project.name}</h1>
           <p>
-            Tu libro tiene <b>{project.cases.length}</b> casos, <b>{project.scenarios.length}</b> escenarios y <b>{project.characters.length}</b> personajes.
+            Tu libro tiene <b>{project.cases.length}</b> casos, <b>{project.scenarios.length}</b> escenarios y{' '}
+            <b>{project.characters.length}</b> personajes.
           </p>
           <p className="muted">
             {HAS_PRIVATE_PROJECT
@@ -88,7 +112,8 @@ export function HomePage() {
       <section className="card backup">
         <h2>Copias de seguridad</h2>
         <p>
-          Todo se guarda en este navegador. Exporta el proyecto de vez en cuando (un archivo <code>.json</code>) para no perder nada y para pasarlo a otro ordenador.
+          Todo se guarda en este navegador. Exporta el proyecto de vez en cuando (un archivo <code>.json</code>) para no
+          perder nada y para pasarlo a otro ordenador.
         </p>
         <div className="row">
           <Button onClick={exportJson}>⬇️ Exportar proyecto</Button>
@@ -99,7 +124,8 @@ export function HomePage() {
         </div>
       </section>
       <footer className="muted small" style={{ textAlign: 'center', marginTop: 24 }}>
-        © 2026 Alejandro Bueno · <a href="https://github.com/alexbueno0o/amordoku">github.com/alexbueno0o</a> · Todos los derechos reservados
+        © 2026 Alejandro Bueno · <a href="https://github.com/alexbueno0o/amordoku">github.com/alexbueno0o</a> · Todos
+        los derechos reservados
       </footer>
       {toast}
     </div>

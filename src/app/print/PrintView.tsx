@@ -23,7 +23,9 @@ export function PrintView({ what, caseId }: { what: 'book' | 'case'; caseId?: st
         <Button onClick={() => history.back()}>← Volver</Button>
         <div>
           <b>{what === 'case' ? 'Caso + solución' : 'Libro completo'}</b> · {pages.length} páginas de 12,7 × 19,05 cm
-          <div className="muted small">Destino: «Guardar como PDF» · Márgenes: ninguno · Escala: 100 % · Gráficos de fondo: activado</div>
+          <div className="muted small">
+            Destino: «Guardar como PDF» · Márgenes: ninguno · Escala: 100 % · Gráficos de fondo: activado
+          </div>
         </div>
         <Button kind="primary" disabled={!ready} onClick={() => window.print()}>
           {ready ? '🖨️ Imprimir / Guardar PDF' : 'Cargando fuentes…'}

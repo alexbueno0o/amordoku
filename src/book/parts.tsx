@@ -13,9 +13,7 @@ import { parseBold } from '../engine/clues/text-es';
 /** Texto con **negritas**. */
 export function Rich({ text }: { text: string }) {
   return (
-    <>
-      {parseBold(text).map((seg, i) => (seg.bold ? <b key={i}>{seg.text}</b> : <span key={i}>{seg.text}</span>))}
-    </>
+    <>{parseBold(text).map((seg, i) => (seg.bold ? <b key={i}>{seg.text}</b> : <span key={i}>{seg.text}</span>))}</>
   );
 }
 
@@ -51,12 +49,20 @@ export function Polaroid({ avatar, name, x, y, width, victim, rotate = 0 }: Pola
   return (
     <div
       className={`polaroid${victim ? ' victim' : ''}`}
-      style={{ left: `${x}mm`, top: `${y}mm`, width: `${width}mm`, transform: rotate ? `rotate(${rotate}deg)` : undefined }}
+      style={{
+        left: `${x}mm`,
+        top: `${y}mm`,
+        width: `${width}mm`,
+        transform: rotate ? `rotate(${rotate}deg)` : undefined,
+      }}
     >
       <div className="photo">
         <Avatar spec={avatar} crossed={victim} size="100%" />
       </div>
-      <div className="name" style={{ fontSize: `${nameSize}pt`, height: `${width * 0.22}mm`, lineHeight: `${width * 0.2}mm` }}>
+      <div
+        className="name"
+        style={{ fontSize: `${nameSize}pt`, height: `${width * 0.22}mm`, lineHeight: `${width * 0.2}mm` }}
+      >
         {name}
       </div>
     </div>
@@ -108,9 +114,30 @@ export function LensIcon() {
   );
 }
 
-export function GlobalClue({ x, y, width, text, color }: { x: number; y: number; width: number; text: string; color: string }) {
+export function GlobalClue({
+  x,
+  y,
+  width,
+  text,
+  color,
+}: {
+  x: number;
+  y: number;
+  width: number;
+  text: string;
+  color: string;
+}) {
   return (
-    <div className="global-clue" style={{ left: `${x}mm`, top: `${y}mm`, width: `${width}mm`, background: color, boxShadow: `0 0.9mm 0 ${shade(color, 0.18)}` }}>
+    <div
+      className="global-clue"
+      style={{
+        left: `${x}mm`,
+        top: `${y}mm`,
+        width: `${width}mm`,
+        background: color,
+        boxShadow: `0 0.9mm 0 ${shade(color, 0.18)}`,
+      }}
+    >
       <LensIcon />
       <div style={{ flex: 1 }}>
         <Rich text={text} />
@@ -127,16 +154,53 @@ export function postItHeight(text: string, widthMm: number, fontPt = 12.5, signa
   return lines * fontPt * 0.3528 * 1.12 + 8 + (signature ? 6 : 0);
 }
 
-export function PostIt({ x, y, width, text, signature, rotate = -3, fontSize }: { x: number; y: number; width: number; text: string; signature?: string; rotate?: number; fontSize?: number }) {
+export function PostIt({
+  x,
+  y,
+  width,
+  text,
+  signature,
+  rotate = -3,
+  fontSize,
+}: {
+  x: number;
+  y: number;
+  width: number;
+  text: string;
+  signature?: string;
+  rotate?: number;
+  fontSize?: number;
+}) {
   return (
-    <div className="postit" style={{ left: `${x}mm`, top: `${y}mm`, width: `${width}mm`, transform: `rotate(${rotate}deg)`, fontSize: fontSize ? `${fontSize}pt` : undefined }}>
+    <div
+      className="postit"
+      style={{
+        left: `${x}mm`,
+        top: `${y}mm`,
+        width: `${width}mm`,
+        transform: `rotate(${rotate}deg)`,
+        fontSize: fontSize ? `${fontSize}pt` : undefined,
+      }}
+    >
       <RichLines text={text} />
       {signature && <span className="sig">{signature}</span>}
     </div>
   );
 }
 
-export function TipBox({ x, y, width, title, text }: { x: number; y: number; width: number; title: string; text: string }) {
+export function TipBox({
+  x,
+  y,
+  width,
+  title,
+  text,
+}: {
+  x: number;
+  y: number;
+  width: number;
+  title: string;
+  text: string;
+}) {
   return (
     <div className="tip-box" style={{ left: `${x}mm`, top: `${y}mm`, width: `${width}mm` }}>
       <span className="tip-title">{title}</span>
@@ -146,7 +210,12 @@ export function TipBox({ x, y, width, title, text }: { x: number; y: number; wid
 }
 
 /** Borde rasgado (path SVG) para un rectángulo w×h en mm. */
-function tornPath(w: number, h: number, seed = 3, edges: ('right' | 'bottom' | 'left' | 'top')[] = ['right', 'bottom']) {
+function tornPath(
+  w: number,
+  h: number,
+  seed = 3,
+  edges: ('right' | 'bottom' | 'left' | 'top')[] = ['right', 'bottom'],
+) {
   let s = seed;
   const rnd = () => {
     s = (s * 9301 + 49297) % 233280;
@@ -174,10 +243,29 @@ function tornPath(w: number, h: number, seed = 3, edges: ('right' | 'bottom' | '
 }
 
 /** Tarjeta de papel rasgado (para la plantilla de borrador). */
-export function TornCard({ x, y, width, height, children, color = '#ffffff', seed = 5 }: { x: number; y: number; width: number; height: number; children?: ReactNode; color?: string; seed?: number }) {
+export function TornCard({
+  x,
+  y,
+  width,
+  height,
+  children,
+  color = '#ffffff',
+  seed = 5,
+}: {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  children?: ReactNode;
+  color?: string;
+  seed?: number;
+}) {
   return (
     <div className="torn" style={{ left: `${x}mm`, top: `${y}mm`, width: `${width}mm`, height: `${height}mm` }}>
-      <svg viewBox={`-1 -1 ${width + 2} ${height + 2}`} style={{ position: 'absolute', inset: '-1mm', width: `${width + 2}mm`, height: `${height + 2}mm` }}>
+      <svg
+        viewBox={`-1 -1 ${width + 2} ${height + 2}`}
+        style={{ position: 'absolute', inset: '-1mm', width: `${width + 2}mm`, height: `${height + 2}mm` }}
+      >
         <path d={tornPath(width, height, seed, ['right', 'left'])} fill={color} />
       </svg>
       <div style={{ position: 'absolute', inset: 0 }}>{children}</div>
@@ -186,10 +274,37 @@ export function TornCard({ x, y, width, height, children, color = '#ffffff', see
 }
 
 /** Papelito "El asesino es..." */
-export function AnswerSlip({ x, y, width = 37, height = 17, question, answer }: { x: number; y: number; width?: number; height?: number; question: string; answer?: string }) {
+export function AnswerSlip({
+  x,
+  y,
+  width = 37,
+  height = 17,
+  question,
+  answer,
+}: {
+  x: number;
+  y: number;
+  width?: number;
+  height?: number;
+  question: string;
+  answer?: string;
+}) {
   return (
-    <div className="answer-slip" style={{ left: `${x}mm`, top: `${y}mm`, width: `${width}mm`, height: `${height}mm`, background: 'transparent', paddingTop: '2.2mm' }}>
-      <svg viewBox={`-1 -1 ${width + 2} ${height + 2}`} style={{ position: 'absolute', inset: '-1mm', width: `${width + 2}mm`, height: `${height + 2}mm` }}>
+    <div
+      className="answer-slip"
+      style={{
+        left: `${x}mm`,
+        top: `${y}mm`,
+        width: `${width}mm`,
+        height: `${height}mm`,
+        background: 'transparent',
+        paddingTop: '2.2mm',
+      }}
+    >
+      <svg
+        viewBox={`-1 -1 ${width + 2} ${height + 2}`}
+        style={{ position: 'absolute', inset: '-1mm', width: `${width + 2}mm`, height: `${height + 2}mm` }}
+      >
         <path d={tornPath(width, height, 11, ['right', 'bottom', 'left'])} fill="#ececec" />
       </svg>
       <div style={{ position: 'relative' }}>{question}</div>
@@ -204,19 +319,51 @@ export function AnswerSlip({ x, y, width = 37, height = 17, question, answer }: 
 }
 
 /** Recuadro de leyenda de un tipo de objeto ("Estatua — no puede ser ocupada"). */
-export function LegendBox({ x, y, width, typeId, color, compact }: { x: number; y: number; width: number; typeId: string; color?: string; compact?: boolean }) {
+export function LegendBox({
+  x,
+  y,
+  width,
+  typeId,
+  color,
+  compact,
+}: {
+  x: number;
+  y: number;
+  width: number;
+  typeId: string;
+  color?: string;
+  compact?: boolean;
+}) {
   const def = objectType(typeId);
   const render = OBJECT_RENDERERS[typeId];
   if (!def) return null;
   const [w, h] = def.size;
   const name = def.noun.sing.charAt(0).toUpperCase() + def.noun.sing.slice(1);
-  const note = def.legend ?? (def.occupiable ? `puede ser ocupad${def.noun.gender === 'f' ? 'a' : 'o'}` : `no puede ser ocupad${def.noun.gender === 'f' ? 'a' : 'o'}`);
+  const note =
+    def.legend ??
+    (def.occupiable
+      ? `puede ser ocupad${def.noun.gender === 'f' ? 'a' : 'o'}`
+      : `no puede ser ocupad${def.noun.gender === 'f' ? 'a' : 'o'}`);
   const bg = color ?? (def.occupiable ? '#d7ecd0' : '#f6d6d6');
   if (compact)
     return (
-      <div className="legend-box compact" style={{ left: `${x}mm`, top: `${y}mm`, width: `${width}mm`, background: bg }}>
-        <svg viewBox={`-10 -10 ${w * 100 + 20} ${h * 100 + 20}`} style={{ width: `${Math.min(11, 7 * Math.max(w, h))}mm`, flex: 'none' }}>
-          {render?.({ w, h, W: w * 100, H: h * 100, color: def.color, variant: def.variants?.[0], uid: `lg-${typeId}` })}
+      <div
+        className="legend-box compact"
+        style={{ left: `${x}mm`, top: `${y}mm`, width: `${width}mm`, background: bg }}
+      >
+        <svg
+          viewBox={`-10 -10 ${w * 100 + 20} ${h * 100 + 20}`}
+          style={{ width: `${Math.min(11, 7 * Math.max(w, h))}mm`, flex: 'none' }}
+        >
+          {render?.({
+            w,
+            h,
+            W: w * 100,
+            H: h * 100,
+            color: def.color,
+            variant: def.variants?.[0],
+            uid: `lg-${typeId}`,
+          })}
         </svg>
         <div>
           <div className="lg-title">{name}</div>
@@ -227,7 +374,10 @@ export function LegendBox({ x, y, width, typeId, color, compact }: { x: number; 
   return (
     <div className="legend-box" style={{ left: `${x}mm`, top: `${y}mm`, width: `${width}mm`, background: bg }}>
       <div className="lg-title">{name}</div>
-      <svg viewBox={`-10 -10 ${w * 100 + 20} ${h * 100 + 20}`} style={{ width: `${Math.min(width * 0.6, 14 * Math.max(w, h))}mm`, margin: '1mm auto', display: 'block' }}>
+      <svg
+        viewBox={`-10 -10 ${w * 100 + 20} ${h * 100 + 20}`}
+        style={{ width: `${Math.min(width * 0.6, 14 * Math.max(w, h))}mm`, margin: '1mm auto', display: 'block' }}
+      >
         {render?.({ w, h, W: w * 100, H: h * 100, color: def.color, variant: def.variants?.[0], uid: `lg-${typeId}` })}
       </svg>
       <div className="lg-note">{note}</div>

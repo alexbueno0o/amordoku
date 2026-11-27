@@ -32,7 +32,10 @@ function boardHeight(project: Project, c: CaseFile): number {
  * cuando lo sobrepasa, ocupa todo el ancho.
  */
 function stepsHeight(project: Project, c: CaseFile, fontPt: number): number {
-  const narrow = (c.explanation ?? []).reduce((acc, s) => acc + estimateTextHeight(s, NARROW_W, fontPt, 1.17) * 1.08 + 0.9, 0);
+  const narrow = (c.explanation ?? []).reduce(
+    (acc, s) => acc + estimateTextHeight(s, NARROW_W, fontPt, 1.17) * 1.08 + 0.9,
+    0,
+  );
   const bh = boardHeight(project, c);
   if (narrow <= bh) return narrow;
   return bh + (narrow - bh) * (NARROW_W / WIDE_W);
@@ -47,7 +50,10 @@ export function fitsHalfPage(project: Project, c: CaseFile): boolean {
 const FULL_BOARD_W = 84;
 function fullHeight(project: Project, c: CaseFile, fontPt: number): number {
   const colW = (WIDE_W - 5) / 2;
-  const text = (c.explanation ?? []).reduce((acc, s) => acc + estimateTextHeight(s, colW, fontPt, 1.17) * 1.08 + 0.9, 0);
+  const text = (c.explanation ?? []).reduce(
+    (acc, s) => acc + estimateTextHeight(s, colW, fontPt, 1.17) * 1.08 + 0.9,
+    0,
+  );
   return boardHeight(project, c) * (FULL_BOARD_W / BOARD_W) + 3 + text / 2 + 4;
 }
 
@@ -60,7 +66,20 @@ function fitFont(project: Project, c: CaseFile, full: boolean): number {
   return 5.3;
 }
 
-export const TOKEN_COLORS = ['#3f7cc0', '#3f9a5b', '#c0832f', '#7d55b0', '#2a9d9d', '#c05a8c', '#5d6d7e', '#8a6d3b', '#3b5998', '#6a8f2f', '#b5651d', '#2f6f6f'];
+export const TOKEN_COLORS = [
+  '#3f7cc0',
+  '#3f9a5b',
+  '#c0832f',
+  '#7d55b0',
+  '#2a9d9d',
+  '#c05a8c',
+  '#5d6d7e',
+  '#8a6d3b',
+  '#3b5998',
+  '#6a8f2f',
+  '#b5651d',
+  '#2f6f6f',
+];
 export const TARGET_COLOR = '#c8323c';
 
 export function tokenColor(c: CaseFile, id: string): string {
@@ -70,7 +89,19 @@ export function tokenColor(c: CaseFile, id: string): string {
 }
 
 /** Ficha circular con la cara de la persona. */
-export function Pawn({ project, c, id, cell, cols }: { project: Project; c: CaseFile; id: string; cell: number; cols: number }) {
+export function Pawn({
+  project,
+  c,
+  id,
+  cell,
+  cols,
+}: {
+  project: Project;
+  c: CaseFile;
+  id: string;
+  cell: number;
+  cols: number;
+}) {
   const av = caseAvatar(project, c, id);
   const x = (cell % cols) * CELL;
   const y = Math.floor(cell / cols) * CELL;
@@ -86,7 +117,13 @@ export function Pawn({ project, c, id, cell, cols }: { project: Project; c: Case
       </clipPath>
       <g clipPath={`url(#${clipId})`}>
         {av && (
-          <svg x={x + 50 - (r - 7)} y={y + 50 - (r - 7)} width={(r - 7) * 2} height={(r - 7) * 2} viewBox="38 28 124 124">
+          <svg
+            x={x + 50 - (r - 7)}
+            y={y + 50 - (r - 7)}
+            width={(r - 7) * 2}
+            height={(r - 7) * 2}
+            viewBox="38 28 124 124"
+          >
             <Avatar spec={av} size={200} />
           </svg>
         )}
@@ -115,7 +152,19 @@ function StepText({ text, project, c }: { text: string; project: Project; c: Cas
   );
 }
 
-export function SolutionBlock({ project, c, number, top, full }: { project: Project; c: CaseFile; number: number; top: number; full?: boolean }) {
+export function SolutionBlock({
+  project,
+  c,
+  number,
+  top,
+  full,
+}: {
+  project: Project;
+  c: CaseFile;
+  number: number;
+  top: number;
+  full?: boolean;
+}) {
   const ctx = caseContext(project, c);
   if (!ctx) return null;
   const { cols } = ctx.scenario.board;
@@ -130,7 +179,18 @@ export function SolutionBlock({ project, c, number, top, full }: { project: Proj
       </div>
       <AnswerSlip x={36} y={7} width={44} height={16} question={c.question} answer={culprit} />
       {c.answerNote && (
-        <div style={{ position: 'absolute', left: '82mm', top: '15mm', width: '30mm', fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontSize: '7.2pt', lineHeight: 1.1 }}>
+        <div
+          style={{
+            position: 'absolute',
+            left: '82mm',
+            top: '15mm',
+            width: '30mm',
+            fontFamily: 'var(--font-serif)',
+            fontStyle: 'italic',
+            fontSize: '7.2pt',
+            lineHeight: 1.1,
+          }}
+        >
           …{c.answerNote}
         </div>
       )}
@@ -176,9 +236,21 @@ export function SolutionsPage({
 }) {
   return (
     <div className={`book-page ${side}${bleed ? ' bleed' : ''}`} style={{ background: '#ffffff' }}>
-      {items[0] && <SolutionBlock project={project} c={items[0].c} number={items[0].number} top={7} full={items.length === 1} />}
+      {items[0] && (
+        <SolutionBlock project={project} c={items[0].c} number={items[0].number} top={7} full={items.length === 1} />
+      )}
       {items[1] && <SolutionBlock project={project} c={items[1].c} number={items[1].number} top={98} />}
-      {items.length > 1 && <div style={{ position: 'absolute', left: '10mm', right: '10mm', top: '96mm', borderTop: `0.3mm dashed ${mix('#000000', '#ffffff', 0.7)}` }} />}
+      {items.length > 1 && (
+        <div
+          style={{
+            position: 'absolute',
+            left: '10mm',
+            right: '10mm',
+            top: '96mm',
+            borderTop: `0.3mm dashed ${mix('#000000', '#ffffff', 0.7)}`,
+          }}
+        />
+      )}
       {pageNumber !== undefined && <div className={`page-number ${side}`}>{pageNumber}</div>}
     </div>
   );

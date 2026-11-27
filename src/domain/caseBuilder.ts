@@ -7,7 +7,16 @@
  */
 import { withOverrides, type AvatarSpec } from '../assets/avatar/types';
 import { typeLookup } from '../catalog/objectTypes';
-import { buildBoard, generateCase, tierById, type Clue, type ClueKind, type DifficultyTarget, type Pin, type Placement } from '../engine';
+import {
+  buildBoard,
+  generateCase,
+  tierById,
+  type Clue,
+  type ClueKind,
+  type DifficultyTarget,
+  type Pin,
+  type Placement,
+} from '../engine';
 import { analyzeCase } from './caseModel';
 import { lintScenario } from './dsl';
 import type { CaseFile, Character, Project, Scenario } from './types';
@@ -98,9 +107,14 @@ export function buildCase(project: Project, def: CaseDef, number: number): { fil
   const chars = new Map(project.characters.map((c) => [c.id, c]));
   for (const p of people) if (!chars.has(p.id)) problems.push(`Personaje desconocido: ${p.id}`);
   const n = people.length;
-  if (n !== scen.board.rows || n !== scen.board.cols) problems.push(`${n} personajes en un plano ${scen.board.rows}×${scen.board.cols}`);
+  if (n !== scen.board.rows || n !== scen.board.cols)
+    problems.push(`${n} personajes en un plano ${scen.board.rows}×${scen.board.cols}`);
   const board = buildBoard(scen.board, typeLookup());
-  const persons = people.map((p) => ({ id: p.id, name: p.name ?? chars.get(p.id)?.name ?? p.id, gender: chars.get(p.id)?.gender ?? ('m' as const) }));
+  const persons = people.map((p) => ({
+    id: p.id,
+    name: p.name ?? chars.get(p.id)?.name ?? p.id,
+    gender: chars.get(p.id)?.gender ?? ('m' as const),
+  }));
   const tier = tierById(def.tier);
   const pins: Pin[] = (def.pins ?? []).map((pin) => ({
     p: pin.p,
@@ -119,40 +133,47 @@ export function buildCase(project: Project, def: CaseDef, number: number): { fil
   const ladder: ClueKind[][] = [allowed];
   if (!def.allowedKinds) {
     for (const t of [def.tier + 1, def.tier + 2]) {
-      const extra = tierById(t).allowedKinds.filter((k) => !allowed.includes(k) && !def.avoidKinds?.includes(k) && !GLOBAL_KINDS.has(k));
-      if (extra.length) ladder.push([...ladder[ladder.length - 1], ...extra.filter((k) => !ladder[ladder.length - 1].includes(k))]);
+      const extra = tierById(t).allowedKinds.filter(
+        (k) => !allowed.includes(k) && !def.avoidKinds?.includes(k) && !GLOBAL_KINDS.has(k),
+      );
+      if (extra.length)
+        ladder.push([...ladder[ladder.length - 1], ...extra.filter((k) => !ladder[ladder.length - 1].includes(k))]);
     }
   }
   let best: ReturnType<typeof generateCase> | null = null;
   let usedKinds = allowed;
-  outer: for (const kinds of ladder) for (const seed of seeds) {
-    const res = generateCase({
-      board,
-      persons,
-      targetId: def.target,
-      targetMode: def.targetMode ?? tier.targetMode,
-      culpritId: def.culprit,
-      pins,
-      fixedClues: def.fixedClues,
-      allowedKinds: kinds,
-      maxGlobal: def.maxGlobal ?? tier.maxGlobal,
-      maxPerPerson: def.maxPerPerson ?? tier.maxPerPerson,
-      difficulty,
-      seed,
-      attempts: def.attempts ?? 40,
-      timeBudgetMs: def.timeBudgetMs ?? 25000,
-      skipTypes: [...(def.skipTypes ?? []), 'pond', 'railing', 'crowd', 'track'],
-      clueFloors: def.clueFloors,
-      fixedPlacement,
-    });
-    if (!best || (res.ok && !best.ok) || (res.clues.length && !best.clues.length)) {
-      best = res;
-      usedKinds = kinds;
+  outer: for (const kinds of ladder)
+    for (const seed of seeds) {
+      const res = generateCase({
+        board,
+        persons,
+        targetId: def.target,
+        targetMode: def.targetMode ?? tier.targetMode,
+        culpritId: def.culprit,
+        pins,
+        fixedClues: def.fixedClues,
+        allowedKinds: kinds,
+        maxGlobal: def.maxGlobal ?? tier.maxGlobal,
+        maxPerPerson: def.maxPerPerson ?? tier.maxPerPerson,
+        difficulty,
+        seed,
+        attempts: def.attempts ?? 40,
+        timeBudgetMs: def.timeBudgetMs ?? 25000,
+        skipTypes: [...(def.skipTypes ?? []), 'pond', 'railing', 'crowd', 'track'],
+        clueFloors: def.clueFloors,
+        fixedPlacement,
+      });
+      if (!best || (res.ok && !best.ok) || (res.clues.length && !best.clues.length)) {
+        best = res;
+        usedKinds = kinds;
+      }
+      if (res.ok) break outer;
     }
-    if (res.ok) break outer;
-  }
   const res = best!;
-  if (usedKinds !== allowed) problems.push(`(aviso) se ampliaron los tipos de pista: ${usedKinds.filter((k) => !allowed.includes(k)).join(', ')}`);
+  if (usedKinds !== allowed)
+    problems.push(
+      `(aviso) se ampliaron los tipos de pista: ${usedKinds.filter((k) => !allowed.includes(k)).join(', ')}`,
+    );
   const flavor: Clue[] = Object.entries(def.flavor ?? {}).map(([p, text]) => ({ kind: 'flavor', p, text }));
   const file: CaseFile = {
     id: def.id,
@@ -168,7 +189,9 @@ export function buildCase(project: Project, def: CaseDef, number: number): { fil
     question: def.question,
     answerNote: def.answerNote,
     clues: [...res.clues, ...flavor],
-    postIt: def.postIt ? { text: def.postIt.text, signature: def.postIt.signature ?? project.book.narratorName } : undefined,
+    postIt: def.postIt
+      ? { text: def.postIt.text, signature: def.postIt.signature ?? project.book.narratorName }
+      : undefined,
     tip: def.tip,
     legend: def.legend,
     pageColor: def.pageColor,
@@ -176,7 +199,10 @@ export function buildCase(project: Project, def: CaseDef, number: number): { fil
     generator: { tier: def.tier, seed: seeds[0], pins, culpritId: def.culprit, fixedClues: def.fixedClues },
   };
   // Analizar con el proyecto que ya contiene el escenario.
-  const tmp: Project = { ...project, scenarios: project.scenarios.some((s) => s.id === scen.id) ? project.scenarios : [...project.scenarios, scen] };
+  const tmp: Project = {
+    ...project,
+    scenarios: project.scenarios.some((s) => s.id === scen.id) ? project.scenarios : [...project.scenarios, scen],
+  };
   const a = analyzeCase(tmp, file);
   if (a) {
     file.solution = a.human.placement ?? res.placement;
@@ -184,7 +210,8 @@ export function buildCase(project: Project, def: CaseDef, number: number): { fil
     file.explanation = a.explanation;
     file.difficulty = a.difficulty;
     problems.push(...a.errors);
-    if (a.culpritId && a.culpritId !== def.culprit) problems.push(`El culpable salió ${a.culpritId} en vez de ${def.culprit}`);
+    if (a.culpritId && a.culpritId !== def.culprit)
+      problems.push(`El culpable salió ${a.culpritId} en vez de ${def.culprit}`);
   }
   return {
     file,

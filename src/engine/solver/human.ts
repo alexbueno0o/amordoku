@@ -85,7 +85,10 @@ class State {
   cand: Uint8Array[];
   count: number[];
   placed: Int32Array;
-  constructor(public m: Model, domains?: number[][]) {
+  constructor(
+    public m: Model,
+    domains?: number[][],
+  ) {
     const size = m.board.size;
     this.cand = Array.from({ length: m.n }, () => new Uint8Array(size));
     this.count = new Array(m.n).fill(0);
@@ -432,7 +435,8 @@ const countTech: Technique = (s) => {
   const counters: Counter[] = [];
   for (const g of m.group) {
     const ci = m.clues.indexOf(g);
-    if (g.kind === 'countOnObject') counters.push({ pred: (c) => b.typesOn[c].has(g.type), count: g.count, clueIndex: ci });
+    if (g.kind === 'countOnObject')
+      counters.push({ pred: (c) => b.typesOn[c].has(g.type), count: g.count, clueIndex: ci });
     if (g.kind === 'countBesideEdge')
       counters.push({ pred: (c) => b.edgesBeside[c].has(g.type), count: g.count, clueIndex: ci });
     if (g.kind === 'countInRoom') {
@@ -549,7 +553,17 @@ const subset: Technique = (s) => {
   return null;
 };
 
-const BASIC: Technique[] = [single, hiddenLine, lineCell, pointing, relation, roomTech, countTech, intersection, subset];
+const BASIC: Technique[] = [
+  single,
+  hiddenLine,
+  lineCell,
+  pointing,
+  relation,
+  roomTech,
+  countTech,
+  intersection,
+  subset,
+];
 
 /** ¿El estado es contradictorio? */
 function contradiction(s: State): boolean {

@@ -75,7 +75,8 @@ export function caseContext(p: Project, c: CaseFile, clues: Clue[] = c.clues): C
     name: (id) => persons.find((x) => x.id === id)?.name ?? id,
     gender: (id) => persons.find((x) => x.id === id)?.gender ?? 'm',
     bold: c.boldKeywords,
-    floorPhrase: (key) => scenario.floors[key]?.phrase ?? floorDef(scenario.floors[key]?.pattern ?? key).phrase ?? `en ${key}`,
+    floorPhrase: (key) =>
+      scenario.floors[key]?.phrase ?? floorDef(scenario.floors[key]?.pattern ?? key).phrase ?? `en ${key}`,
     culpritRef: c.culpritRef,
     article: (id) => {
       const ch = findCharacter(p, id);
@@ -117,7 +118,14 @@ export function analyzeCase(p: Project, c: CaseFile): CaseAnalysis | null {
   const placement = human.placement ?? exact.solutions[0];
   if (placement) {
     const genders = Object.fromEntries(ctx.persons.map((x) => [x.id, x.gender]));
-    const v = validatePlacement(ctx.board, ctx.persons.map((x) => x.id), genders, c.targetId, c.clues, placement);
+    const v = validatePlacement(
+      ctx.board,
+      ctx.persons.map((x) => x.id),
+      genders,
+      c.targetId,
+      c.clues,
+      placement,
+    );
     culpritId = v.culprit;
     errors.push(...v.errors);
   }

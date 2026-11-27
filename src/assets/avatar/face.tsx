@@ -10,7 +10,10 @@ import type { AvatarSpec } from './types';
 const f = (n: number) => n.toFixed(2);
 
 /** Contorno de barba que sigue la mandíbula. `drop` = cuánto baja por debajo de la barbilla. */
-function beardPath(g: HeadGeom, o: { from: number; drop: number; cheek: number; mouthY: number; widen?: number }): string {
+function beardPath(
+  g: HeadGeom,
+  o: { from: number; drop: number; cheek: number; mouthY: number; widen?: number },
+): string {
   const { cx, top, H, W } = g;
   const w = o.widen ?? 1.5;
   const outerR: Pt[] = [];
@@ -99,7 +102,12 @@ export function renderFacialHair(s: AvatarSpec, g: HeadGeom, uid = 'av'): ReactN
           <path d={beardPath(g, { from: 0.55, drop, cheek: 0.38, mouthY, widen: 0.8 })} fill={col} />
           <path d={mustache(g, 'normal')} fill={col} />
           {/* sombra en el lado derecho, como la cara */}
-          <path d={beardPath(g, { from: 0.55, drop, cheek: 0.38, mouthY, widen: 0.8 })} fill={darker} clipPath="url(#avatar-right-half)" opacity={0.35} />
+          <path
+            d={beardPath(g, { from: 0.55, drop, cheek: 0.38, mouthY, widen: 0.8 })}
+            fill={darker}
+            clipPath="url(#avatar-right-half)"
+            opacity={0.35}
+          />
         </g>
       );
     }
@@ -131,7 +139,13 @@ export function renderFacialHair(s: AvatarSpec, g: HeadGeom, uid = 'av'): ReactN
         <g>
           {[-1, 1].map((sgn) => {
             const x = g.cx + sgn * (faceXAt(g, 0.5) - g.cx);
-            return <path key={sgn} d={`M${f(x)},${f(g.earY - 10)} L${f(x)},${f(g.top + g.H * 0.72)} L${f(x - sgn * 6)},${f(g.top + g.H * 0.7)} L${f(x - sgn * 5)},${f(g.earY - 10)} Z`} fill={col} />;
+            return (
+              <path
+                key={sgn}
+                d={`M${f(x)},${f(g.earY - 10)} L${f(x)},${f(g.top + g.H * 0.72)} L${f(x - sgn * 6)},${f(g.top + g.H * 0.7)} L${f(x - sgn * 5)},${f(g.earY - 10)} Z`}
+                fill={col}
+              />
+            );
           })}
         </g>
       );
@@ -148,8 +162,12 @@ export function renderBrows(s: AvatarSpec, g: HeadGeom): ReactNode {
   const arch = s.eyebrows === 'arched' ? 4 : 2;
   return (
     <g stroke={col} strokeWidth={thick} strokeLinecap="round" fill="none">
-      <path d={`M${f(g.cx - dx - w / 2)},${f(y + 1.5)} Q${f(g.cx - dx)},${f(y - arch)} ${f(g.cx - dx + w / 2)},${f(y)}`} />
-      <path d={`M${f(g.cx + dx - w / 2)},${f(y)} Q${f(g.cx + dx)},${f(y - arch)} ${f(g.cx + dx + w / 2)},${f(y + 1.5)}`} />
+      <path
+        d={`M${f(g.cx - dx - w / 2)},${f(y + 1.5)} Q${f(g.cx - dx)},${f(y - arch)} ${f(g.cx - dx + w / 2)},${f(y)}`}
+      />
+      <path
+        d={`M${f(g.cx + dx - w / 2)},${f(y)} Q${f(g.cx + dx)},${f(y - arch)} ${f(g.cx + dx + w / 2)},${f(y + 1.5)}`}
+      />
     </g>
   );
 }

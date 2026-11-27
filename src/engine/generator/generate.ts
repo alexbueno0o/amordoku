@@ -94,7 +94,8 @@ export function samplePlacement(
   const doms = new Map(ids.map((id) => [id, pinDomain(b, id, pins)]));
   // Sesgo hacia celdas "interesantes" (sobre/junto a objetos, ventanas...):
   // así las pistas salen más naturales, como en el libro original.
-  const richness = (c: number) => 1 + featureBias * (b.typesOn[c].size * 2 + b.typesBeside[c].size + b.edgesBeside[c].size);
+  const richness = (c: number) =>
+    1 + featureBias * (b.typesOn[c].size * 2 + b.typesBeside[c].size + b.edgesBeside[c].size);
   const orderByBias = (cells: number[]) =>
     cells
       .map((c) => ({ c, k: Math.pow(rng.next(), 1 / richness(c)) }))
@@ -119,7 +120,9 @@ export function samplePlacement(
     );
     if (!culpritOptions.length) continue;
     const culprit = rng.pick(culpritOptions);
-    const cc = orderByBias(doms.get(culprit)!.filter((c) => b.roomOf[c] === room && !usedR.has(rowOf(c)) && !usedC.has(colOf(c))))[0];
+    const cc = orderByBias(
+      doms.get(culprit)!.filter((c) => b.roomOf[c] === room && !usedR.has(rowOf(c)) && !usedC.has(colOf(c))),
+    )[0];
     pl[culprit] = cc;
     usedR.add(rowOf(cc));
     usedC.add(colOf(cc));
@@ -132,7 +135,9 @@ export function samplePlacement(
       let best = -1;
       let bestOpts: number[] = [];
       for (let i = 0; i < left.length; i++) {
-        const opts = doms.get(left[i])!.filter((c) => b.roomOf[c] !== room && !usedR.has(rowOf(c)) && !usedC.has(colOf(c)));
+        const opts = doms
+          .get(left[i])!
+          .filter((c) => b.roomOf[c] !== room && !usedR.has(rowOf(c)) && !usedC.has(colOf(c)));
         if (!opts.length) return false;
         if (best < 0 || opts.length < bestOpts.length) {
           best = i;
@@ -199,10 +204,13 @@ export function generateCase(input: GenerateInput): GenerateResult {
   const fixedKeys = new Set(fixed.map(clueKey));
   const diff = input.difficulty;
   const allowTrial = diff.maxLevel >= 6;
-  const weight = (c: Clue) => (input.preferKinds?.[c.kind] ?? KIND_WEIGHT[c.kind] ?? 1) * ('only' in c && c.only ? 0.6 : 1);
-  const targetClue: Clue[] = input.targetMode === 'aloneWithCulprit' ? [{ kind: 'targetAloneWithCulprit', p: input.targetId }] : [];
+  const weight = (c: Clue) =>
+    (input.preferKinds?.[c.kind] ?? KIND_WEIGHT[c.kind] ?? 1) * ('only' in c && c.only ? 0.6 : 1);
+  const targetClue: Clue[] =
+    input.targetMode === 'aloneWithCulprit' ? [{ kind: 'targetAloneWithCulprit', p: input.targetId }] : [];
 
-  const modelOf = (clues: Clue[]) => compileModel({ board: b, persons: input.persons, targetId: input.targetId, clues });
+  const modelOf = (clues: Clue[]) =>
+    compileModel({ board: b, persons: input.persons, targetId: input.targetId, clues });
   const human = (clues: Clue[]) => solveHuman(modelOf(clues), { allowTrial });
   const okLevel = (h: HumanResult) => h.solved && h.maxLevel <= diff.maxLevel;
   const stylePenalty = (clues: Clue[]) =>
@@ -277,7 +285,8 @@ export function generateCase(input: GenerateInput): GenerateResult {
           options.push({ clue: c, prior: weight(c) * crowd * Math.sqrt(gain) });
         }
       });
-      if (globalCount(clues) < maxGlobal) for (const c of globals) if (!have.has(clueKey(c))) options.push({ clue: c, prior: weight(c) * 1.2 });
+      if (globalCount(clues) < maxGlobal)
+        for (const c of globals) if (!have.has(clueKey(c))) options.push({ clue: c, prior: weight(c) * 1.2 });
       if (!options.length) break;
       // Muestra de opciones (las de más prior + algunas al azar) evaluadas de verdad.
       const sorted = options.slice().sort((a, b2) => b2.prior - a.prior);
@@ -304,7 +313,14 @@ export function generateCase(input: GenerateInput): GenerateResult {
       h = chosen.h;
     }
     if (!okLevel(h)) {
-      if (process.env.DEBUG_GEN) console.log('fase B sin éxito', { solved: h.solved, level: h.maxLevel, contradiction: h.contradiction, cands: h.candidates.map((c, i) => `${ids[i]}:${c.length}`).join(' '), clues: clues.map((c) => JSON.stringify(c)) });
+      if (process.env.DEBUG_GEN)
+        console.log('fase B sin éxito', {
+          solved: h.solved,
+          level: h.maxLevel,
+          contradiction: h.contradiction,
+          cands: h.candidates.map((c, i) => `${ids[i]}:${c.length}`).join(' '),
+          clues: clues.map((c) => JSON.stringify(c)),
+        });
       continue;
     }
 
@@ -325,7 +341,8 @@ export function generateCase(input: GenerateInput): GenerateResult {
 
     // Fase D: acercar la dificultad al objetivo sustituyendo pistas.
     for (let tune = 0; tune < 40 && ev.distance > 0 && Date.now() < deadline; tune++) {
-      const tooEasy = ev.human.score < diff.minScore || (diff.minLevel !== undefined && ev.human.maxLevel < diff.minLevel);
+      const tooEasy =
+        ev.human.score < diff.minScore || (diff.minLevel !== undefined && ev.human.maxLevel < diff.minLevel);
       const replaceable = ev.clues.filter((c) => isRemovable(c) && 'p' in c && c.p) as (Clue & { p: string })[];
       if (!replaceable.length) break;
       const victim = rng.pick(replaceable);
@@ -357,7 +374,9 @@ export function generateCase(input: GenerateInput): GenerateResult {
       if (!isRemovable(c) || !('p' in c) || !c.p || Date.now() > deadline) continue;
       const p = c.p;
       const alts = rng
-        .shuffle((perPerson.get(p) ?? []).filter((a) => !unnatural(a) && !ev.clues.some((x) => clueKey(x) === clueKey(a))))
+        .shuffle(
+          (perPerson.get(p) ?? []).filter((a) => !unnatural(a) && !ev.clues.some((x) => clueKey(x) === clueKey(a))),
+        )
         .slice(0, 30);
       const variants: Clue[][] = [];
       if (countFor(p, ev.clues) > 1) variants.push(ev.clues.filter((x) => x !== c));
@@ -381,7 +400,16 @@ export function generateCase(input: GenerateInput): GenerateResult {
       clues: [],
       placement: {},
       culprit: '',
-      human: { solved: false, placement: null, steps: [], score: 0, maxLevel: 0, usage: {}, contradiction: false, candidates: [] },
+      human: {
+        solved: false,
+        placement: null,
+        steps: [],
+        score: 0,
+        maxLevel: 0,
+        usage: {},
+        contradiction: false,
+        candidates: [],
+      },
       message: 'No se encontró ninguna colocación/pistas válidas. Revisa las restricciones o el tamaño del plano.',
       attemptsUsed: used,
     };
@@ -394,7 +422,11 @@ export function generateCase(input: GenerateInput): GenerateResult {
     const pb = 'p' in b2 && b2.p ? order.get(b2.p)! : 999;
     return pa - pb;
   });
-  const uniqueMsg = exact.aborted ? ' (verificación exacta interrumpida)' : exact.count === 1 ? '' : ' ¡ATENCIÓN: no es única!';
+  const uniqueMsg = exact.aborted
+    ? ' (verificación exacta interrumpida)'
+    : exact.count === 1
+      ? ''
+      : ' ¡ATENCIÓN: no es única!';
   return {
     ok: best.distance === 0 && exact.count === 1,
     clues: sorted,
@@ -404,7 +436,8 @@ export function generateCase(input: GenerateInput): GenerateResult {
     message:
       (best.distance === 0
         ? `Caso generado: dificultad ${best.human.score} (nivel ${best.human.maxLevel}).`
-        : `Caso válido pero fuera del rango pedido (puntuación ${best.human.score}, nivel ${best.human.maxLevel}).`) + uniqueMsg,
+        : `Caso válido pero fuera del rango pedido (puntuación ${best.human.score}, nivel ${best.human.maxLevel}).`) +
+      uniqueMsg,
     attemptsUsed: used,
   };
 }

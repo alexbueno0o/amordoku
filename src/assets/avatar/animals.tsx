@@ -32,7 +32,13 @@ export function renderAnimal(s: AvatarSpec): ReactNode {
         <g>
           <ellipse cx={100} cy={196} rx={56} ry={34} fill={dk} />
           <ellipse cx={100} cy={150} rx={24} ry={18} fill={col} />
-          <path d="M70,40 C60,20 50,18 44,24 M130,40 C140,20 150,18 156,24" stroke={col} strokeWidth={5} fill="none" strokeLinecap="round" />
+          <path
+            d="M70,40 C60,20 50,18 44,24 M130,40 C140,20 150,18 156,24"
+            stroke={col}
+            strokeWidth={5}
+            fill="none"
+            strokeLinecap="round"
+          />
           <circle cx={44} cy={24} r={6} fill={col} />
           <circle cx={156} cy={24} r={6} fill={col} />
           <ellipse cx={100} cy={88} rx={44} ry={46} fill={col} />
@@ -41,7 +47,13 @@ export function renderAnimal(s: AvatarSpec): ReactNode {
           <ellipse cx={120} cy={82} rx={10} ry={13} fill="#ffffff" />
           <circle cx={82} cy={85} r={5.5} fill="#111" />
           <circle cx={118} cy={85} r={5.5} fill="#111" />
-          <path d="M86,118 Q92,128 98,118 M102,118 Q108,128 114,118" stroke={lt} strokeWidth={4} fill="none" strokeLinecap="round" />
+          <path
+            d="M86,118 Q92,128 98,118 M102,118 Q108,128 114,118"
+            stroke={lt}
+            strokeWidth={4}
+            fill="none"
+            strokeLinecap="round"
+          />
         </g>
       );
     case 'duck':
@@ -93,7 +105,11 @@ export function renderAnimal(s: AvatarSpec): ReactNode {
           <ellipse cx={84} cy={84} rx={6} ry={8} fill="#a3c74f" />
           <ellipse cx={116} cy={84} rx={6} ry={8} fill="#a3c74f" />
           <path d="M96,100 L104,100 L100,106 Z" fill="#e88a9b" />
-          <path d="M70,104 L50,100 M70,108 L50,112 M130,104 L150,100 M130,108 L150,112" stroke="#555" strokeWidth={1.4} />
+          <path
+            d="M70,104 L50,100 M70,108 L50,112 M130,104 L150,100 M130,108 L150,112"
+            stroke="#555"
+            strokeWidth={1.4}
+          />
         </g>
       );
     case 'fish':
@@ -110,7 +126,10 @@ export function renderAnimal(s: AvatarSpec): ReactNode {
       return (
         <g>
           <path d="M26,201 C30,150 62,130 100,130 C138,130 170,150 174,201 Z" fill="#2b211c" />
-          <path d="M58,62 C40,56 30,40 34,26 C44,40 56,46 70,50 Z M142,62 C160,56 170,40 166,26 C156,40 144,46 130,50 Z" fill="#efe6d2" />
+          <path
+            d="M58,62 C40,56 30,40 34,26 C44,40 56,46 70,50 Z M142,62 C160,56 170,40 166,26 C156,40 144,46 130,50 Z"
+            fill="#efe6d2"
+          />
           <ellipse cx={100} cy={88} rx={40} ry={46} fill="#3a2c25" />
           <ellipse cx={100} cy={118} rx={24} ry={16} fill="#5a463b" />
           <circle cx={92} cy={118} r={3} fill="#1b1411" />

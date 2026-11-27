@@ -20,7 +20,8 @@ export function MiniGrid({ rows, cols, rooms, marks = {}, shaded = [], window: w
   const S = 30;
   const W = cols * S;
   const H = rows * S;
-  const room = (r: number, c: number) => (r < 0 || c < 0 || r >= rows || c >= cols ? null : rooms ? rooms[r * cols + c] : 'a');
+  const room = (r: number, c: number) =>
+    r < 0 || c < 0 || r >= rows || c >= cols ? null : rooms ? rooms[r * cols + c] : 'a';
   const walls: string[] = [];
   for (let r = 0; r < rows; r++)
     for (let c = 0; c < cols; c++) {
@@ -39,17 +40,40 @@ export function MiniGrid({ rows, cols, rooms, marks = {}, shaded = [], window: w
         const r = Math.floor(i / cols);
         const c = i % cols;
         if (room(r, c) === null) return null;
-        return <rect key={i} x={c * S} y={r * S} width={S} height={S} fill={shaded.includes(i) ? '#b9e4a6' : '#ffffff'} stroke="#3a3a3a" strokeWidth={0.8} />;
+        return (
+          <rect
+            key={i}
+            x={c * S}
+            y={r * S}
+            width={S}
+            height={S}
+            fill={shaded.includes(i) ? '#b9e4a6' : '#ffffff'}
+            stroke="#3a3a3a"
+            strokeWidth={0.8}
+          />
+        );
       })}
       <path d={walls.join(' ')} stroke="#111" strokeWidth={3} strokeLinecap="square" />
-      {win && (() => {
-        const r = Math.floor(win.cell / cols);
-        const c = win.cell % cols;
-        const horiz = win.side === 'top' || win.side === 'bottom';
-        const cx = c * S + (win.side === 'right' ? S : win.side === 'left' ? 0 : S / 2);
-        const cy = r * S + (win.side === 'bottom' ? S : win.side === 'top' ? 0 : S / 2);
-        return <rect x={cx - (horiz ? 10 : 3)} y={cy - (horiz ? 3 : 10)} width={horiz ? 20 : 6} height={horiz ? 6 : 20} rx={2} fill="#f2e7a6" stroke="#333" strokeWidth={1} />;
-      })()}
+      {win &&
+        (() => {
+          const r = Math.floor(win.cell / cols);
+          const c = win.cell % cols;
+          const horiz = win.side === 'top' || win.side === 'bottom';
+          const cx = c * S + (win.side === 'right' ? S : win.side === 'left' ? 0 : S / 2);
+          const cy = r * S + (win.side === 'bottom' ? S : win.side === 'top' ? 0 : S / 2);
+          return (
+            <rect
+              x={cx - (horiz ? 10 : 3)}
+              y={cy - (horiz ? 3 : 10)}
+              width={horiz ? 20 : 6}
+              height={horiz ? 6 : 20}
+              rx={2}
+              fill="#f2e7a6"
+              stroke="#333"
+              strokeWidth={1}
+            />
+          );
+        })()}
       {Object.entries(marks).map(([k, m]) => {
         const i = +k;
         const x = (i % cols) * S + S / 2;
@@ -60,12 +84,40 @@ export function MiniGrid({ rows, cols, rooms, marks = {}, shaded = [], window: w
               <path d={`M${x - 7},${y - 7} L${x + 7},${y + 7} M${x + 7},${y - 7} L${x - 7},${y + 7}`} />
             </g>
           );
-        if (m === 'check') return <path key={k} d={`M${x - 8},${y} L${x - 2},${y + 7} L${x + 9},${y - 8}`} stroke="#2e8b3e" strokeWidth={4} fill="none" strokeLinecap="round" strokeLinejoin="round" />;
+        if (m === 'check')
+          return (
+            <path
+              key={k}
+              d={`M${x - 8},${y} L${x - 2},${y + 7} L${x + 9},${y - 8}`}
+              stroke="#2e8b3e"
+              strokeWidth={4}
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          );
         if (m === 'dot') return <circle key={k} cx={x} cy={y} r={6} fill="#f2d33c" stroke="#333" strokeWidth={1} />;
         return (
           <g key={k}>
-            {m.circle && <circle cx={x} cy={y} r={11} fill="#ffffff" stroke={m.circle === 'green' ? '#2e8b3e' : m.circle === 'red' ? '#c8323c' : '#333'} strokeWidth={2.4} />}
-            <text x={x} y={y + 6} textAnchor="middle" fontFamily="Roboto Slab, serif" fontWeight={700} fontSize={17} fill="#16141a">
+            {m.circle && (
+              <circle
+                cx={x}
+                cy={y}
+                r={11}
+                fill="#ffffff"
+                stroke={m.circle === 'green' ? '#2e8b3e' : m.circle === 'red' ? '#c8323c' : '#333'}
+                strokeWidth={2.4}
+              />
+            )}
+            <text
+              x={x}
+              y={y + 6}
+              textAnchor="middle"
+              fontFamily="Roboto Slab, serif"
+              fontWeight={700}
+              fontSize={17}
+              fill="#16141a"
+            >
               {m.letter}
             </text>
           </g>

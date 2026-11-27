@@ -23,8 +23,40 @@ export interface TextContext {
   article?: (personId: string) => string | undefined;
 }
 
-const NUM_F = ['ninguna', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce'];
-const NUM_M = ['ningún', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce'];
+const NUM_F = [
+  'ninguna',
+  'una',
+  'dos',
+  'tres',
+  'cuatro',
+  'cinco',
+  'seis',
+  'siete',
+  'ocho',
+  'nueve',
+  'diez',
+  'once',
+  'doce',
+  'trece',
+  'catorce',
+];
+const NUM_M = [
+  'ningún',
+  'un',
+  'dos',
+  'tres',
+  'cuatro',
+  'cinco',
+  'seis',
+  'siete',
+  'ocho',
+  'nueve',
+  'diez',
+  'once',
+  'doce',
+  'trece',
+  'catorce',
+];
 const ORD_F = [
   'primera',
   'segunda',
@@ -56,7 +88,11 @@ export function capitalize(s: string): string {
 
 /** Aplica contracciones del español: "de el" → "del", "a el" → "al". */
 export function contract(s: string): string {
-  return s.replace(/\bde el\b/g, 'del').replace(/\ba el\b/g, 'al').replace(/\bDe el\b/g, 'Del').replace(/\bA el\b/g, 'Al');
+  return s
+    .replace(/\bde el\b/g, 'del')
+    .replace(/\ba el\b/g, 'al')
+    .replace(/\bDe el\b/g, 'Del')
+    .replace(/\bA el\b/g, 'Al');
 }
 
 const B = (ctx: TextContext, s: string) => (ctx.bold ? `**${s}**` : s);
@@ -69,7 +105,8 @@ export function personPhrase(name: string, article?: string): string {
   const m = name.match(/^(El|La|Los|Las)\s+(.+)$/);
   if (m) return `${m[1].toLowerCase()} **${m[2]}**`;
   if (article) {
-    const lower = name.length > 1 && name[1] === name[1].toLowerCase() ? name.charAt(0).toLowerCase() + name.slice(1) : name;
+    const lower =
+      name.length > 1 && name[1] === name[1].toLowerCase() ? name.charAt(0).toLowerCase() + name.slice(1) : name;
     return `${article} **${lower}**`;
   }
   return `**${name}**`;
@@ -89,7 +126,7 @@ function definite(noun: Noun): string {
 function objectRef(ctx: TextContext, typeId: string, edge = false): string {
   const info = ctx.board.typeInfo(typeId);
   const noun = info?.noun ?? { sing: typeId, plural: typeId + 's', gender: 'm' as Gender };
-  const count = edge ? ctx.board.edgeCount.get(typeId) ?? 0 : ctx.board.typeCount.get(typeId) ?? 0;
+  const count = edge ? (ctx.board.edgeCount.get(typeId) ?? 0) : (ctx.board.typeCount.get(typeId) ?? 0);
   const art = count === 1 ? definite(noun) : indefinite(noun);
   return `${art} ${B(ctx, noun.sing)}`;
 }
@@ -183,9 +220,7 @@ export function autoClueText(clue: Clue, ctx: TextContext): string {
       s = `No estaba al lado de ${noneRef(ctx, clue.type)}.`;
       break;
     case 'besideEdge':
-      s = clue.only
-        ? `Era la única persona ${edgePhrase(ctx, clue.type)}.`
-        : `Estaba ${edgePhrase(ctx, clue.type)}.`;
+      s = clue.only ? `Era la única persona ${edgePhrase(ctx, clue.type)}.` : `Estaba ${edgePhrase(ctx, clue.type)}.`;
       break;
     case 'notBesideEdge':
       s = `No estaba ${edgePhrase(ctx, clue.type, noneRef(ctx, clue.type))}.`;
@@ -233,7 +268,8 @@ export function autoClueText(clue: Clue, ctx: TextContext): string {
               ? 'Estaba en una división con otra persona.'
               : `Estaba en una división con otras ${numF(clue.count)} personas.`;
       } else {
-        const who = clue.gender === 'f' ? (clue.count === 1 ? 'mujer' : 'mujeres') : clue.count === 1 ? 'hombre' : 'hombres';
+        const who =
+          clue.gender === 'f' ? (clue.count === 1 ? 'mujer' : 'mujeres') : clue.count === 1 ? 'hombre' : 'hombres';
         s =
           clue.count === 0
             ? `No había ${clue.gender === 'f' ? 'ninguna mujer' : 'ningún hombre'} más en su división.`
@@ -256,7 +292,8 @@ export function autoClueText(clue: Clue, ctx: TextContext): string {
     case 'offset': {
       const n = Math.abs(clue.delta);
       const unit = clue.axis === 'row' ? (n === 1 ? 'fila' : 'filas') : n === 1 ? 'columna' : 'columnas';
-      const dir = clue.axis === 'row' ? (clue.delta > 0 ? 'al sur' : 'al norte') : clue.delta > 0 ? 'al este' : 'al oeste';
+      const dir =
+        clue.axis === 'row' ? (clue.delta > 0 ? 'al sur' : 'al norte') : clue.delta > 0 ? 'al este' : 'al oeste';
       s = `Estaba exactamente ${numF(n)} ${unit} ${dir} de ${P(ctx, clue.q)}.`;
       break;
     }

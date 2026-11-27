@@ -67,7 +67,11 @@ export function scenario(spec: DslSpec): Scenario {
   const rooms: RoomSpec[] = [];
   const labels: Record<string, RoomLabel> = {};
   for (const [ch, r] of Object.entries(spec.rooms)) {
-    const id = `${spec.id}-${r.name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-')}`;
+    const id = `${spec.id}-${r.name
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')}`;
     roomIds.set(ch, id);
     rooms.push({ id, name: r.name, article: r.article ?? guessArticle(r.name), proper: r.proper });
     if (r.label === 'hidden') labels[id] = { r: 0, c: 0, hidden: true };
@@ -94,7 +98,14 @@ export function scenario(spec: DslSpec): Scenario {
     if (!def) throw new Error(`Escenario ${spec.id}: objeto desconocido '${type}'`);
     return { id: `${spec.id}-o${i + 1}`, type, r, c, w: w ?? def.size[0], h: h ?? def.size[1], ...opts };
   });
-  const edges: EdgeFeature[] = (spec.edges ?? []).map(([type, r, c, side, variant], i) => ({ id: `${spec.id}-e${i + 1}`, type, r, c, side, variant }));
+  const edges: EdgeFeature[] = (spec.edges ?? []).map(([type, r, c, side, variant], i) => ({
+    id: `${spec.id}-e${i + 1}`,
+    type,
+    r,
+    c,
+    side,
+    variant,
+  }));
   return {
     id: spec.id,
     name: spec.name,
@@ -121,7 +132,8 @@ export function lintScenario(s: Scenario, typeInfo = objectType): string[] {
         taken.set(i, o.type);
         if (!occ) blocked.add(i);
         // objeto que cruza paredes
-        if (cells[i] && cells[o.r * cols + o.c] && cells[i]!.room !== cells[o.r * cols + o.c]!.room) problems.push(`${o.type} en (${o.r},${o.c}) cruza divisiones`);
+        if (cells[i] && cells[o.r * cols + o.c] && cells[i]!.room !== cells[o.r * cols + o.c]!.room)
+          problems.push(`${o.type} en (${o.r},${o.c}) cruza divisiones`);
       }
   }
   for (let r = 0; r < rows; r++) {

@@ -33,7 +33,13 @@ export function CharacterPicker({
   return (
     <Modal title={title} onClose={onClose} wide>
       <div className="row">
-        <input className="input search" autoFocus placeholder="Buscar por nombre…" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <input
+          className="input search"
+          autoFocus
+          placeholder="Buscar por nombre…"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
         <select className="input select" value={group} onChange={(e) => setGroup(e.target.value)}>
           <option value="">Todos los grupos</option>
           {groups.map((g) => (
@@ -45,7 +51,11 @@ export function CharacterPicker({
       </div>
       <div className="picker-grid">
         {list.map((c) => (
-          <button key={c.id} className={`picker-item${chosen.includes(c.id) ? ' on' : ''}`} onClick={() => toggle(c.id)}>
+          <button
+            key={c.id}
+            className={`picker-item${chosen.includes(c.id) ? ' on' : ''}`}
+            onClick={() => toggle(c.id)}
+          >
             <Avatar spec={c.avatar} size="100%" />
             <span>{c.name}</span>
             {c.note && <small>{c.note}</small>}

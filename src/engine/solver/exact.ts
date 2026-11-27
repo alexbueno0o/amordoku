@@ -242,7 +242,17 @@ export function countSolutions(m: Model, opts: CountOptions = {}): CountResult {
 }
 
 /** Atajo: ¿tiene exactamente una solución? */
-export function hasUniqueSolution(m: Model): { unique: boolean; solution?: Placement; count: number; aborted: boolean } {
+export function hasUniqueSolution(m: Model): {
+  unique: boolean;
+  solution?: Placement;
+  count: number;
+  aborted: boolean;
+} {
   const res = countSolutions(m, { limit: 2 });
-  return { unique: res.count === 1 && !res.aborted, solution: res.solutions[0], count: res.count, aborted: res.aborted };
+  return {
+    unique: res.count === 1 && !res.aborted,
+    solution: res.solutions[0],
+    count: res.count,
+    aborted: res.aborted,
+  };
 }

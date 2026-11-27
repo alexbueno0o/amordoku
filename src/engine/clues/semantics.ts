@@ -240,7 +240,9 @@ export function clueHolds(clue: Clue, ctx: GroupContext): boolean {
       return ri !== undefined && personsInRoom(ctx, ri).length === clue.count;
     }
     case 'noEmptyRoom':
-      return b.rooms.every((room) => room.cells.every((c) => !b.occupiable[c]) || personsInRoom(ctx, room.index).length > 0);
+      return b.rooms.every(
+        (room) => room.cells.every((c) => !b.occupiable[c]) || personsInRoom(ctx, room.index).length > 0,
+      );
     case 'flavor':
       return true;
   }

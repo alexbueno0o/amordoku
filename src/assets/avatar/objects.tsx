@@ -24,7 +24,14 @@ export function renderPortraitObject(s: AvatarSpec): ReactNode {
           {[...Array(26)].map((_, i) => (
             <circle key={i} cx={64 + ((i * 37) % 72)} cy={110 + ((i * 13) % 26)} r={1.8} fill="#a8621f" opacity={0.7} />
           ))}
-          <path d="M70,112 Q100,100 128,110" stroke="#f0bd6a" strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.7} />
+          <path
+            d="M70,112 Q100,100 128,110"
+            stroke="#f0bd6a"
+            strokeWidth={4}
+            fill="none"
+            strokeLinecap="round"
+            opacity={0.7}
+          />
         </g>
       );
     case 'paella':
@@ -52,7 +59,16 @@ export function renderPortraitObject(s: AvatarSpec): ReactNode {
             [64, 108],
             [134, 104],
           ].map(([x, y], i) => (
-            <rect key={i} x={x} y={y} width={14} height={4} rx={2} fill="#5fa043" transform={`rotate(${i * 40} ${x} ${y})`} />
+            <rect
+              key={i}
+              x={x}
+              y={y}
+              width={14}
+              height={4}
+              rx={2}
+              fill="#5fa043"
+              transform={`rotate(${i * 40} ${x} ${y})`}
+            />
           ))}
           <path d="M150,70 A16,16 0 0 1 166,90 L150,90 Z" fill="#f4e04d" stroke="#e6c22a" />
           <path d="M80,74 l30,8 M100,140 l26,-4" stroke="#d63b2a" strokeWidth={4} strokeLinecap="round" />
@@ -67,13 +83,25 @@ export function renderPortraitObject(s: AvatarSpec): ReactNode {
             <g key={a} transform={`rotate(${a} 100 84)`}>
               <ellipse cx={100} cy={52} rx={15} ry={28} fill="#ef6f9a" />
               {[0, 1, 2, 3, 4].map((k) => (
-                <path key={k} d={`M${92 + k * 4},${36 + k * 2} q4,4 0,8`} stroke="#c94f78" strokeWidth={1.4} fill="none" />
+                <path
+                  key={k}
+                  d={`M${92 + k * 4},${36 + k * 2} q4,4 0,8`}
+                  stroke="#c94f78"
+                  strokeWidth={1.4}
+                  fill="none"
+                />
               ))}
             </g>
           ))}
           <circle cx={100} cy={84} r={18} fill="#f7d35c" />
           {[...Array(10)].map((_, i) => (
-            <circle key={i} cx={100 + 10 * Math.cos(i * 0.63)} cy={84 + 10 * Math.sin(i * 0.63)} r={2.2} fill="#e0b03a" />
+            <circle
+              key={i}
+              cx={100 + 10 * Math.cos(i * 0.63)}
+              cy={84 + 10 * Math.sin(i * 0.63)}
+              r={2.2}
+              fill="#e0b03a"
+            />
           ))}
         </g>
       );
@@ -82,7 +110,10 @@ export function renderPortraitObject(s: AvatarSpec): ReactNode {
         <g>
           {plate(170, 80, 18)}
           <rect x={40} y={100} width={120} height={66} rx={8} fill="#f7c6d9" />
-          <path d="M40,112 Q50,124 60,112 T80,112 T100,112 T120,112 T140,112 T160,112 L160,100 L40,100 Z" fill="#ffffff" />
+          <path
+            d="M40,112 Q50,124 60,112 T80,112 T100,112 T120,112 T140,112 T160,112 L160,100 L40,100 Z"
+            fill="#ffffff"
+          />
           {[60, 84, 108, 132].map((x, i) => (
             <g key={x}>
               <rect x={x} y={70} width={8} height={30} rx={2} fill={['#5aa7b5', '#f2c94c', '#9a5aa8', '#3f8f5a'][i]} />
@@ -146,20 +177,50 @@ export function renderPortraitObject(s: AvatarSpec): ReactNode {
           <path d="M56,46 L144,46 L134,176 L66,176 Z" fill="#ffffff" opacity={0.35} stroke="#c9d6dd" strokeWidth={2} />
           <path d="M60,74 L140,74 L133,172 L67,172 Z" fill={liquid} />
           {[...Array(6)].map((_, i) => (
-            <rect key={i} x={70 + (i % 3) * 20} y={86 + Math.floor(i / 3) * 30} width={16} height={16} rx={3} fill="#ffffff" opacity={0.6} transform={`rotate(${i * 12} ${78 + (i % 3) * 20} ${94 + Math.floor(i / 3) * 30})`} />
+            <rect
+              key={i}
+              x={70 + (i % 3) * 20}
+              y={86 + Math.floor(i / 3) * 30}
+              width={16}
+              height={16}
+              rx={3}
+              fill="#ffffff"
+              opacity={0.6}
+              transform={`rotate(${i * 12} ${78 + (i % 3) * 20} ${94 + Math.floor(i / 3) * 30})`}
+            />
           ))}
           {o === 'mojito' &&
-            [...Array(5)].map((_, i) => <ellipse key={i} cx={76 + i * 12} cy={70 + (i % 2) * 6} rx={9} ry={5} fill="#43a047" transform={`rotate(${i * 30 - 40} ${76 + i * 12} ${70})`} />)}
-          {o === 'spritz' && [0, 1].map((i) => <circle key={i} cx={84 + i * 30} cy={110 + i * 20} r={9} fill="none" stroke="#9ccc65" strokeWidth={3} />)}
+            [...Array(5)].map((_, i) => (
+              <ellipse
+                key={i}
+                cx={76 + i * 12}
+                cy={70 + (i % 2) * 6}
+                rx={9}
+                ry={5}
+                fill="#43a047"
+                transform={`rotate(${i * 30 - 40} ${76 + i * 12} ${70})`}
+              />
+            ))}
+          {o === 'spritz' &&
+            [0, 1].map((i) => (
+              <circle key={i} cx={84 + i * 30} cy={110 + i * 20} r={9} fill="none" stroke="#9ccc65" strokeWidth={3} />
+            ))}
           {o === 'tintoVerano' && <circle cx={128} cy={48} r={16} fill="#fdd835" stroke="#f9a825" strokeWidth={3} />}
           {o === 'cubata' && (
             <g>
               <path d="M112,62 a22,22 0 0 1 44,0 Z" fill="#c5e1a5" stroke="#7cb342" strokeWidth={3} />
               <path d="M134,62 L134,44 M134,62 L120,48 M134,62 L148,48" stroke="#7cb342" strokeWidth={2} />
-              {[0, 1, 2].map((i) => <circle key={i} cx={84 + i * 16} cy={150 - i * 22} r={3} fill="#ffffff" opacity={0.5} />)}
+              {[0, 1, 2].map((i) => (
+                <circle key={i} cx={84 + i * 16} cy={150 - i * 22} r={3} fill="#ffffff" opacity={0.5} />
+              ))}
             </g>
           )}
-          <path d="M118,30 L106,170" stroke={o === 'mojito' ? '#2e7d32' : '#e53935'} strokeWidth={5} strokeLinecap="round" />
+          <path
+            d="M118,30 L106,170"
+            stroke={o === 'mojito' ? '#2e7d32' : '#e53935'}
+            strokeWidth={5}
+            strokeLinecap="round"
+          />
         </g>
       );
     }
@@ -167,12 +228,27 @@ export function renderPortraitObject(s: AvatarSpec): ReactNode {
       return (
         <g>
           <ellipse cx={100} cy={150} rx={78} ry={18} fill="#d7b98e" stroke="#a9875a" strokeWidth={3} />
-          <path d="M34,118 Q40,70 96,74 Q120,76 122,100 Q118,124 70,128 Q40,130 34,118 Z" fill="#b2322b" stroke="#7a1d18" strokeWidth={3} />
-          {[0, 1, 2, 3, 4].map((i) => <circle key={i} cx={52 + i * 14} cy={100 + (i % 2) * 10} r={4} fill="#f3d2b5" />)}
+          <path
+            d="M34,118 Q40,70 96,74 Q120,76 122,100 Q118,124 70,128 Q40,130 34,118 Z"
+            fill="#b2322b"
+            stroke="#7a1d18"
+            strokeWidth={3}
+          />
+          {[0, 1, 2, 3, 4].map((i) => (
+            <circle key={i} cx={52 + i * 14} cy={100 + (i % 2) * 10} r={4} fill="#f3d2b5" />
+          ))}
           {[0, 1, 2].map((i) => (
             <g key={i}>
               <circle cx={128 + i * 22} cy={132 - i * 4} r={17} fill="#8e2a2a" stroke="#5e1717" strokeWidth={3} />
-              {[0, 1, 2, 3].map((k) => <circle key={k} cx={122 + i * 22 + (k % 2) * 10} cy={126 - i * 4 + Math.floor(k / 2) * 10} r={2.6} fill="#f6e2cf" />)}
+              {[0, 1, 2, 3].map((k) => (
+                <circle
+                  key={k}
+                  cx={122 + i * 22 + (k % 2) * 10}
+                  cy={126 - i * 4 + Math.floor(k / 2) * 10}
+                  r={2.6}
+                  fill="#f6e2cf"
+                />
+              ))}
             </g>
           ))}
         </g>
@@ -205,7 +281,14 @@ export function renderPortraitObject(s: AvatarSpec): ReactNode {
         </g>
       );
     case 'heart':
-      return <path d="M100,170 C30,120 30,60 70,52 C90,48 100,64 100,72 C100,64 110,48 130,52 C170,60 170,120 100,170 Z" fill="#e63950" stroke="#b8243a" strokeWidth={3} />;
+      return (
+        <path
+          d="M100,170 C30,120 30,60 70,52 C90,48 100,64 100,72 C100,64 110,48 130,52 C170,60 170,120 100,170 Z"
+          fill="#e63950"
+          stroke="#b8243a"
+          strokeWidth={3}
+        />
+      );
     case 'rings':
       return (
         <g>
@@ -226,7 +309,13 @@ export function renderPortraitObject(s: AvatarSpec): ReactNode {
           {[...Array(6)].map((_, i) => (
             <g key={i}>
               <rect x={60} y={78 + i * 15} width={10} height={10} fill="none" stroke="#666" />
-              <path d={`M60,${88 + i * 15} l5,-8 l3,4`} stroke="#e63946" strokeWidth={2} fill="none" opacity={i % 2 ? 0 : 1} />
+              <path
+                d={`M60,${88 + i * 15} l5,-8 l3,4`}
+                stroke="#e63946"
+                strokeWidth={2}
+                fill="none"
+                opacity={i % 2 ? 0 : 1}
+              />
               <rect x={76} y={81 + i * 15} width={64} height={4} fill="#dcdcdc" />
             </g>
           ))}
@@ -241,7 +330,14 @@ export function renderPortraitObject(s: AvatarSpec): ReactNode {
               <text x={80} y={72} fontFamily="Roboto Slab, serif" fontSize={16} fill={i === 1 ? '#c62828' : '#222'}>
                 {['7', 'A', 'K'][i]}
               </text>
-              <path d={i === 1 ? 'M100,92 C90,84 90,104 100,112 C110,104 110,84 100,92 Z' : 'M100,88 L110,104 L100,118 L90,104 Z'} fill={i === 1 ? '#c62828' : '#222'} />
+              <path
+                d={
+                  i === 1
+                    ? 'M100,92 C90,84 90,104 100,112 C110,104 110,84 100,92 Z'
+                    : 'M100,88 L110,104 L100,118 L90,104 Z'
+                }
+                fill={i === 1 ? '#c62828' : '#222'}
+              />
             </g>
           ))}
         </g>
@@ -269,7 +365,12 @@ export function renderPortraitObject(s: AvatarSpec): ReactNode {
     case 'ticket':
       return (
         <g transform="rotate(-10 100 100)">
-          <path d="M30,70 L170,70 L170,90 A10,10 0 0 0 170,110 L170,130 L30,130 L30,110 A10,10 0 0 0 30,90 Z" fill="#f2c94c" stroke="#c99a1b" strokeWidth={2} />
+          <path
+            d="M30,70 L170,70 L170,90 A10,10 0 0 0 170,110 L170,130 L30,130 L30,110 A10,10 0 0 0 30,90 Z"
+            fill="#f2c94c"
+            stroke="#c99a1b"
+            strokeWidth={2}
+          />
           <path d="M130,72 L130,128" stroke="#c99a1b" strokeWidth={2} strokeDasharray="4 4" />
           <text x={80} y={108} textAnchor="middle" fontFamily="Oswald, sans-serif" fontSize={22} fill="#7a5a10">
             ENTRADA
@@ -320,7 +421,12 @@ export function renderPortraitObject(s: AvatarSpec): ReactNode {
     case 'helmet':
       return (
         <g>
-          <path d="M40,140 C30,40 170,40 160,140 L132,140 C130,108 70,108 68,140 Z" fill="#fafafa" stroke="#d0d0d0" strokeWidth={2} />
+          <path
+            d="M40,140 C30,40 170,40 160,140 L132,140 C130,108 70,108 68,140 Z"
+            fill="#fafafa"
+            stroke="#d0d0d0"
+            strokeWidth={2}
+          />
           <path d="M60,70 Q100,46 140,70" stroke="#ffffff" strokeWidth={8} fill="none" strokeLinecap="round" />
         </g>
       );
@@ -334,7 +440,15 @@ export function renderPortraitObject(s: AvatarSpec): ReactNode {
             const filled = (i * 7) % 3 === 0;
             return (
               <g key={i}>
-                <rect x={x} y={y} width={14} height={28} fill={filled ? '#ffffff' : '#c62828'} stroke="#c9a227" strokeWidth={0.6} />
+                <rect
+                  x={x}
+                  y={y}
+                  width={14}
+                  height={28}
+                  fill={filled ? '#ffffff' : '#c62828'}
+                  stroke="#c9a227"
+                  strokeWidth={0.6}
+                />
                 {filled && (
                   <text x={x + 7} y={y + 19} textAnchor="middle" fontSize={9} fontFamily="Oswald" fill="#333">
                     {(i * 3) % 90}
@@ -350,7 +464,14 @@ export function renderPortraitObject(s: AvatarSpec): ReactNode {
         <g>
           <path d="M100,200 L80,120 L120,120 Z" fill="#f5f5f5" stroke="#ddd" />
           {[...Array(14)].map((_, i) => (
-            <circle key={i} cx={70 + (i % 5) * 15} cy={70 + Math.floor(i / 5) * 18} r={11} fill={['#ffffff', '#f48fb1', '#f8bbd0', '#ff8a80'][i % 4]} stroke="#e7c9d1" />
+            <circle
+              key={i}
+              cx={70 + (i % 5) * 15}
+              cy={70 + Math.floor(i / 5) * 18}
+              r={11}
+              fill={['#ffffff', '#f48fb1', '#f8bbd0', '#ff8a80'][i % 4]}
+              stroke="#e7c9d1"
+            />
           ))}
           <path d="M80,124 Q100,140 120,124" stroke="#d81b60" strokeWidth={6} fill="none" />
         </g>
@@ -363,14 +484,26 @@ export function renderPortraitObject(s: AvatarSpec): ReactNode {
             <path key={x} d={`M${x},80 L${x + 4},180 L${x + 14},180 L${x + 14},80 Z`} fill="#e53935" />
           ))}
           {[...Array(14)].map((_, i) => (
-            <circle key={i} cx={62 + (i % 7) * 13} cy={72 - Math.floor(i / 7) * 14 + (i % 2) * 4} r={10} fill="#fff6d5" stroke="#f2d27a" />
+            <circle
+              key={i}
+              cx={62 + (i % 7) * 13}
+              cy={72 - Math.floor(i / 7) * 14 + (i % 2) * 4}
+              r={10}
+              fill="#fff6d5"
+              stroke="#f2d27a"
+            />
           ))}
         </g>
       );
     case 'toiletPaper':
       return (
         <g>
-          <path d="M60,150 L60,80 L140,80 L140,150 Q140,170 100,170 Q60,170 60,150 Z" fill="#ffffff" stroke="#ddd" strokeWidth={2} />
+          <path
+            d="M60,150 L60,80 L140,80 L140,150 Q140,170 100,170 Q60,170 60,150 Z"
+            fill="#ffffff"
+            stroke="#ddd"
+            strokeWidth={2}
+          />
           <ellipse cx={100} cy={80} rx={40} ry={16} fill="#f5f5f5" stroke="#ddd" strokeWidth={2} />
           <ellipse cx={100} cy={80} rx={12} ry={5} fill="#c9a36b" />
           <path d="M140,120 L162,170 L130,180 L120,160" fill="#ffffff" stroke="#ddd" />
@@ -391,12 +524,22 @@ export function renderPortraitObject(s: AvatarSpec): ReactNode {
         <g transform="rotate(-30 100 110)">
           <rect x={94} y={10} width={12} height={90} fill="#5d4037" />
           <rect x={90} y={4} width={20} height={16} rx={3} fill="#3e2723" />
-          <path d="M100,92 C60,92 56,124 70,140 C54,160 66,196 100,196 C134,196 146,160 130,140 C144,124 140,92 100,92 Z" fill="#c0392b" />
+          <path
+            d="M100,92 C60,92 56,124 70,140 C54,160 66,196 100,196 C134,196 146,160 130,140 C144,124 140,92 100,92 Z"
+            fill="#c0392b"
+          />
           <circle cx={100} cy={140} r={12} fill="#2b1b17" />
         </g>
       );
     case 'pick':
-      return <path d="M100,170 C60,120 50,60 100,50 C150,60 140,120 100,170 Z" fill="#7b1fa2" stroke="#4a148c" strokeWidth={3} />;
+      return (
+        <path
+          d="M100,170 C60,120 50,60 100,50 C150,60 140,120 100,170 Z"
+          fill="#7b1fa2"
+          stroke="#4a148c"
+          strokeWidth={3}
+        />
+      );
     case 'kayak':
       return (
         <g transform="rotate(-20 100 100)">
@@ -443,7 +586,14 @@ export function renderPortraitObject(s: AvatarSpec): ReactNode {
           <path d="M30,140 Q30,40 100,30 Q170,40 170,140 Z" fill="#d4af37" stroke="#9c7a22" strokeWidth={4} />
           <path d="M50,130 Q52,60 100,50 Q148,60 150,130" fill="none" stroke="#9c7a22" strokeWidth={3} />
           {[...Array(9)].map((_, i) => (
-            <circle key={i} cx={56 + i * 11} cy={92 - Math.sin((i / 8) * Math.PI) * 28} r={4} fill="#fff3c4" stroke="#9c7a22" />
+            <circle
+              key={i}
+              cx={56 + i * 11}
+              cy={92 - Math.sin((i / 8) * Math.PI) * 28}
+              r={4}
+              fill="#fff3c4"
+              stroke="#9c7a22"
+            />
           ))}
           {[...Array(12)].map((_, i) => (
             <rect key={i} x={36 + i * 11} y={140} width={5} height={34} rx={2} fill="#c9a227" />
@@ -462,9 +612,26 @@ export function renderPortraitObject(s: AvatarSpec): ReactNode {
     case 'ice':
       return (
         <g>
-          <path d="M50,60 L150,60 L160,170 L40,170 Z" fill="#e3f4fb" fillOpacity={0.9} stroke="#9ccbe0" strokeWidth={3} />
+          <path
+            d="M50,60 L150,60 L160,170 L40,170 Z"
+            fill="#e3f4fb"
+            fillOpacity={0.9}
+            stroke="#9ccbe0"
+            strokeWidth={3}
+          />
           {[...Array(9)].map((_, i) => (
-            <rect key={i} x={58 + (i % 3) * 30} y={80 + Math.floor(i / 3) * 28} width={22} height={22} rx={4} fill="#ffffff" stroke="#b7dcec" strokeWidth={2} transform={`rotate(${i * 9} ${69 + (i % 3) * 30} ${91 + Math.floor(i / 3) * 28})`} />
+            <rect
+              key={i}
+              x={58 + (i % 3) * 30}
+              y={80 + Math.floor(i / 3) * 28}
+              width={22}
+              height={22}
+              rx={4}
+              fill="#ffffff"
+              stroke="#b7dcec"
+              strokeWidth={2}
+              transform={`rotate(${i * 9} ${69 + (i % 3) * 30} ${91 + Math.floor(i / 3) * 28})`}
+            />
           ))}
           <path d="M70,60 Q100,40 130,60" stroke="#e63946" strokeWidth={5} fill="none" />
         </g>
